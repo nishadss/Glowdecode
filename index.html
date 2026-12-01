@@ -1070,7 +1070,35 @@
       'mercury': { canonical: 'Mercury / Ammoniated Mercury', func: 'Illegal skin-lightening contaminant', type: 'Mineral / Heavy Metal', category: 'Active Ingredient', concern: 'Severe neurotoxicity and kidney toxicity; strictly banned in cosmetics worldwide.', evidence: 'Established', risk: 'HIGH CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'high', baby: 'high', banned: true, bannedCountries: ['EU (Banned)', 'US FDA (Banned)', 'India CDSCO (Banned)', 'Japan (Banned)', 'Global Minamata Ban'], regulatory: 'Banned globally in cosmetics (Minamata Convention, FDA, EU, India CDSCO).' },
       'propylparaben': { canonical: 'Propylparaben', func: 'Preservative', type: 'Synthetic', category: 'Preservative', concern: 'Banned in leave-on products for children under 3 in the EU & Denmark; strict concentration caps apply.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'moderate', baby: 'high', bannedCountries: ['Denmark (Banned Under Age 3)', 'EU (Banned in Infant Diaper Area)'], restrictedCountries: ['EU (Max 0.14%)', 'ASEAN (Restricted)'], regulatory: 'Banned in infant diaper-area products in EU & under age 3 in Denmark; max 0.14%.' },
       'butylparaben': { canonical: 'Butylparaben', func: 'Preservative', type: 'Synthetic', category: 'Preservative', concern: 'Banned in leave-on products for children under 3 in Denmark and infant diaper-area products in the EU.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'moderate', baby: 'high', bannedCountries: ['Denmark (Banned Under Age 3)', 'EU (Banned in Infant Diaper Area)'], restrictedCountries: ['EU (Max 0.14%)'], regulatory: 'Banned for children under 3 in Denmark & infant diaper area in EU.' },
-      'bht': { canonical: 'BHT (Butylated Hydroxytoluene)', func: 'Synthetic antioxidant stabilizer', type: 'Synthetic', category: 'Antioxidant', concern: 'Subject to EU concentration caps (max 0.8% in leave-on cosmetics) due to endocrine review.', evidence: 'Established / Evolving', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'moderate', baby: 'moderate', restrictedCountries: ['EU (Max 0.8% Leave-on)', 'UK (Restricted)'], regulatory: 'Capped at 0.8% in leave-on cosmetics in the EU.' }
+      'bht': { canonical: 'BHT (Butylated Hydroxytoluene)', func: 'Synthetic antioxidant stabilizer', type: 'Synthetic', category: 'Antioxidant', concern: 'Subject to EU concentration caps (max 0.8% in leave-on cosmetics) due to endocrine review.', evidence: 'Established / Evolving', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'moderate', baby: 'moderate', restrictedCountries: ['EU (Max 0.8% Leave-on)', 'UK (Restricted)'], regulatory: 'Capped at 0.8% in leave-on cosmetics in the EU.' },
+      // EXTENDED SOAP & CLEANSER DATABASE (fixes missed soap ingredients & harshness scoring)
+      'triclocarban': { canonical: 'Triclocarban (TCC)', func: 'Antibacterial agent used in deodorant/antibacterial soaps', type: 'Synthetic', category: 'Preservative', concern: 'Banned in OTC consumer antiseptic washes by US FDA due to lack of proven benefit over plain soap and endocrine/resistance concerns.', evidence: 'Established', risk: 'HIGH CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'moderate', baby: 'high', banned: true, bannedCountries: ['US FDA (OTC Wash Banned)'], restrictedCountries: ['EU (Max 0.2% Rinse-off Only)'], regulatory: 'Banned in US FDA OTC consumer antiseptic soaps; strictly limited to 0.2% in EU.' },
+      'cocamide dea': { canonical: 'Cocamide DEA', func: 'Foam booster and surfactant thickener', type: 'Synthetic / Coconut-derived', category: 'Surfactant', concern: 'Listed as a potential carcinogen (IARC 2B / California Prop 65) due to nitrosamine impurity risks; restricted in cosmetics.', evidence: 'Established', risk: 'HIGH CONCERN', beneficial: false, allergen: true, irritant: true, pregnancy: 'moderate', baby: 'high', banned: true, restrictedCountries: ['California Prop 65 (Warning)', 'EU (Nitrosamine Purity Limits)'], regulatory: 'Restricted due to free diethanolamine/nitrosamine contamination limits.' },
+      'cocamide mea': { canonical: 'Cocamide MEA', func: 'Foam stabilizer and viscosity builder', type: 'Synthetic / Coconut-derived', category: 'Surfactant', concern: 'Safer than Cocamide DEA, though can still cause mild dryness/irritation in sensitive skin.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'moderate' },
+      'sodium tallowate': { canonical: 'Sodium Tallowate', func: 'Saponified animal-fat soap cleansing base', type: 'Animal-derived (saponified tallow)', category: 'Soap Base', concern: 'High alkaline pH (9–10.5) soap base that can strip surface lipids and cause dryness/tightness.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
+      'potassium palmate': { canonical: 'Potassium Palmate', func: 'Saponified liquid/soft soap base', type: 'Naturally derived', category: 'Soap Base', concern: 'Alkaline soap salt (pH 9–10); can dry out sensitive or eczema-prone skin.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
+      'sodium olivate': { canonical: 'Sodium Olivate', func: 'Saponified olive oil soap base', type: 'Naturally derived', category: 'Soap Base', concern: 'Milder than coconut/palm soap salts, but still has an alkaline pH (9–10) that may dry sensitive skin.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
+      'tetrasodium edta': { canonical: 'Tetrasodium EDTA', func: 'Chelating agent preventing soap scum and rancidity', type: 'Synthetic', category: 'Stabilizer', concern: 'Low concern at typical cosmetic levels (<0.5%); enhances formula stability.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'tetrasodium etidronate': { canonical: 'Tetrasodium Etidronate', func: 'Chelating stabilizer used in soap bars', type: 'Synthetic', category: 'Stabilizer', concern: 'Low concern at standard bar-soap concentrations.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'etidronic acid': { canonical: 'Etidronic Acid', func: 'Chelating stabilizer and antioxidant in soaps', type: 'Synthetic', category: 'Stabilizer', concern: 'Low concern at typical cosmetic levels (<0.2%).', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'sodium chloride': { canonical: 'Sodium Chloride (Salt)', func: 'Thickener and bar hardener in soaps/shampoos', type: 'Mineral-based', category: 'Texture Enhancer', concern: 'Low concern; high levels in cleansers can feel slightly drying on very dry skin.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'sodium silicate': { canonical: 'Sodium Silicate', func: 'Alkaline buffering agent and anti-corrosion builder in soaps', type: 'Mineral-based / Synthetic', category: 'pH Adjuster', concern: 'Strongly alkaline; increases skin dryness and irritation potential if present in high amounts.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'high', soapAlkaline: true },
+      'talc': { canonical: 'Talc', func: 'Absorbent mineral filler in soap bars and powders', type: 'Mineral-based', category: 'Texture Enhancer', concern: 'Cosmetic-grade talc must be asbestos-free; inhalation of loose powders is a concern, while bar-soap filler use poses minimal dermal risk if purified.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'moderate' },
+      'lauric acid': { canonical: 'Lauric Acid', func: 'Fatty acid lather booster and cleanser', type: 'Naturally derived', category: 'Surfactant', concern: 'Stronger cleansing fatty acid; can feel stripping or comedogenic on acne-prone skin.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low', comedogenic: true },
+      'palmitic acid': { canonical: 'Palmitic Acid', func: 'Fatty acid emollient and bar hardener', type: 'Naturally derived', category: 'Emollient', concern: 'Generally mild in rinse-off bars; slightly comedogenic in leave-on creams.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'myristic acid': { canonical: 'Myristic Acid', func: 'Fatty acid surfactant and opacifier', type: 'Naturally derived', category: 'Surfactant', concern: 'Cleansing fatty acid; can be mildly drying in high-lather facial washes.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'sorbitol': { canonical: 'Sorbitol', func: 'Humectant sugar alcohol used in transparent/glycerin soaps', type: 'Naturally derived or synthetic', category: 'Humectant', concern: 'Gentle and hydrating.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: true, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'sodium laureth sulfate': { canonical: 'Sodium Laureth Sulfate (SLES)', func: 'Anionic foaming cleanser (milder than SLS)', type: 'Synthetic', category: 'Surfactant', concern: 'Can cause mild-to-moderate dryness in sensitive or eczema-prone skin depending on concentration.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate' },
+      'perfume': { alias: 'parfum' },
+      'synthetic fragrance': { alias: 'parfum' },
+      'dm water': { alias: 'aqua' },
+      'purified water': { alias: 'aqua' },
+      'distilled water': { alias: 'aqua' },
+      'ci 77891': { alias: 'titanium dioxide' },
+      'ci 77492': { canonical: 'CI 77492 (Iron Oxides)', func: 'Mineral yellow/ochre pigment', type: 'Mineral-based', category: 'Colorant', concern: 'Well-tolerated mineral colorant.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'ci 12490': { canonical: 'CI 12490 (Pigment Red 5)', func: 'Synthetic red cosmetic colorant', type: 'Synthetic', category: 'Colorant', concern: 'Purely aesthetic dye; rare sensitivity.', evidence: 'Limited', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'moderate' },
+      'ci 74160': { canonical: 'CI 74160 (Pigment Blue 15)', func: 'Synthetic blue cosmetic colorant', type: 'Synthetic', category: 'Colorant', concern: 'Purely aesthetic dye; restricted from eye-area cosmetics in some regions.', evidence: 'Limited', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'moderate' },
+      'peg-7 glyceryl cocoate': { canonical: 'PEG-7 Glyceryl Cocoate', func: 'Refatting emollient and mild surfactant', type: 'Synthetic / Coconut-derived', category: 'Emollient', concern: 'Helps reduce surfactant harshness; low irritation.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' }
     };
 
     const DOMAIN_CONFIG = {
@@ -1388,15 +1416,35 @@
       let ringColor = '#64748B';
 
       if (!isInsufficient) {
-        score = 96;
-        highItems.forEach(() => { score -= isRinseOff ? 18 : 26; });
-        modItems.forEach(item => {
-          if (item.category === 'Fragrance') score -= isRinseOff ? 4 : 7;
-          else if (item.activeGroup) score -= 5;
-          else score -= isRinseOff ? 4 : 6;
+        score = 95;
+        const hasAlkalineSoapBase = items.some(i => i.soapAlkaline);
+        const hasHarshSulfate = items.some(i => /sodium lauryl sulfate/i.test(i.canonical));
+
+        // High-concern ingredients (banned, formaldehyde-releasers, triclocarban, MI, etc.)
+        highItems.forEach(item => {
+          score -= item.banned ? (isRinseOff ? 22 : 28) : (isRinseOff ? 18 : 25);
         });
+
+        // Moderate-concern ingredients
+        modItems.forEach(item => {
+          if (item.soapAlkaline) score -= 7;
+          else if (item.category === 'Fragrance') score -= isRinseOff ? 6 : 8;
+          else if (/sodium lauryl sulfate/i.test(item.canonical)) score -= 12;
+          else if (item.activeGroup) score -= 5;
+          else score -= isRinseOff ? 5 : 6;
+        });
+
+        // Traditional alkaline soap bars (pH 9-10.5) strip skin barrier -> additional realism penalty
+        if (hasAlkalineSoapBase) score -= 10;
+        if (hasHarshSulfate && isRinseOff) score -= 5;
+        if (allergens.length >= 3) score -= 6;
         if (interactions.length > 1) score -= 6;
         if (unclearItems.length > 0) score -= Math.min(10, unclearItems.length * 3);
+
+        // Cap harsh alkaline soaps or products with banned/high-concern items so they NEVER falsely show "Safe / Low Concern (80+)"
+        if (highItems.length > 0) score = Math.min(score, 58);
+        if (hasAlkalineSoapBase && (allergens.length > 0 || hasHarshSulfate)) score = Math.min(score, 66);
+
         score = Math.max(8, Math.min(98, Math.round(score)));
 
         if (score >= 80) { band = 'Low Concern'; overallLabel = 'LOW CONCERN'; ringColor = '#15803D'; }
@@ -2083,7 +2131,10 @@
           <td class="py-3 px-4 text-[#456B59] align-top">${escapeHtml(det.type)}</td>
           <td class="py-3 px-4 text-[#355A49] align-top">
             <div>${escapeHtml(det.concern)}</div>
-            <div class="text-[10px] text-[#5B7F6E] mt-1">${state.lang === 'ml' ? 'തെളിവ്' : 'Evidence'}: ${escapeHtml(item.evidence)}</div>
+            <div class="text-[10px] text-[#5B7F6E] mt-1 flex items-center gap-2">
+              <span>${state.lang === 'ml' ? 'തെളിവ്' : 'Evidence'}: ${escapeHtml(item.evidence)}</span>
+              ${!item.isUnclear ? `<a href="https://www.google.com/search?q=${encodeURIComponent(item.canonical + ' cosmetic ingredient safety INCIDecoder')}" target="_blank" rel="noopener noreferrer" class="text-mint-800 font-semibold hover:underline">Verify Online ↗</a>` : ''}
+            </div>
           </td>
           <td class="py-3 px-4 align-top whitespace-nowrap">
             <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold ${badgeClass(item.risk)}">${trRisk(item.risk)}</span>
@@ -3299,14 +3350,14 @@
         renderPhotoQueue();
       });
 
-      // Pre-process phone photos on an offscreen canvas (upscale + high-contrast grayscale) for much higher OCR accuracy
-      function preprocessImageForOcr(file) {
+      // Pre-process phone photos on an offscreen canvas with configurable contrast (supports 2-pass OCR fallback!)
+      function preprocessImageForOcr(file, contrast = 1.15) {
         return new Promise(resolve => {
           const img = new Image();
           const url = URL.createObjectURL(file);
           img.onload = () => {
             try {
-              const scale = img.width < 1200 ? Math.min(2.2, 1400 / img.width) : 1;
+              const scale = img.width < 1400 ? Math.min(2.4, 1600 / img.width) : 1;
               const w = Math.round(img.width * scale);
               const h = Math.round(img.height * scale);
               const c = document.createElement('canvas');
@@ -3315,7 +3366,6 @@
               ctx.drawImage(img, 0, 0, w, h);
               const imgData = ctx.getImageData(0, 0, w, h);
               const d = imgData.data;
-              const contrast = 1.38;
               const intercept = 128 * (1 - contrast);
               for (let i = 0; i < d.length; i += 4) {
                 const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
@@ -3382,14 +3432,22 @@
         return picked.map(p => p.text).join(' — ').slice(0, 64);
       }
 
-      // Balanced INCI filter: keeps ALL real scientific/botanical/trade ingredients while removing only webpage UI/button/marketing junk
+      // Strict filter: keeps ALL real scientific/botanical INCI names while blocking Dates, Mfg/Exp, MRP, Batch, Addresses, and Website UI junk
       function isUiOrMarketingJunk(tok) {
         const lower = tok.toLowerCase().trim();
-        if (!lower || lower.length < 2 || lower.length > 68) return true;
+        if (!lower || lower.length < 2 || lower.length > 65) return true;
         const words = lower.split(/\s+/);
-        if (words.length > 7) return true;
-        const uiJunkRe = /\b(click|export|import|button|yes|no|helpful|report|abuse|review|rating|stars?|verified|buyer|purchase|add to|buy now|cart|bag|wishlist|share|login|sign in|menu|search|filter|sort|delivery|shipping|return|refund|exchange|in stock|out of stock|seller|sold by|mrp|rs\.?|inr|price|offer|discount|pack of|combo|subscribe|copyright|privacy|terms|policy|customer care|contact us|about us|my account|specifications?|how to use|directions?|store in|keep out|cool|dry place|external use|dermatologically tested|clinically proven|read more|show more|show less|see more|view all|close|cancel|submit|http|www|\.com|\.in)\b/i;
-        if (uiJunkRe.test(lower)) return true;
+        if (words.length > 6) return true;
+
+        // Reject dates (12/2026, 05-25, Jan 2026, 2026-12), pin codes (400001), or 4+ digit numbers
+        if (/\b\d{1,2}\s*[\/\-]\s*\d{2,4}\b/.test(lower)) return true;
+        if (/\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*['\-]?\s*\d{2,4}\b/i.test(lower)) return true;
+        if (/\b\d{4,}\b/.test(lower) && !/^ci\s?\d{5}$/i.test(lower)) return true;
+
+        // Reject manufacturing, expiry, address, packaging, TFM, grade, and website UI terms
+        const junkRe = /\b(mfg|mfd|pkd|packed|exp|expiry|use before|best before|batch|lot no|b\.no|mrp|m\.r\.p|rs\.?|inr|incl|taxes|net wt|net weight|gross wt|tfm|grade|m\.l\.|lic\.?|license|manufactured|marketed|distributed|consumer|customer care|toll free|helpline|complaint|feedback|email|pvt\.?|ltd\.?|limited|llp|plot no|sector|midc|gidc|industrial|estate|phase|road|marg|nagar|pin|india|toilet soap|bathing bar|bar soap|click|export|import|button|yes|no|helpful|report|abuse|review|rating|stars?|verified|buyer|purchase|add to|buy now|cart|bag|wishlist|share|login|sign in|menu|search|filter|sort|delivery|shipping|return|refund|exchange|in stock|out of stock|seller|sold by|price|offer|discount|pack of|combo|subscribe|copyright|privacy|terms|policy|contact us|about us|my account|specifications?|how to use|directions?|store in|keep out|cool|dry place|external use|dermatologically|clinically|read more|show more|show less|see more|view all|close|cancel|submit|http|www|\.com|\.in)\b/i;
+        if (junkRe.test(lower)) return true;
+
         // Reject conversational sentences ("this product helps your skin...")
         if (/\b(is|are|was|were|will|can|helps?|makes?|gives?|provides?|your|our|this|that|with|from|into|onto|when|while)\b/i.test(lower) && words.length >= 4) return true;
         return false;
@@ -3444,7 +3502,7 @@
           .replace(/\s+/g, ' ')
           .trim();
 
-        const stopMatch = cleaned.match(/^(.*?)(?:\b(?:directions?|how to use|warnings?|caution|storage|store below|keep out of reach|manufactured|marketed|distributed|made in|net wt|best before|mfg\s*date|batch\s*no|customer\s*reviews?|frequently\s*bought|add\s*to\s*(?:cart|bag))\b\s*[:\-–]?)/i);
+        const stopMatch = cleaned.match(/^(.*?)(?:\b(?:directions?|how to use|warnings?|caution|storage|store below|store in|keep out|manufactured|marketed|packed by|distributed|made in|net wt|net weight|best before|use before|mfg\.?|mfd\.?|pkd\.?|exp\.?|expiry|batch|lot no|mrp|m\.r\.p|tfm|grade|m\.l\.\s*no|lic\.?\s*no|consumer care|customer care|toll free|for external use|customer\s*reviews?|frequently\s*bought|add\s*to\s*(?:cart|bag))\b\s*[:\-–.]?)/i);
         if (stopMatch && stopMatch[1] && stopMatch[1].trim().length > 12) {
           cleaned = stopMatch[1];
         }
@@ -3557,8 +3615,8 @@
           const total = state.uploadedPhotos.length;
           for (let idx = 0; idx < total; idx++) {
             const item = state.uploadedPhotos[idx];
-            const enhancedCanvas = await preprocessImageForOcr(item.file);
-            const res = await window.Tesseract.recognize(enhancedCanvas, 'eng', {
+            const pass1Canvas = await preprocessImageForOcr(item.file, 1.15);
+            const res = await window.Tesseract.recognize(pass1Canvas, 'eng', {
               logger: m => {
                 if (m.status === 'recognizing text' && typeof m.progress === 'number') {
                   const overall = Math.round(((idx + m.progress) / total) * 100);
@@ -3570,10 +3628,22 @@
                 }
               }
             });
-            if (res && res.data) {
+            let pageText = (res && res.data && res.data.text) ? res.data.text : '';
+            // Auto Pass-2 with stronger contrast if Pass-1 text looks sparse on colored/glossy labels
+            const testEx = extractIngredientsFromOcrText(pageText);
+            if (!testEx || testEx.split(',').filter(Boolean).length < 2) {
+              const pass2Canvas = await preprocessImageForOcr(item.file, 1.65);
+              const res2 = await window.Tesseract.recognize(pass2Canvas, 'eng');
+              if (res2 && res2.data && res2.data.text && res2.data.text.length > pageText.length * 0.6) {
+                pageText += '\n' + res2.data.text;
+                ocrPages.push(res2.data);
+              } else if (res && res.data) {
+                ocrPages.push(res.data);
+              }
+            } else if (res && res.data) {
               ocrPages.push(res.data);
-              combinedOcrText += '\n' + (res.data.text || '');
             }
+            combinedOcrText += '\n' + pageText;
           }
 
           // 1. Extract Brand/Product Name FIRST, then detect Domain & Category accurately (Moisturizer vs Serum, etc.)
