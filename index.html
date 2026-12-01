@@ -141,26 +141,31 @@
 
       <!-- Desktop App Navigation Tabs -->
       <nav class="hidden md:flex items-center bg-white/85 p-1 rounded-xl border border-[#D4E8DC] shadow-sm" aria-label="Main views">
-        <button id="tabAnalyzerBtn" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-mint-800 text-white shadow-sm">
+        <button id="tabAnalyzerBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 bg-mint-800 text-white shadow-sm">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span data-i18n="nav_analyzer">Analyzer &amp; Chat</span>
         </button>
-        <button id="tabReportBtn" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-mint-800 hover:bg-mint-100">
+        <button id="tabReportBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
           <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
           <span data-i18n="nav_report">Visual Report</span>
         </button>
-        <button id="tabHistoryBtn" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-mint-800 hover:bg-mint-100">
+        <button id="tabHistoryBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
           <i data-lucide="history" class="w-4 h-4"></i>
           <span data-i18n="nav_history">Saved Scans</span>
           <span id="historyCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-mint-100 text-mint-900">0</span>
         </button>
-        <button id="tabCompareBtn" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-mint-800 hover:bg-mint-100">
+        <button id="tabCompareBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
           <i data-lucide="git-compare" class="w-4 h-4"></i>
           <span data-i18n="nav_compare">Compare</span>
         </button>
-        <button id="tabSuggestBtn" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-mint-800 hover:bg-mint-100">
+        <button id="tabSuggestBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span data-i18n="nav_suggest">Suggestions</span>
+        </button>
+        <button id="tabAlertsBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-red-800 hover:bg-red-50">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          <span data-i18n="nav_alerts">Banned Alerts</span>
+          <span id="alertsCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-red-100 text-red-900 font-bold">LIVE</span>
         </button>
       </nav>
 
@@ -186,19 +191,15 @@
 
     <!-- VIEW 1: ANALYZER & CHATBOT -->
     <section id="analyzerSection" class="space-y-6 no-print">
-      <!-- Intro Banner -->
-      <div class="skincare-card p-5 sm:p-6 bg-gradient-to-br from-white via-[#F7FCF9] to-[#E9F6EE]">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5 max-w-2xl">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-mint-100 text-mint-800 text-xs font-semibold">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              <span data-i18n="hero_pill">Evidence-Based Cosmetic Formulation Analysis</span>
-            </div>
-            <h2 data-i18n="hero_title" class="font-display text-xl sm:text-2xl font-bold text-mint-900">Scan a label, paste an INCI list, or chat with the ingredient analyst</h2>
-            <p data-i18n="hero_desc" class="text-sm text-[#456B59]">Evaluates cosmetic function, origin, allergens, irritants, pregnancy considerations, and skin-type suitability — without judging by brand, price, or marketing claims.</p>
+      <!-- Compact Top Strip (Moves scanner & scores higher up!) -->
+      <div class="skincare-card px-4 py-3 bg-gradient-to-r from-white via-[#F7FCF9] to-[#EAF6EE]">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded-full bg-mint-100 text-mint-800 text-[10px] font-bold shrink-0" data-i18n="hero_pill">INCI Safety</span>
+            <h2 data-i18n="hero_title" class="font-display text-sm sm:text-base font-bold text-mint-900 truncate">Scan a label, barcode, or link for instant 0–100 safety &amp; skin match</h2>
           </div>
-          <!-- Sample Presets -->
-          <div class="flex flex-wrap gap-2">
+          <!-- Quick Sample Presets -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 shrink-0">
             <button type="button" data-sample="ceramide" class="sample-btn px-3 py-2 rounded-xl bg-white border border-[#C6E0D0] hover:border-mint-500 text-xs font-semibold text-mint-900 transition-all shadow-sm flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
               Ceramide Cream
@@ -225,6 +226,15 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- CRITICAL MERCURY / BANNED PRODUCT WARNING BANNER -->
+      <div id="criticalMercuryBanner" class="hidden rounded-2xl border-2 border-red-500 bg-red-50 p-4 text-red-950 shadow-sm space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <strong class="text-sm flex items-center gap-1.5 text-red-800">🚫 DO NOT BUY / DO NOT USE — Official Mercury &amp; Safety Alert</strong>
+          <button id="openAlertsFromBannerBtn" type="button" class="px-2.5 py-1 rounded-lg bg-red-700 text-white text-xs font-bold hover:bg-red-800">View Banned List</button>
+        </div>
+        <p id="criticalMercuryText" class="text-xs leading-relaxed"></p>
       </div>
 
       <!-- TOP LIVE SCOREBOARD (Always visible without scrolling down!) -->
@@ -452,6 +462,10 @@
               <i data-lucide="microscope" class="w-4 h-4"></i>
               <span data-i18n="analyze_btn">Analyze Ingredients</span>
             </button>
+            <button id="seeResultJumpBtn" type="button" class="hidden w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="arrow-up-circle" class="w-4 h-4"></i>
+              <span id="seeResultBtnLabel">See Result &amp; Score ↑</span>
+            </button>
           </div>
 
           <!-- Live Compact Score Card -->
@@ -571,22 +585,7 @@
             </div>
           </div>
 
-          <!-- Dedicated Inline Scan History Panel inside Right Card (Zero scroll gap!) -->
-          <div id="chatHistoryDrawer" class="hidden flex-1 overflow-y-auto p-4 sm:p-5 bg-[#F4FBF7] space-y-3 chat-scroll">
-            <div class="flex items-center justify-between border-b border-[#D4E8DC] pb-2.5">
-              <div>
-                <h4 class="font-display font-bold text-sm text-mint-900">Saved Scan History</h4>
-                <p class="text-[11px] text-[#456B59]">Tap any previous product to reload its score &amp; report</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="viewAllHistoryBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-[#CBE2D5] text-xs font-semibold text-mint-800 hover:bg-mint-100">View All</button>
-                <button id="closeChatHistoryBtn" type="button" class="px-2.5 py-1 rounded-lg bg-mint-800 text-white text-xs font-semibold hover:bg-mint-900">Back to Chat</button>
-              </div>
-            </div>
-            <div id="inlineHistoryList" class="space-y-2">
-              <p class="text-xs text-[#5B7F6E]">Scanned products will appear here automatically.</p>
-            </div>
-          </div>
+
 
           <!-- Chat Messages -->
           <div id="chatMessages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 chat-scroll bg-[#FAFDFA]"></div>
@@ -948,6 +947,62 @@
       <div id="suggestCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
+    <!-- VIEW 6: KERALA & INDIA MERCURY / BANNED COSMETICS ALERTS -->
+    <section id="alertsSection" class="hidden space-y-5 no-print">
+      <div class="skincare-card p-5 sm:p-6 bg-gradient-to-br from-red-50 via-white to-amber-50 border-red-200 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-100 text-red-900 text-xs font-bold">🚫 Public Health &amp; Regulatory Watchlist</span>
+            <h2 id="alertsHeading" class="font-display text-xl sm:text-2xl font-extrabold text-red-950">Kerala &amp; India Mercury / Banned Cosmetics Alerts</h2>
+          </div>
+          <a href="https://www.thehindu.com/sci-tech/health/mercury-in-cosmetics-what-does-the-kerala-case-reveal-about-the-health-risks-of-skin-lightening-creams-explained/article71745820.ece" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto">
+            <span>Operation Soundarya Report</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+        <p id="alertsSummaryText" class="text-xs sm:text-sm text-red-950/90 leading-relaxed">
+          Under Kerala's <strong>Operation Soundarya</strong> (Drugs Control Department) and <strong>CDSCO / Maharashtra FDA</strong> alerts (2025–2026), unauthorized skin-lightening creams containing dangerous levels of <strong>mercury</strong> (far exceeding the 1 ppm legal limit) have been seized and linked to severe <strong>kidney damage (membranous nephropathy)</strong>. Do not buy or use unverified instant-whitening creams.
+        </p>
+      </div>
+
+      <!-- LIVE DAILY GOVERNMENT & NEWS ALERTS FEED (Auto-fetches daily updates!) -->
+      <div class="skincare-card p-5 space-y-3 border-red-200 bg-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-red-100 pb-3">
+          <div>
+            <h3 id="liveNewsHeading" class="font-display font-bold text-base text-red-950 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse inline-block"></span>
+              <span>Live Daily Government &amp; Cosmetic Ban News</span>
+            </h3>
+            <p id="liveNewsUpdatedAt" class="text-[11px] text-[#5B7F6E]">Checks daily for new Kerala Operation Soundarya, CDSCO &amp; FDA cosmetic ban alerts</p>
+          </div>
+          <button id="refreshLiveNewsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-900 text-xs font-bold inline-flex items-center gap-1.5 self-start sm:self-auto transition-colors">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Refresh Live Alerts</span>
+          </button>
+        </div>
+        <div id="liveNewsFeedList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <p class="text-xs text-[#5B7F6E]">Loading latest cosmetic safety alerts...</p>
+        </div>
+      </div>
+
+      <div class="skincare-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <input id="alertsSearchInput" type="text" placeholder="Search brand or product name (e.g. Goree, Chandni, Faiza)..." class="flex-1 px-3.5 py-2 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-mint-900 focus:outline-none focus:ring-2 focus:ring-red-400" />
+        <span class="text-xs text-[#456B59] font-medium">Legal Mercury Limit in Cosmetics: <strong>&lt; 1 ppm</strong> (BIS / Minamata Convention)</span>
+      </div>
+
+      <div id="bannedProductsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="skincare-card p-5 space-y-2.5 bg-[#FFFBF5] border-amber-200">
+        <h3 id="redFlagsHeading" class="font-display font-bold text-base text-amber-950">How to Spot Unsafe / Mercury-Laced Creams Before Buying</h3>
+        <ul id="redFlagsList" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-amber-950/90">
+          <li><strong>Missing mandatory label details:</strong> No manufacturer name/address, missing batch number, missing Mfg/Exp dates, or no valid CDSCO import registration.</li>
+          <li><strong>"Instant fairness in 3–7 days" claims:</strong> Legitimate skincare cannot drastically bleach skin overnight; rapid whitening is a classic red flag for hidden mercury or potent steroids.</li>
+          <li><strong>Hidden mercury aliases on labels:</strong> Watch out for <em>Mercurous chloride</em>, <em>Calomel</em>, <em>Mercuric</em>, <em>Mercurio</em>, or <em>Hg</em> — though many illegal creams omit mercury from the printed label completely.</li>
+          <li><strong>Unverified social media sellers:</strong> Avoid unlabelled jars or imported whitening creams sold through informal Instagram/WhatsApp channels without pharmacy/brand authorization.</li>
+        </ul>
+      </div>
+    </section>
+
   </main>
 
   <!-- Mobile Bottom App Navigation Bar -->
@@ -968,9 +1023,13 @@
       <i data-lucide="git-compare" class="w-4 h-4"></i>
       <span data-i18n="nav_compare_short">Compare</span>
     </button>
-    <button type="button" data-mobtab="suggest" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[#456B59] font-medium text-[11px]">
+    <button type="button" data-mobtab="suggest" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[#456B59] font-medium text-[11px]">
       <i data-lucide="shopping-bag" class="w-4 h-4"></i>
       <span data-i18n="nav_suggest_short">Suggest</span>
+    </button>
+    <button type="button" data-mobtab="alerts" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-red-700 font-semibold text-[11px]">
+      <i data-lucide="shield-alert" class="w-4 h-4"></i>
+      <span data-i18n="nav_alerts_short">Alerts</span>
     </button>
   </nav>
 
@@ -1062,7 +1121,9 @@
         nav_suggest: 'Suggestions',
         nav_suggest_short: 'Suggest',
         suggest_title: 'Smart Product Suggestions & Buying Links',
-        domain_label: 'Care Type (Auto-detected on photo scan)'
+        domain_label: 'Where are you using it? (Face / Hair / Body)',
+        nav_alerts: 'Banned Alerts',
+        nav_alerts_short: 'Alerts'
       },
       ml: {
         nav_analyzer: 'അനലൈസർ & ചാറ്റ്',
@@ -1091,7 +1152,9 @@
         nav_suggest: 'സജഷനുകൾ',
         nav_suggest_short: 'സജഷൻ',
         suggest_title: 'മികച്ച ഉൽപ്പന്ന നിർദ്ദേശങ്ങളും വാങ്ങാനുള്ള ലിങ്കുകളും',
-        domain_label: 'വിഭാഗം (ഫോട്ടോ സ്കാൻ ചെയ്യുമ്പോൾ സ്വയമേവ തിരഞ്ഞെടുക്കും)'
+        domain_label: 'എവിടെയാണ് ഉപയോഗിക്കുന്നത്? (മുഖം / മുടി / ശരീരം)',
+        nav_alerts: 'നിരോധിത ലിസ്റ്റ്',
+        nav_alerts_short: 'അലർട്ട്'
       }
     };
 
@@ -1281,6 +1344,94 @@
         profiles: ['General', 'Dry Body', 'Sensitive / Eczema-Prone', 'Oily / Body Acne', 'Normal Body']
       }
     };
+
+    // Grounded Official Mercury & Banned Cosmetics Watchlist (Kerala Operation Soundarya, CDSCO Sept 2026, Maharashtra FDA July 2026, NIH/PMC)
+    const BANNED_MERCURY_PRODUCTS = [
+      {
+        name: 'Goree Beauty Cream / Goree with Lycopene',
+        origin: 'Unauthorised Import (Labelled Made in Pakistan)',
+        status: 'DO NOT BUY / BANNED ALERT',
+        authority: 'CDSCO Public Health Alert (Sept 2026) & Maharashtra FDA Ban (July 2026)',
+        mercury: '16,353 ppm (published lab test) — thousands of times above 1 ppm limit',
+        riskEn: 'Linked to severe kidney damage (membranous nephropathy) and neurotoxicity; unauthorised for sale in India.',
+        riskMl: 'അമിത മെർക്കുറി കാരണം ഗുരുതരമായ വൃക്കരോഗത്തിനും (Membranous Nephropathy) നാഡീപ്രശ്നങ്ങൾക്കും കാരണമാകുന്നു; ഇന്ത്യയിൽ വിൽപ്പനയ്ക്ക് അനുമതിയില്ല.',
+        sourceLabel: 'Times of India / CDSCO Alert',
+        sourceUrl: 'https://timesofindia.indiatimes.com/india/pakistani-beauty-cream-seized-in-maharashtra-found-with-mercury-48000-times-over-limit/articleshow/135800418.cms',
+        matchRe: /goree/i
+      },
+      {
+        name: 'Chandni Whitening Cream',
+        origin: 'Unauthorised Import (Labelled Made in Pakistan)',
+        status: 'DO NOT BUY / CDSCO ALERT',
+        authority: 'CDSCO Nationwide Public Health Alert (8 Sept 2026)',
+        mercury: '6,800 – 14,000 ppm in published testing',
+        riskEn: 'Flagged by India’s central drug regulator (CDSCO) for heavy metals above permissible limits; advised not to buy or use.',
+        riskMl: 'അനുവദനീയമായതിലും അമിതമായി ഹെവി മെറ്റലുകൾ കണ്ടെത്തിയതിനാൽ വാങ്ങുകയോ ഉപയോഗിക്കുകയോ അരുതെന്ന് കേന്ദ്ര ഡ്രഗ്സ് കൺട്രോളർ (CDSCO) മുന്നറിയിപ്പ് നൽകി.',
+        sourceLabel: 'CDSCO Alert Summary / NIH PMC',
+        sourceUrl: 'https://skinqure.in/skin-care/goree-beauty-cream-mercury-health-alert/',
+        matchRe: /chandni/i
+      },
+      {
+        name: 'Faiza Beauty Cream',
+        origin: 'Informal / Unverified Whitening Cream Import',
+        status: 'HIGH MERCURY WARNING',
+        authority: 'Published Clinical Nephrology Testing (NIH / PMC)',
+        mercury: '9,053 ppm mercury detected in lab testing',
+        riskEn: 'Associated in medical case reports with mercury-induced kidney disease (membranous glomerulonephritis). Avoid use.',
+        riskMl: 'പരിശോധനയിൽ 9,053 ppm മെർക്കുറി കണ്ടെത്തിയിട്ടുണ്ട്; വൃക്കരോഗത്തിന് കാരണമാകുന്നതായി മെഡിക്കൽ റിപ്പോർട്ടുകൾ മുന്നറിയിപ്പ് നൽകുന്നു.',
+        sourceLabel: 'NIH / PMC Medical Study',
+        sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10043663/',
+        matchRe: /faiza/i
+      },
+      {
+        name: 'Golden Pearl Beauty Cream',
+        origin: 'Informal / Unverified Whitening Cream Import',
+        status: 'HIGH MERCURY WARNING',
+        authority: 'Published Clinical & Zero Mercury Testing (NIH / PMC)',
+        mercury: '9,648 ppm mercury detected in lab testing',
+        riskEn: 'Extremely high mercury content far exceeding the 1 ppm cosmetic safety threshold; serious risk to kidneys and nervous system.',
+        riskMl: 'സുരക്ഷാ പരിധിയായ 1 ppm-നേക്കാൾ ആയിരക്കണക്കിന് മടങ്ങ് മെർക്കുറി കണ്ടെത്തിയിട്ടുണ്ട്; വൃക്കകൾക്കും നാഡികൾക്കും അപകടകരം.',
+        sourceLabel: 'NIH / PMC Medical Study',
+        sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10043663/',
+        matchRe: /golden\s*pearl/i
+      },
+      {
+        name: 'Face Fresh Beauty Cream',
+        origin: 'Informal / Unverified Whitening Cream Import',
+        status: 'HIGH MERCURY WARNING',
+        authority: 'Published Clinical & Zero Mercury Testing (NIH / PMC)',
+        mercury: '8,000 ppm mercury detected in lab testing',
+        riskEn: 'Tested positive for toxic mercury levels; do not apply to skin, especially during pregnancy or around children.',
+        riskMl: 'വിഷകരമായ അളവിൽ മെർക്കുറി കണ്ടെത്തിയിട്ടുള്ളതിനാൽ ചർമ്മത്തിൽ ഉപയോഗിക്കരുത്.',
+        sourceLabel: 'NIH / PMC Medical Study',
+        sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10043663/',
+        matchRe: /face\s*fresh/i
+      },
+      {
+        name: 'New Face Whitening Cream',
+        origin: 'Informal / Unverified Whitening Cream Import',
+        status: 'HIGH MERCURY WARNING',
+        authority: 'Published Clinical & Zero Mercury Testing (NIH / PMC)',
+        mercury: '16,000 ppm mercury detected in lab testing',
+        riskEn: 'Tested among the highest mercury concentrations in informal whitening creams; poses severe kidney and neurological toxicity risk.',
+        riskMl: 'വളരെ ഉയർന്ന അളവിൽ (16,000 ppm) മെർക്കുറി കണ്ടെത്തിയ ക്രീം; വൃക്കകൾക്ക് ഗുരുതര ദോഷം ഉണ്ടാക്കും.',
+        sourceLabel: 'NIH / PMC Medical Study',
+        sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10043663/',
+        matchRe: /new\s*face\s*whitening/i
+      },
+      {
+        name: 'Unlabelled / Spurious Fairness Creams & Lipsticks (Kerala Operation Soundarya)',
+        origin: 'Unregistered local & online sellers seized across Kerala',
+        status: 'KERALA GOVT CRACKDOWN',
+        authority: 'Kerala Drugs Control Dept — Operation Soundarya (Nov 2026)',
+        mercury: 'Up to 20,000 ppm mercury found in seized samples (69 cases registered)',
+        riskEn: 'Seized statewide after a 17-year-old girl in Kerala developed kidney disease from a mercury-laced fairness cream. Never buy unlabelled creams.',
+        riskMl: 'കേരളത്തിൽ 17-കാരിക്ക് ഫെയർനെസ് ക്രീം ഉപയോഗിച്ച് വൃക്കരോഗം ഉണ്ടായതിനെ തുടർന്ന് ഓപ്പറേഷൻ സൗന്ദര്യ വഴി പിടിച്ചെടുത്ത വ്യാജ ക്രീമുകൾ; ലേബലും ലൈസൻസുമില്ലാത്തവ വാങ്ങരുത്.',
+        sourceLabel: 'The Hindu / Mathrubhumi',
+        sourceUrl: 'https://english.mathrubhumi.com/news/kerala/kerala-cracks-down-on-mercury-laced-fairness-creams-69-cases-registered-under-operation-soundarya-e2kam4mx',
+        matchRe: /unlabelled|spurious\s*fairness/i
+      }
+    ];
 
     // Grounded Product Suggestion Catalog (verified via web search)
     const PRODUCT_SUGGESTIONS = [
@@ -2033,6 +2184,7 @@
       if (state.analysis) {
         renderAnalysis(state.analysis);
       }
+      renderBannedAlertsView();
     }
 
     function renderAnalysis(a) {
@@ -2339,6 +2491,28 @@
         }
       }
 
+      const seeBtn = document.getElementById('seeResultJumpBtn');
+      if (seeBtn) {
+        seeBtn.classList.remove('hidden');
+        document.getElementById('seeResultBtnLabel').textContent = state.lang === 'ml'
+          ? `റിസൾട്ട് കാണുക (${a.score !== null ? a.score + '/100' : 'നോക്കുക'}) ↑`
+          : `See Result & Score (${a.score !== null ? a.score + '/100' : 'View'}) ↑`;
+      }
+
+      const critBanner = document.getElementById('criticalMercuryBanner');
+      const critText = document.getElementById('criticalMercuryText');
+      const matchedBanned = BANNED_MERCURY_PRODUCTS.find(bp => bp.matchRe && bp.matchRe.test(a.productName));
+      if (critBanner && critText) {
+        if (matchedBanned || a.items.some(i => /mercury/i.test(i.canonical))) {
+          critText.textContent = matchedBanned
+            ? `${matchedBanned.name}: ${state.lang === 'ml' ? matchedBanned.riskMl : matchedBanned.riskEn} (${matchedBanned.authority})`
+            : 'Mercury detected! Mercury is strictly banned in cosmetics worldwide due to severe kidney and neurological toxicity.';
+          critBanner.classList.remove('hidden');
+        } else {
+          critBanner.classList.add('hidden');
+        }
+      }
+
       renderEasyIngredientGuide('ALL');
       updateDomainMismatchNotice();
       if (window.lucide) lucide.createIcons();
@@ -2455,24 +2629,6 @@
     function renderHistoryView() {
       const badge = document.getElementById('historyCountBadge');
       if (badge) badge.textContent = String(state.history.length);
-
-      // Update inline Recent Scan History card on Analyzer tab
-      const inlineList = document.getElementById('inlineHistoryList');
-      if (inlineList) {
-        if (!state.history.length) {
-          inlineList.innerHTML = '<p class="text-xs text-[#5B7F6E]">Scanned products will be saved here automatically—even after you click Clear.</p>';
-        } else {
-          inlineList.innerHTML = state.history.slice(0, 6).map(item => `
-            <button type="button" data-inline-open="${item.id}" class="w-full text-left p-2.5 rounded-xl border border-[#DCEEE3] bg-[#FAFDFA] hover:bg-[#EDF7F1] transition-colors flex items-center justify-between gap-2.5">
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-mint-900 truncate">${escapeHtml(item.productName)}</p>
-                <p class="text-[10px] text-[#5B7F6E] truncate">${escapeHtml(item.category)} · ${escapeHtml(item.timestamp)}</p>
-              </div>
-              <span class="px-2 py-1 rounded-lg text-white font-display font-extrabold text-xs shrink-0" style="background:${item.ringColor}">${item.score !== null ? item.score : '--'}/100</span>
-            </button>
-          `).join('');
-        }
-      }
 
       const grid = document.getElementById('historyListGrid');
       if (!state.history.length) {
@@ -2986,14 +3142,16 @@
         report: document.getElementById('reportSection'),
         history: document.getElementById('historySection'),
         compare: document.getElementById('compareSection'),
-        suggest: document.getElementById('suggestSection')
+        suggest: document.getElementById('suggestSection'),
+        alerts: document.getElementById('alertsSection')
       };
       const desktopBtns = {
         analyzer: document.getElementById('tabAnalyzerBtn'),
         report: document.getElementById('tabReportBtn'),
         history: document.getElementById('tabHistoryBtn'),
         compare: document.getElementById('tabCompareBtn'),
-        suggest: document.getElementById('tabSuggestBtn')
+        suggest: document.getElementById('tabSuggestBtn'),
+        alerts: document.getElementById('tabAlertsBtn')
       };
 
       Object.entries(sections).forEach(([k, el]) => {
@@ -3018,6 +3176,7 @@
       if (tab === 'history') renderHistoryView();
       if (tab === 'compare') populateCompareSelects();
       if (tab === 'suggest') renderSuggestionsView();
+      if (tab === 'alerts') { renderBannedAlertsView(); fetchLiveCosmeticAlerts(false); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3058,6 +3217,10 @@
 
       if (postToChat) {
         appendChatMessage('bot', buildAnalysisChatSummary(state.analysis));
+        const tb = document.getElementById('topScoreBoard');
+        if (tb && !tb.classList.contains('hidden')) {
+          setTimeout(() => tb.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+        }
       }
       showToast(state.analysis.score !== null
         ? `Analyzed ${state.analysis.items.length} ingredients (${state.analysis.score}/100).`
@@ -3245,6 +3408,125 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    let liveAlertsCache = null;
+
+    async function fetchLiveCosmeticAlerts(forceRefresh = false) {
+      const listEl = document.getElementById('liveNewsFeedList');
+      const updEl = document.getElementById('liveNewsUpdatedAt');
+      const badgeEl = document.getElementById('alertsCountBadge');
+      if (!listEl) return;
+
+      if (liveAlertsCache && !forceRefresh) {
+        renderLiveNewsItems(liveAlertsCache);
+        return;
+      }
+
+      listEl.innerHTML = `<p class="text-xs text-[#5B7F6E] md:col-span-2">${state.lang === 'ml' ? 'ഏറ്റവും പുതിയ സർക്കാർ/വാർത്താ അലർട്ടുകൾ പരിശോധിക്കുന്നു...' : 'Checking for latest government & cosmetic ban alerts...'}</p>`;
+
+      let items = [];
+      let updatedLabel = '';
+
+      // Source 1: Local daily-updated alerts.json (automatically updated every morning by GitHub Actions!)
+      try {
+        const r1 = await fetch('./alerts.json?t=' + Date.now());
+        if (r1.ok) {
+          const j1 = await r1.json();
+          if (j1 && Array.isArray(j1.items) && j1.items.length) {
+            items = j1.items;
+            updatedLabel = j1.updatedAt ? `Auto-updated: ${j1.updatedAt}` : 'Updated daily via GitHub Actions';
+          }
+        }
+      } catch (e) {}
+
+      // Source 2: Live public RSS-to-JSON feed for Kerala Operation Soundarya / CDSCO / India banned cosmetics news
+      if (!items.length || forceRefresh) {
+        try {
+          const rssUrl = encodeURIComponent('https://news.google.com/rss/search?q=("Operation+Soundarya"+OR+"banned+cosmetics"+OR+"mercury+fairness+cream"+OR+"CDSCO+cosmetic+alert")+India+OR+Kerala&hl=en-IN&gl=IN&ceid=IN:en');
+          const r2 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+          if (r2.ok) {
+            const j2 = await r2.json();
+            if (j2 && j2.status === 'ok' && Array.isArray(j2.items) && j2.items.length) {
+              items = j2.items.slice(0, 6).map(x => ({
+                title: x.title || 'Cosmetic Safety Alert',
+                date: x.pubDate ? x.pubDate.split(' ')[0] : 'Recent',
+                source: x.author || 'News Alert',
+                url: x.link || '#'
+              }));
+              updatedLabel = `Live Checked: ${new Date().toLocaleString()}`;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // Source 3: Built-in verified fallback items if offline
+      if (!items.length) {
+        items = [
+          { title: 'Kerala cracks down on mercury-laced fairness creams; 69 cases registered under Operation Soundarya', date: '2026-11-30', source: 'Mathrubhumi', url: 'https://english.mathrubhumi.com/news/kerala/kerala-cracks-down-on-mercury-laced-fairness-creams-69-cases-registered-under-operation-soundarya-e2kam4mx' },
+          { title: 'Mercury in cosmetics: What does the Kerala case reveal about health risks of skin-lightening creams', date: '2026-11-26', source: 'The Hindu', url: 'https://www.thehindu.com/sci-tech/health/mercury-in-cosmetics-what-does-the-kerala-case-reveal-about-the-health-risks-of-skin-lightening-creams-explained/article71745820.ece' },
+          { title: 'Pakistani beauty cream seized in Maharashtra found with mercury 48,000 times over limit', date: '2026-11-13', source: 'Times of India', url: 'https://timesofindia.indiatimes.com/india/pakistani-beauty-cream-seized-in-maharashtra-found-with-mercury-48000-times-over-limit/articleshow/135800418.cms' },
+          { title: 'CDSCO public health alert against unauthorised Goree & Chandni whitening creams', date: '2026-09-08', source: 'CDSCO Alert Summary', url: 'https://skinqure.in/skin-care/goree-beauty-cream-mercury-health-alert/' }
+        ];
+        updatedLabel = 'Verified Official Alerts (Tap Refresh when online)';
+      }
+
+      liveAlertsCache = { items, updatedLabel };
+      if (updEl) updEl.textContent = updatedLabel;
+      if (badgeEl) badgeEl.textContent = String(items.length);
+      renderLiveNewsItems(liveAlertsCache);
+    }
+
+    function renderLiveNewsItems(payload) {
+      const listEl = document.getElementById('liveNewsFeedList');
+      if (!listEl || !payload) return;
+      listEl.innerHTML = payload.items.map(n => `
+        <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-red-100 bg-[#FFFDFD] hover:bg-red-50/60 p-3 transition-colors space-y-1">
+          <div class="flex items-center justify-between gap-2 text-[10px] font-bold text-red-800">
+            <span>🔔 ${escapeHtml(n.source || 'Alert')}</span>
+            <span class="text-[#5B7F6E] font-medium">${escapeHtml(n.date || '')}</span>
+          </div>
+          <p class="text-xs font-semibold text-mint-900 leading-snug">${escapeHtml(n.title)}</p>
+          <span class="inline-block text-[10px] font-bold text-mint-800 hover:underline">Read Full Alert ↗</span>
+        </a>
+      `).join('');
+    }
+
+    function renderBannedAlertsView() {
+      const grid = document.getElementById('bannedProductsGrid');
+      if (!grid) return;
+      const q = (document.getElementById('alertsSearchInput')?.value || '').trim().toLowerCase();
+      const isMl = state.lang === 'ml';
+
+      const hEl = document.getElementById('alertsHeading');
+      if (hEl) hEl.textContent = isMl ? 'കേരളം & ഇന്ത്യ — മെർക്കുറി / നിരോധിത സൗന്ദര്യവർദ്ധക ഉൽപ്പന്നങ്ങളുടെ ലിസ്റ്റ്' : 'Kerala & India Mercury / Banned Cosmetics Alerts';
+
+      const items = BANNED_MERCURY_PRODUCTS.filter(p => !q || p.name.toLowerCase().includes(q) || p.authority.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q));
+      if (!items.length) {
+        grid.innerHTML = '<div class="md:col-span-2 lg:col-span-3 skincare-card p-6 text-center text-xs text-[#456B59]">No matching product found in the current watchlist. Always check the ingredient label for missing manufacturer details or instant-whitening claims.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(p => `
+        <div class="skincare-card p-5 border-red-200 bg-white flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-900 text-[10px] font-bold">🚫 ${escapeHtml(p.status)}</span>
+            </div>
+            <h3 class="font-display font-bold text-sm text-red-950">${escapeHtml(p.name)}</h3>
+            <p class="text-[11px] font-semibold text-[#456B59]">${escapeHtml(p.origin)}</p>
+            <div class="rounded-xl bg-red-50 border border-red-100 px-3 py-2 text-[11px] text-red-900">
+              <strong>${isMl ? 'കണ്ടെത്തിയ മെർക്കുറി' : 'Mercury / Issue'}:</strong> ${escapeHtml(p.mercury)}
+            </div>
+            <p class="text-xs text-[#355A49] leading-relaxed">${escapeHtml(isMl ? p.riskMl : p.riskEn)}</p>
+            <p class="text-[10px] text-[#5B7F6E]"><strong>${isMl ? 'മുന്നറിയിപ്പ് നൽകിയത്' : 'Flagged by'}:</strong> ${escapeHtml(p.authority)}</p>
+          </div>
+          <div class="pt-2.5 border-t border-red-100 flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold text-red-700">${isMl ? 'വാങ്ങരുത് / ഉപയോഗിക്കരുത്' : 'Do Not Buy / Use'}</span>
+            <a href="${p.sourceUrl}" target="_blank" rel="noopener noreferrer" class="font-semibold text-mint-800 hover:underline">${escapeHtml(p.sourceLabel)} ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function loadSample(key, saveToHistory = true) {
       const sample = SAMPLE_PRODUCTS[key];
       if (!sample) return;
@@ -3370,6 +3652,8 @@
         document.getElementById('domainMismatchBanner').classList.add('hidden');
         document.getElementById('topScoreBoard').classList.add('hidden');
         document.getElementById('easyGuideSection').classList.add('hidden');
+        document.getElementById('seeResultJumpBtn').classList.add('hidden');
+        document.getElementById('criticalMercuryBanner').classList.add('hidden');
         state.detectedDomain = null;
         state.detectedCategoryLabel = '';
         state.analysis = null;
@@ -3490,27 +3774,18 @@
         switchTab(openTab);
       }
 
-      function toggleRightHistoryPanel(forceClose = false) {
-        const drawer = document.getElementById('chatHistoryDrawer');
-        const msgs = document.getElementById('chatMessages');
-        const showHistory = forceClose ? false : drawer.classList.contains('hidden');
-        if (showHistory) {
-          drawer.classList.remove('hidden');
-          msgs.classList.add('hidden');
-        } else {
-          drawer.classList.add('hidden');
-          msgs.classList.remove('hidden');
-        }
-      }
-      document.getElementById('viewAllHistoryBtn').addEventListener('click', () => { toggleRightHistoryPanel(true); switchTab('history'); });
-      document.getElementById('chatHistoryQuickBtn').addEventListener('click', () => toggleRightHistoryPanel(false));
-      document.getElementById('closeChatHistoryBtn').addEventListener('click', () => toggleRightHistoryPanel(true));
-      document.getElementById('inlineHistoryList').addEventListener('click', e => {
-        const btn = e.target.closest('button[data-inline-open]');
-        if (btn) {
-          toggleRightHistoryPanel(true);
-          restoreFromHistory(btn.dataset.inlineOpen, 'analyzer');
-        }
+      document.getElementById('chatHistoryQuickBtn').addEventListener('click', () => switchTab('history'));
+      document.getElementById('tabAlertsBtn').addEventListener('click', () => switchTab('alerts'));
+      document.getElementById('openAlertsFromBannerBtn').addEventListener('click', () => switchTab('alerts'));
+      document.getElementById('alertsSearchInput').addEventListener('input', renderBannedAlertsView);
+      document.getElementById('refreshLiveNewsBtn').addEventListener('click', () => {
+        fetchLiveCosmeticAlerts(true);
+        showToast(state.lang === 'ml' ? 'പുതിയ അലർട്ടുകൾ പരിശോധിക്കുന്നു...' : 'Refreshing live government & news alerts...');
+      });
+      fetchLiveCosmeticAlerts(false);
+      document.getElementById('seeResultJumpBtn').addEventListener('click', () => {
+        const tb = document.getElementById('topScoreBoard');
+        if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
       document.getElementById('historyListGrid').addEventListener('click', e => {
