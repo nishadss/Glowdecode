@@ -8,6 +8,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -110,6 +111,13 @@
       #reportSection {
         display: block !important;
       }
+    }
+    @keyframes scanLaser {
+      0%, 100% { top: 10%; }
+      50% { top: 86%; }
+    }
+    .barcode-laser {
+      animation: scanLaser 1.8s ease-in-out infinite;
     }
   </style>
 </head>
@@ -219,6 +227,55 @@
         </div>
       </div>
 
+      <!-- TOP LIVE SCOREBOARD (Always visible without scrolling down!) -->
+      <div id="topScoreBoard" class="hidden skincare-card p-4 sm:p-5 bg-gradient-to-r from-white via-[#F6FCF8] to-[#ECF8F1] border-2 border-[#BFE0CC]">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- Overall Score Ring + Product -->
+          <div class="md:col-span-5 flex items-center gap-3.5">
+            <div class="relative w-16 h-16 shrink-0">
+              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#E2F1E8" stroke-width="6"></circle>
+                <circle id="topOverallRing" cx="32" cy="32" r="26" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="score-ring-progress"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="topOverallNum" class="font-display font-extrabold text-base leading-none text-mint-900">--</span>
+                <span class="text-[9px] text-[#456B59]">/100</span>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-mint-700" id="topCatLabel">Overall Safety Score</p>
+              <h3 id="topProductTitle" class="font-display font-extrabold text-base text-mint-900 truncate">—</h3>
+              <span id="topOverallBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold badge-info">—</span>
+            </div>
+          </div>
+
+          <!-- Personal Skin/Hair/Body Rating + Quick Profile Switcher -->
+          <div class="md:col-span-4 rounded-2xl bg-white border border-[#CBE2D5] p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="topPersonalLabel" class="text-xs font-bold text-mint-900">Your Profile Match</span>
+              <span id="topPersonalScore" class="font-display font-extrabold text-sm text-mint-900">--/100</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#E5F2EB] overflow-hidden">
+              <div id="topPersonalBar" class="h-full rounded-full transition-all duration-500 bg-mint-700" style="width:0%"></div>
+            </div>
+            <p id="topPersonalNote" class="text-[11px] text-[#456B59] line-clamp-2">Pick your profile below to check your personal rating:</p>
+            <div id="topProfileChips" class="flex flex-wrap gap-1 pt-0.5"></div>
+          </div>
+
+          <!-- Quick Pills: pH + Country Bans + Guide Jump -->
+          <div class="md:col-span-3 flex flex-wrap md:flex-col gap-1.5 md:items-end justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              <span id="topPhPill" class="px-2.5 py-1 rounded-full text-[10px] font-bold badge-info">pH --</span>
+              <span id="topBanPill" class="px-2.5 py-1 rounded-full text-[10px] font-bold badge-info">Bans: --</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="#easyGuideSection" class="text-xs font-bold text-mint-800 hover:underline">Ingredient Guide ↓</a>
+              <button id="topOpenReportBtn" type="button" class="px-3 py-1 rounded-lg bg-mint-800 hover:bg-mint-900 text-white text-xs font-semibold">Full Report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Two-Column Workspace: Left = Input + Live Score Summary, Right = AI Analyst Chatbot -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
@@ -249,6 +306,43 @@
               </div>
               <div id="urlStatusBox" class="hidden text-[11px] text-[#355A49] bg-white rounded-xl border border-[#DCEEE3] p-2.5 space-y-1.5"></div>
             </div>
+
+            <!-- Barcode Scanner & Lookup (Open Beauty Facts + Web Fallback) -->
+            <div class="p-3 rounded-2xl bg-[#F4FBF7] border border-[#CBE2D5] space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="barcodeInput" class="text-xs font-bold text-mint-900 flex items-center gap-1.5">
+                  <i data-lucide="barcode" class="w-3.5 h-3.5 text-mint-700"></i>
+                  <span>Add / Scan Barcode (Optional)</span>
+                </label>
+                <button id="scanBarcodeCamBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-[#CBE2D5] hover:bg-mint-100 text-[11px] font-semibold text-mint-900 flex items-center gap-1">
+                  <i data-lucide="scan" class="w-3 h-3 text-mint-700"></i>
+                  <span>Scan Barcode</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="barcodeInput" type="text" inputmode="numeric" placeholder="Enter barcode number (e.g. 8901030875083)..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#CBE2D5] bg-white text-xs text-mint-900 focus:outline-none focus:ring-2 focus:ring-mint-500" />
+                <button id="lookupBarcodeBtn" type="button" class="px-3 py-2 rounded-xl bg-mint-800 hover:bg-mint-900 text-white text-xs font-semibold shrink-0 transition-colors">Check Barcode</button>
+              </div>
+              <div id="barcodeStatusBox" class="hidden text-[11px] text-[#355A49] bg-white rounded-xl border border-[#DCEEE3] p-2.5 space-y-1.5"></div>
+            </div>
+
+            <!-- Optional AI Vision (Gemini API Key for 100% AI Photo Reading) -->
+            <details class="rounded-2xl border border-[#D4E8DC] bg-[#FAFDFA] px-3 py-2 text-xs">
+              <summary class="cursor-pointer font-semibold text-mint-900 flex items-center justify-between">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-mint-700"></i>
+                  <span>AI Vision Mode (Optional Gemini API Key for 100% OCR Accuracy)</span>
+                </span>
+                <span id="aiVisionBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-info">OFF</span>
+              </summary>
+              <div class="pt-2.5 space-y-2">
+                <p class="text-[11px] text-[#456B59]">Add your free Google AI Studio API key to read curved/glossy labels with Gemini AI instead of basic browser OCR (stored only in your browser).</p>
+                <div class="flex items-center gap-1.5">
+                  <input id="geminiKeyInput" type="password" placeholder="Paste Gemini API key (AIza...)" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-[#CBE2D5] bg-white text-xs text-mint-900" />
+                  <button id="saveGeminiKeyBtn" type="button" class="px-3 py-1.5 rounded-xl bg-mint-800 text-white text-xs font-semibold">Save</button>
+                </div>
+              </div>
+            </details>
 
             <!-- Photo Upload & Camera Capture (also supports Ctrl+V screenshot paste!) -->
             <div class="space-y-2">
@@ -286,32 +380,47 @@
               </div>
             </div>
 
-            <!-- Care Domain Selector (Skin / Hair / Body & Soap) -->
+            <!-- Product Metadata (Name + Actual Product Type) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="productNameInput" data-i18n="product_name" class="block text-xs font-semibold text-mint-900 mb-1">Product Name</label>
+                <input id="productNameInput" type="text" placeholder="e.g. Pears Soap / Cetaphil" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-mint-900 focus:outline-none focus:ring-2 focus:ring-mint-500" />
+              </div>
+              <div>
+                <label for="productCategorySelect" data-i18n="product_category" class="block text-xs font-semibold text-mint-900 mb-1">Actual Product Type</label>
+                <select id="productCategorySelect" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-mint-900 focus:outline-none focus:ring-2 focus:ring-mint-500">
+                  <optgroup label="Face / Skin Products">
+                    <option value="Moisturizer / Leave-On">Moisturizer / Leave-On</option>
+                    <option value="Serum / Treatment (Leave-On)">Serum / Treatment (Leave-On)</option>
+                    <option value="Cleanser / Rinse-Off">Face Wash / Cleanser</option>
+                    <option value="Sunscreen / UV Protection">Sunscreen / UV Protection</option>
+                    <option value="Toner / Essence">Toner / Essence</option>
+                    <option value="Makeup / Color Cosmetic">Makeup / Color Cosmetic</option>
+                  </optgroup>
+                  <optgroup label="Body &amp; Soap Products">
+                    <option value="Bath Soap / Bar">Bath Soap / Bar</option>
+                    <option value="Body Wash / Shower Gel">Body Wash / Shower Gel</option>
+                    <option value="Body Lotion / Butter">Body Lotion / Butter</option>
+                    <option value="Body Scrub / Exfoliant">Body Scrub / Exfoliant</option>
+                    <option value="Deodorant / Roll-On">Deodorant / Roll-On</option>
+                  </optgroup>
+                  <optgroup label="Hair Care Products">
+                    <option value="Hair Serum / Leave-In">Hair Serum / Leave-In</option>
+                    <option value="Shampoo / Scalp Cleanser">Shampoo / Scalp Cleanser</option>
+                    <option value="Conditioner / Hair Mask">Conditioner / Hair Mask</option>
+                    <option value="Hair Oil / Scalp Serum">Hair Oil / Scalp Serum</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <!-- Intended Usage Area Selector (Where will you use this product?) -->
             <div>
-              <label data-i18n="domain_label" class="block text-xs font-semibold text-mint-900 mb-1.5">Care Type (Auto-detected on photo scan)</label>
+              <label data-i18n="domain_label" class="block text-xs font-semibold text-mint-900 mb-1.5">Where are you using it? (Face / Hair / Body)</label>
               <div id="domainToggleGroup" class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF7F2] border border-[#D4E8DC]">
                 <button type="button" data-domain="skin" class="domain-btn py-1.5 px-2 rounded-lg text-xs font-bold transition-all bg-mint-800 text-white shadow-sm">Face / Skin</button>
                 <button type="button" data-domain="hair" class="domain-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-mint-900 hover:bg-white/80">Hair Care</button>
                 <button type="button" data-domain="body" class="domain-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-mint-900 hover:bg-white/80">Body &amp; Soap</button>
-              </div>
-            </div>
-
-            <!-- Product Metadata -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="productNameInput" data-i18n="product_name" class="block text-xs font-semibold text-mint-900 mb-1">Product Name</label>
-                <input id="productNameInput" type="text" placeholder="e.g. HydraCalm Barrier Cream" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-mint-900 focus:outline-none focus:ring-2 focus:ring-mint-500" />
-              </div>
-              <div>
-                <label for="productCategorySelect" data-i18n="product_category" class="block text-xs font-semibold text-mint-900 mb-1">Product Category</label>
-                <select id="productCategorySelect" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-mint-900 focus:outline-none focus:ring-2 focus:ring-mint-500">
-                  <option value="Moisturizer / Leave-On">Moisturizer / Leave-On</option>
-                  <option value="Serum / Treatment (Leave-On)">Serum / Treatment (Leave-On)</option>
-                  <option value="Cleanser / Rinse-Off">Cleanser / Rinse-Off</option>
-                  <option value="Sunscreen / UV Protection">Sunscreen / UV Protection</option>
-                  <option value="Toner / Essence">Toner / Essence</option>
-                  <option value="Makeup / Color Cosmetic">Makeup / Color Cosmetic</option>
-                </select>
               </div>
             </div>
 
@@ -502,6 +611,26 @@
           </form>
         </div>
 
+      </div>
+
+      <!-- REDESIGNED EASY-TO-UNDERSTAND COMPLETE INGREDIENT GUIDE -->
+      <div id="easyGuideSection" class="hidden skincare-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E1EFE7] pb-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-mint-900 flex items-center gap-2">
+              <i data-lucide="book-open-check" class="w-5 h-5 text-mint-700"></i>
+              <span id="easyGuideHeading">Complete Ingredient Guide (Easy View)</span>
+            </h3>
+            <p id="easyGuideSub" class="text-xs text-[#456B59]">Clear, color-coded breakdown of what each ingredient does and whether it is safe or needs caution.</p>
+          </div>
+          <div id="guideFilterGroup" class="flex flex-wrap gap-1.5">
+            <button type="button" data-gfilter="ALL" class="gfilter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-mint-800 text-white">All</button>
+            <button type="button" data-gfilter="BENEFICIAL" class="gfilter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200">✓ Beneficial</button>
+            <button type="button" data-gfilter="CAUTION" class="gfilter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">⚠ Caution</button>
+            <button type="button" data-gfilter="HIGH" class="gfilter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-900 border border-red-200">🚫 High / Banned</button>
+          </div>
+        </div>
+        <div id="easyGuideCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
     </section>
 
@@ -845,11 +974,11 @@
     </button>
   </nav>
 
-  <!-- Live In-App Camera Modal (Fixes Android Gallery-Only Bug!) -->
-  <div id="liveCameraModal" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-between p-4 no-print">
+  <!-- Live In-App Camera Modal (Supports Photo Mode & Dedicated QR-Style Barcode Scanner Mode) -->
+  <div id="liveCameraModal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-between p-4 no-print">
     <div class="w-full max-w-lg flex items-center justify-between text-white">
       <div>
-        <h3 class="font-display font-bold text-sm sm:text-base">Scan Product Label (Camera)</h3>
+        <h3 id="camModalTitle" class="font-display font-bold text-sm sm:text-base">Scan Product Label (Camera)</h3>
         <p id="camCaptureCountText" class="text-xs text-emerald-200">Point at Front or Back label &amp; tap Capture</p>
       </div>
       <div class="flex items-center gap-2">
@@ -857,22 +986,44 @@
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>Flip</span>
         </button>
-        <button id="closeCameraModalBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">Done</button>
+        <button id="closeCameraModalBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">Close</button>
       </div>
     </div>
 
-    <div class="relative w-full max-w-lg flex-1 my-3 rounded-2xl overflow-hidden bg-black border border-white/20 flex items-center justify-center">
-      <video id="liveCameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
-      <div class="pointer-events-none absolute inset-6 border-2 border-dashed border-emerald-300/70 rounded-xl"></div>
+    <div class="relative w-full max-w-lg flex-1 my-3 rounded-2xl overflow-hidden bg-zinc-900 border border-white/20 flex items-center justify-center">
+      <video id="liveCameraVideo" autoplay playsinline webkit-playsinline muted disablePictureInPicture class="w-full h-full object-cover"></video>
+
+      <!-- Photo Label Frame -->
+      <div id="photoGuideFrame" class="pointer-events-none absolute inset-6 border-2 border-dashed border-emerald-300/70 rounded-xl"></div>
+
+      <!-- Dedicated QR/Barcode Scanner Viewfinder + Laser Line -->
+      <div id="barcodeGuideFrame" class="hidden pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-black/35">
+        <div id="barcodeViewBox" class="relative w-72 sm:w-80 h-44 rounded-2xl border-2 border-emerald-400 bg-transparent shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] overflow-hidden">
+          <div class="barcode-laser absolute inset-x-3 h-0.5 bg-emerald-400 shadow-[0_0_10px_#34d399]"></div>
+        </div>
+        <p id="barcodeScanHint" class="mt-4 px-4 py-1.5 rounded-full bg-black/70 text-emerald-200 text-xs font-semibold">Align barcode inside the box</p>
+        <div id="barcodeDetectedToast" class="hidden mt-3 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-lg flex items-center gap-1.5">
+          <span>✓ Barcode Detected:</span>
+          <span id="barcodeDetectedCode"></span>
+        </div>
+      </div>
     </div>
 
-    <div class="w-full max-w-lg flex items-center justify-center gap-4 pb-2">
+    <!-- Photo Capture Controls (Hidden during QR-style Barcode Scan) -->
+    <div id="photoCameraControls" class="w-full max-w-lg flex items-center justify-center gap-4 pb-2">
       <button id="fallbackFileCamBtn" type="button" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-medium">Device Picker</button>
       <button id="captureShutterBtn" type="button" class="w-16 h-16 rounded-full bg-white border-4 border-emerald-400 shadow-lg flex items-center justify-center active:scale-95 transition-transform" aria-label="Capture photo">
         <span class="w-12 h-12 rounded-full bg-emerald-600 block"></span>
       </button>
       <button id="camDoneScanBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Use Photos</button>
     </div>
+
+    <!-- Barcode Mode Bottom Bar -->
+    <div id="barcodeCameraControls" class="hidden w-full max-w-lg flex items-center justify-center gap-3 pb-2">
+      <button id="barcodeSnapFallbackBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">📷 Snap &amp; Read Barcode</button>
+      <button id="barcodeCancelBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">Cancel</button>
+    </div>
+
     <canvas id="cameraCaptureCanvas" class="hidden"></canvas>
   </div>
 
@@ -951,6 +1102,7 @@
       'aqua': { canonical: 'Aqua (Water)', func: 'Solvent and formulation base', type: 'Mineral-based / Natural', category: 'Solvent', concern: 'None for normal cosmetic use.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
       'water': { alias: 'aqua' },
       'glycerin': { canonical: 'Glycerin', func: 'Humectant that draws moisture into the stratum corneum', type: 'Naturally derived or synthetic', category: 'Humectant', concern: 'Well-tolerated; very high concentrations without water can feel sticky.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: true, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'glycerine': { alias: 'glycerin' },
       'niacinamide': { canonical: 'Niacinamide (Vitamin B3)', func: 'Barrier-supporting active; reduces redness and regulates sebum', type: 'Synthetic (nature-identical vitamin)', category: 'Active Ingredient', concern: 'Generally well-tolerated; concentrations above 5–10% may cause mild flushing in sensitive skin.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: true, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
       'ceramide np': { canonical: 'Ceramide NP', func: 'Skin-identical lipid that restores skin barrier integrity', type: 'Synthetic / Bio-fermented', category: 'Active Ingredient', concern: 'Very low irritation potential; suitable for compromised barriers.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: true, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
       'ceramide ap': { canonical: 'Ceramide AP', func: 'Skin-identical lipid supporting barrier moisture retention', type: 'Synthetic / Bio-fermented', category: 'Active Ingredient', concern: 'Very low irritation potential.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: true, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
@@ -1076,6 +1228,12 @@
       'cocamide dea': { canonical: 'Cocamide DEA', func: 'Foam booster and surfactant thickener', type: 'Synthetic / Coconut-derived', category: 'Surfactant', concern: 'Listed as a potential carcinogen (IARC 2B / California Prop 65) due to nitrosamine impurity risks; restricted in cosmetics.', evidence: 'Established', risk: 'HIGH CONCERN', beneficial: false, allergen: true, irritant: true, pregnancy: 'moderate', baby: 'high', banned: true, restrictedCountries: ['California Prop 65 (Warning)', 'EU (Nitrosamine Purity Limits)'], regulatory: 'Restricted due to free diethanolamine/nitrosamine contamination limits.' },
       'cocamide mea': { canonical: 'Cocamide MEA', func: 'Foam stabilizer and viscosity builder', type: 'Synthetic / Coconut-derived', category: 'Surfactant', concern: 'Safer than Cocamide DEA, though can still cause mild dryness/irritation in sensitive skin.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'moderate' },
       'sodium tallowate': { canonical: 'Sodium Tallowate', func: 'Saponified animal-fat soap cleansing base', type: 'Animal-derived (saponified tallow)', category: 'Soap Base', concern: 'High alkaline pH (9–10.5) soap base that can strip surface lipids and cause dryness/tightness.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
+      'sodium stearate': { canonical: 'Sodium Stearate', func: 'Saponified fatty-acid soap base and bar hardener (common in glycerin soaps)', type: 'Naturally derived or synthetic', category: 'Soap Base', concern: 'Alkaline soap salt (pH ~9–10); gentler when paired with glycerin/sorbitol for body use, but can be drying on facial skin.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
+      'sodium palmitate': { alias: 'sodium palmate' },
+      'sodium laurate': { canonical: 'Sodium Laurate', func: 'Saponified lauric-acid lathering soap base', type: 'Naturally derived', category: 'Soap Base', concern: 'Strong cleansing alkaline soap salt; can strip moisture if used on face or dry skin.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
+      'sodium myristate': { canonical: 'Sodium Myristate', func: 'Saponified myristic-acid soap cleansing base', type: 'Naturally derived', category: 'Soap Base', concern: 'Alkaline lathering soap base; best kept for rinse-off body cleansing.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
+      'sodium rosinate': { canonical: 'Sodium Rosinate', func: 'Rosin-derived transparency & lathering agent in glycerin soaps', type: 'Naturally derived (pine rosin)', category: 'Soap Base', concern: 'Can occasionally trigger contact allergy in rosin-sensitive individuals; alkaline pH.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: true, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
+      'rosin': { alias: 'sodium rosinate' },
       'potassium palmate': { canonical: 'Potassium Palmate', func: 'Saponified liquid/soft soap base', type: 'Naturally derived', category: 'Soap Base', concern: 'Alkaline soap salt (pH 9–10); can dry out sensitive or eczema-prone skin.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
       'sodium olivate': { canonical: 'Sodium Olivate', func: 'Saponified olive oil soap base', type: 'Naturally derived', category: 'Soap Base', concern: 'Milder than coconut/palm soap salts, but still has an alkaline pH (9–10) that may dry sensitive skin.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate', soapAlkaline: true },
       'tetrasodium edta': { canonical: 'Tetrasodium EDTA', func: 'Chelating agent preventing soap scum and rancidity', type: 'Synthetic', category: 'Stabilizer', concern: 'Low concern at typical cosmetic levels (<0.5%); enhances formula stability.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
@@ -1098,7 +1256,12 @@
       'ci 77492': { canonical: 'CI 77492 (Iron Oxides)', func: 'Mineral yellow/ochre pigment', type: 'Mineral-based', category: 'Colorant', concern: 'Well-tolerated mineral colorant.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
       'ci 12490': { canonical: 'CI 12490 (Pigment Red 5)', func: 'Synthetic red cosmetic colorant', type: 'Synthetic', category: 'Colorant', concern: 'Purely aesthetic dye; rare sensitivity.', evidence: 'Limited', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'moderate' },
       'ci 74160': { canonical: 'CI 74160 (Pigment Blue 15)', func: 'Synthetic blue cosmetic colorant', type: 'Synthetic', category: 'Colorant', concern: 'Purely aesthetic dye; restricted from eye-area cosmetics in some regions.', evidence: 'Limited', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'moderate' },
-      'peg-7 glyceryl cocoate': { canonical: 'PEG-7 Glyceryl Cocoate', func: 'Refatting emollient and mild surfactant', type: 'Synthetic / Coconut-derived', category: 'Emollient', concern: 'Helps reduce surfactant harshness; low irritation.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' }
+      'peg-7 glyceryl cocoate': { canonical: 'PEG-7 Glyceryl Cocoate', func: 'Refatting emollient and mild surfactant', type: 'Synthetic / Coconut-derived', category: 'Emollient', concern: 'Helps reduce surfactant harshness; low irritation.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'peg-4': { canonical: 'PEG-4', func: 'Humectant, solvent, and viscosity modifier', type: 'Synthetic', category: 'Humectant', concern: 'Low irritation potential in rinse-off soaps at typical cosmetic levels.', evidence: 'Established', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'low' },
+      'isopropyl alcohol': { canonical: 'Isopropyl Alcohol', func: 'Solvent and clarity agent in transparent soaps', type: 'Synthetic', category: 'Solvent', concern: 'Can be drying in leave-on products; minimal contact time in rinse-off soaps, though trace amounts may add dryness on very dry skin.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: false, irritant: true, pregnancy: 'low', baby: 'moderate' },
+      'sodium metabisulfite': { canonical: 'Sodium Metabisulfite', func: 'Antioxidant and preservative preventing discoloration', type: 'Synthetic / Mineral salt', category: 'Antioxidant', concern: 'Low concern for most users at trace levels (<0.1%), though sulfites can occasionally trigger sensitivity in sulfite-allergic individuals.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: true, irritant: false, pregnancy: 'low', baby: 'moderate' },
+      'cinnamal': { canonical: 'Cinnamal (Cinnamaldehyde)', func: 'Cinnamon-scented fragrance component', type: 'Naturally derived or synthetic', category: 'Fragrance', concern: 'EU-recognized fragrance allergen with higher skin-sensitization potential in susceptible individuals.', evidence: 'Established', risk: 'MODERATE CONCERN', beneficial: false, allergen: true, irritant: true, pregnancy: 'low', baby: 'moderate', regulatory: 'Declarable fragrance allergen in the EU above 0.001% (leave-on) or 0.01% (rinse-off).' },
+      'ci 47005': { canonical: 'CI 47005 (Yellow 10)', func: 'Synthetic yellow cosmetic colorant', type: 'Synthetic', category: 'Colorant', concern: 'Purely aesthetic dye; rare sensitivity in dye-allergic users.', evidence: 'Limited', risk: 'LOW CONCERN', beneficial: false, allergen: false, irritant: false, pregnancy: 'low', baby: 'moderate' }
     };
 
     const DOMAIN_CONFIG = {
@@ -1377,7 +1540,7 @@
         .filter(Boolean);
 
       const items = tokens.map(lookupIngredient);
-      const isRinseOff = /rinse-off|cleanser/i.test(category);
+      const isRinseOff = /rinse-off|cleanser|soap|bar|body wash|shampoo|scrub/i.test(category);
       const unclearItems = items.filter(i => i.isUnclear);
       const highItems = items.filter(i => i.risk === 'HIGH CONCERN');
       const modItems = items.filter(i => i.risk === 'MODERATE CONCERN');
@@ -1440,6 +1603,23 @@
         if (allergens.length >= 3) score -= 6;
         if (interactions.length > 1) score -= 6;
         if (unclearItems.length > 0) score -= Math.min(10, unclearItems.length * 3);
+
+        // Context-aware score adjustment based on Actual Product Type vs. Intended Use Area (Face / Hair / Body)
+        const prodHome = getCategoryDomain(category);
+        if (prodHome === 'body' && /soap|bar/i.test(category)) {
+          if (state.domain === 'skin') {
+            // Using bath soap on delicate facial skin: penalize alkaline/cleansing harshness for face
+            score -= (hasAlkalineSoapBase ? 16 : 8);
+            score = Math.min(score, 58);
+          } else if (state.domain === 'hair') {
+            // Using bath soap on hair: strongly unsuitable
+            score -= 26;
+            score = Math.min(score, 42);
+          }
+        } else if (prodHome === 'hair' && state.domain === 'skin') {
+          score -= 18;
+          score = Math.min(score, 54);
+        }
 
         // Cap harsh alkaline soaps or products with banned/high-concern items so they NEVER falsely show "Safe / Low Concern (80+)"
         if (highItems.length > 0) score = Math.min(score, 58);
@@ -2096,8 +2276,133 @@
           ? 'Appears suitable for regular cosmetic use for most consumers, subject to individual skin tolerance and standard patch testing.'
           : 'Usable with caution for non-sensitive skin types if introduced gradually; monitor closely for dryness or irritation.';
 
+      // Populate TOP LIVE SCOREBOARD (Visible at top without scrolling!)
+      const topBoard = document.getElementById('topScoreBoard');
+      if (topBoard) {
+        topBoard.classList.remove('hidden');
+        document.getElementById('topProductTitle').textContent = a.productName;
+        document.getElementById('topCatLabel').textContent = `${a.category} · ${a.items.length} ingredients`;
+        document.getElementById('topOverallNum').textContent = a.score !== null ? a.score : '--';
+        const topRing = document.getElementById('topOverallRing');
+        topRing.style.stroke = a.ringColor;
+        topRing.style.strokeDashoffset = a.score !== null ? 163.36 - (a.score / 100) * 163.36 : 163.36;
+        const topBadge = document.getElementById('topOverallBadge');
+        topBadge.textContent = a.score !== null ? `${trBand(a.band)} (${a.score}/100)` : (state.lang === 'ml' ? 'വീണ്ടും സ്കാൻ ചെയ്യുക' : 'RESCAN NEEDED');
+        topBadge.className = `inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeClass(a.overallLabel)}`;
+
+        const topPLabel = document.getElementById('topPersonalLabel');
+        const topPScore = document.getElementById('topPersonalScore');
+        const topPBar = document.getElementById('topPersonalBar');
+        const topPNote = document.getElementById('topPersonalNote');
+        if (a.isInsufficient) {
+          topPLabel.textContent = `${a.skinProfile} Match`;
+          topPScore.textContent = '--/100';
+          topPScore.style.color = '#64748B';
+          topPBar.style.width = '0%';
+          topPNote.textContent = state.lang === 'ml' ? 'ചേരുവകൾ സ്കാൻ ചെയ്യുക' : 'Scan ingredient list for personal match.';
+        } else if (a.skinProfile !== 'General' && a.skinSuitability[a.skinProfile]) {
+          const sp = a.skinSuitability[a.skinProfile];
+          topPLabel.textContent = state.lang === 'ml' ? `${a.skinProfile} റേറ്റിംഗ്` : `${a.skinProfile} Match`;
+          topPScore.textContent = `${sp.score}/100`;
+          topPScore.style.color = sp.color;
+          topPBar.style.width = `${sp.score}%`;
+          topPBar.style.backgroundColor = sp.color;
+          topPNote.textContent = trSkinNote(a.skinProfile, sp);
+        } else {
+          topPLabel.textContent = state.lang === 'ml' ? 'പൊതു റേറ്റിംഗ്' : 'General Match';
+          topPScore.textContent = `${a.score}/100`;
+          topPScore.style.color = a.ringColor;
+          topPBar.style.width = `${a.score}%`;
+          topPBar.style.backgroundColor = a.ringColor;
+          topPNote.textContent = state.lang === 'ml' ? 'താഴെ നിങ്ങളുടെ സ്കിൻ/മുടി വിഭാഗം തിരഞ്ഞെടുക്കാം' : 'Pick a specific Skin/Hair/Body profile below.';
+        }
+
+        const topPh = document.getElementById('topPhPill');
+        if (a.phEstimate) {
+          topPh.textContent = `pH ${a.phEstimate.range}`;
+          topPh.className = `px-2.5 py-1 rounded-full text-[10px] font-bold ${badgeClass(a.phEstimate.badge)}`;
+        }
+        const topChips = document.getElementById('topProfileChips');
+        if (topChips && !topChips.children.length) {
+          const cfg = DOMAIN_CONFIG[a.domain || state.domain] || DOMAIN_CONFIG.skin;
+          topChips.innerHTML = cfg.profiles.map(p => `
+            <button type="button" data-top-skin="${escapeHtml(p)}" class="top-skin-chip px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-all ${p === state.skinProfile ? 'bg-mint-800 text-white border-mint-800' : 'bg-[#F4FBF7] text-mint-900 border-[#CBE2D5] hover:bg-mint-100'}">${escapeHtml(p)}</button>
+          `).join('');
+        }
+        const topBan = document.getElementById('topBanPill');
+        if (a.bannedItems && a.bannedItems.length) {
+          topBan.textContent = state.lang === 'ml' ? `🚫 നിരോധനം (${a.bannedItems.length})` : `🚫 Banned (${a.bannedItems.length})`;
+          topBan.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold badge-high';
+        } else {
+          topBan.textContent = state.lang === 'ml' ? '✓ നിരോധനമില്ല' : '✓ No Bans';
+          topBan.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold badge-low';
+        }
+      }
+
+      renderEasyIngredientGuide('ALL');
       updateDomainMismatchNotice();
       if (window.lucide) lucide.createIcons();
+    }
+
+    function renderEasyIngredientGuide(filterMode = 'ALL') {
+      const a = state.analysis;
+      const sec = document.getElementById('easyGuideSection');
+      const grid = document.getElementById('easyGuideCardsGrid');
+      if (!a || !sec || !grid) return;
+
+      sec.classList.remove('hidden');
+      document.getElementById('easyGuideHeading').textContent = state.lang === 'ml'
+        ? `${a.productName} — സമ്പൂർണ്ണ ചേരുവ ഗൈഡ് (${a.items.length})`
+        : `${a.productName} — Complete Ingredient Guide (${a.items.length})`;
+
+      document.querySelectorAll('.gfilter-btn').forEach(btn => {
+        const active = btn.dataset.gfilter === filterMode;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-mint-700', active);
+      });
+
+      const list = a.items.filter(it => {
+        if (filterMode === 'BENEFICIAL') return it.beneficial && it.risk === 'LOW CONCERN';
+        if (filterMode === 'CAUTION') return it.risk === 'MODERATE CONCERN' || it.risk === 'INSUFFICIENT INFORMATION';
+        if (filterMode === 'HIGH') return it.risk === 'HIGH CONCERN' || it.banned;
+        return true;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 text-center py-6 text-xs text-[#456B59]">No ingredients in this filter category.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const det = trIngredientDetails(item);
+        const borderTone = (item.risk === 'HIGH CONCERN' || item.banned)
+          ? 'border-red-300 bg-red-50/40'
+          : item.risk === 'MODERATE CONCERN'
+            ? 'border-amber-300 bg-amber-50/40'
+            : item.risk === 'LOW CONCERN'
+              ? 'border-emerald-200 bg-[#F7FCF9]'
+              : 'border-slate-200 bg-slate-50/60';
+        return `
+          <div class="rounded-2xl border ${borderTone} p-4 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-display font-bold text-sm text-mint-900">${escapeHtml(item.canonical)}</h4>
+                  <span class="text-[10px] font-semibold text-[#456B59]">${escapeHtml(det.cat)} · ${escapeHtml(det.type)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${badgeClass(item.risk)}">${trRisk(item.risk)}</span>
+              </div>
+              <p class="text-xs text-mint-900"><strong>${state.lang === 'ml' ? 'ഗുണം / ധർമ്മം' : 'What it does'}:</strong> ${escapeHtml(det.func)}</p>
+              <p class="text-xs text-[#355A49]"><strong>${state.lang === 'ml' ? 'ശ്രദ്ധിക്കേണ്ടത്' : 'Safety note'}:</strong> ${escapeHtml(det.concern)}</p>
+              ${item.bannedCountries && item.bannedCountries.length ? `<div class="flex flex-wrap gap-1 pt-0.5">${item.bannedCountries.map(c => `<span class="px-1.5 py-0.5 rounded bg-red-100 text-red-900 text-[9px] font-bold">🚫 ${escapeHtml(c)}</span>`).join('')}</div>` : ''}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-black/5 text-[10px]">
+              <span class="text-[#5B7F6E]">${item.beneficial ? (state.lang === 'ml' ? '★ ഗുണകരമായ ചേരുവ' : '★ Beneficial') : (state.lang === 'ml' ? 'ഫോർമുല ഘടകം' : 'Formulation role')}</span>
+              ${!item.isUnclear ? `<a href="https://www.google.com/search?q=${encodeURIComponent(item.canonical + ' cosmetic ingredient safety INCIDecoder')}" target="_blank" rel="noopener noreferrer" class="font-bold text-mint-800 hover:underline">Verify Online ↗</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderIngredientTable() {
@@ -2759,66 +3064,101 @@
         : 'Could not verify enough ingredients — please check the ingredient list.');
     }
 
+    function getCategoryDomain(catValue) {
+      if (!catValue) return 'skin';
+      if (/hair|shampoo|conditioner/i.test(catValue)) return 'hair';
+      if (/soap|body wash|body lotion|body scrub|deodorant/i.test(catValue)) return 'body';
+      return 'skin';
+    }
+
     function detectProductDomainAndCategory(titleText, fullText = '') {
       const titleLower = (titleText || '').toLowerCase();
       const fullLower = (fullText || '').toLowerCase();
 
       function matchRules(txt) {
-        if (/hair\s*serum|anti[- ]?frizz|split\s*end|leave[- ]?in/i.test(txt)) return { domain: 'hair', cat: 'Hair Serum / Leave-In' };
-        if (/shampoo|anti[- ]?dandruff|scalp\s*cleanser/i.test(txt)) return { domain: 'hair', cat: 'Shampoo / Scalp Cleanser' };
-        if (/conditioner|hair\s*mask/i.test(txt)) return { domain: 'hair', cat: 'Conditioner / Hair Mask' };
-        if (/hair\s*oil|scalp\s*oil/i.test(txt)) return { domain: 'hair', cat: 'Hair Oil / Scalp Serum' };
-        if (/bathing\s*bar|cleansing\s*bar|\bsoap\b/i.test(txt)) return { domain: 'body', cat: 'Bath Soap / Bar' };
-        if (/body\s*wash|shower\s*gel/i.test(txt)) return { domain: 'body', cat: 'Body Wash / Shower Gel' };
-        if (/body\s*lotion|body\s*butter/i.test(txt)) return { domain: 'body', cat: 'Body Lotion / Butter' };
-        if (/body\s*scrub/i.test(txt)) return { domain: 'body', cat: 'Body Scrub / Exfoliant' };
-        if (/deodorant|roll[- ]?on/i.test(txt)) return { domain: 'body', cat: 'Deodorant / Roll-On' };
-        if (/sunscreen|sunblock|\bspf\s*\d+|pa\+{2,}/i.test(txt)) return { domain: 'skin', cat: 'Sunscreen / UV Protection' };
-        if (/moisturi[sz]er|moisturi[sz]ing|barrier\s*cream|face\s*cream|hydrating\s*cream|night\s*cream|day\s*cream|gel\s*cream|face\s*lotion|oil[- ]?free\s*moist/i.test(txt)) return { domain: 'skin', cat: 'Moisturizer / Leave-On' };
-        if (/face\s*wash|cleanser|cleansing\s*lotion|micellar/i.test(txt)) return { domain: 'skin', cat: 'Cleanser / Rinse-Off' };
-        if (/\btoner\b|\bessence\b|face\s*mist/i.test(txt)) return { domain: 'skin', cat: 'Toner / Essence' };
-        if (/\bserum\b|ampoule|concentrate|treatment\s*(cream|gel)/i.test(txt)) return { domain: 'skin', cat: 'Serum / Treatment (Leave-On)' };
-        if (/\bcream\b|\blotion\b/i.test(txt)) return { domain: 'skin', cat: 'Moisturizer / Leave-On' };
+        if (/hair\s*serum|anti[- ]?frizz|split\s*end|leave[- ]?in/i.test(txt)) return { domain: 'hair', cat: 'Hair Serum / Leave-In', confident: true };
+        if (/shampoo|anti[- ]?dandruff|scalp\s*cleanser/i.test(txt)) return { domain: 'hair', cat: 'Shampoo / Scalp Cleanser', confident: true };
+        if (/conditioner|hair\s*mask/i.test(txt)) return { domain: 'hair', cat: 'Conditioner / Hair Mask', confident: true };
+        if (/hair\s*oil|scalp\s*oil/i.test(txt)) return { domain: 'hair', cat: 'Hair Oil / Scalp Serum', confident: true };
+        if (/bathing\s*bar|cleansing\s*bar|toilet\s*soap|glycerin\s*soap|\bsoap\b|\bpears\b|\blifebuoy\b|\bsantoor\b|\bmedimix\b|\bchandrika\b|\bcinthol\b|\bmysore\s*sandal\b|\bdettol\b|\blux\b|\bhamam\b/i.test(txt)) return { domain: 'body', cat: 'Bath Soap / Bar', confident: true };
+        if (/body\s*wash|shower\s*gel/i.test(txt)) return { domain: 'body', cat: 'Body Wash / Shower Gel', confident: true };
+        if (/body\s*lotion|body\s*butter/i.test(txt)) return { domain: 'body', cat: 'Body Lotion / Butter', confident: true };
+        if (/body\s*scrub/i.test(txt)) return { domain: 'body', cat: 'Body Scrub / Exfoliant', confident: true };
+        if (/deodorant|roll[- ]?on/i.test(txt)) return { domain: 'body', cat: 'Deodorant / Roll-On', confident: true };
+        if (/sunscreen|sunblock|\bspf\s*\d+|pa\+{2,}/i.test(txt)) return { domain: 'skin', cat: 'Sunscreen / UV Protection', confident: true };
+        if (/moisturi[sz]er|moisturi[sz]ing|barrier\s*cream|face\s*cream|hydrating\s*cream|night\s*cream|day\s*cream|gel\s*cream|face\s*lotion|oil[- ]?free\s*moist/i.test(txt)) return { domain: 'skin', cat: 'Moisturizer / Leave-On', confident: true };
+        if (/face\s*wash|cleanser|cleansing\s*lotion|micellar/i.test(txt)) return { domain: 'skin', cat: 'Cleanser / Rinse-Off', confident: true };
+        if (/\btoner\b|\bessence\b|face\s*mist/i.test(txt)) return { domain: 'skin', cat: 'Toner / Essence', confident: true };
+        if (/\bserum\b|ampoule|concentrate|treatment\s*(cream|gel)/i.test(txt)) return { domain: 'skin', cat: 'Serum / Treatment (Leave-On)', confident: true };
+        if (/\bcream\b|\blotion\b/i.test(txt)) return { domain: 'skin', cat: 'Moisturizer / Leave-On', confident: true };
         return null;
       }
 
-      // Priority 1: Product Title / Name (so a Moisturizer containing Niacinamide is NEVER misclassified as a Serum!)
+      // Priority 1: Product Title / Name
       const fromTitle = matchRules(titleLower);
       if (fromTitle) return fromTitle;
 
-      // Priority 2: Front/Full OCR text
+      // Priority 2: Soap / Cleanser base ingredients (catches Pears, Dove, etc. even if word "Soap" was cropped!)
+      if (/sodium palmate|sodium palmitate|sodium palm kernelate|sodium cocoate|sodium stearate|sodium laurate|sodium myristate|sodium tallowate|sodium olivate|sodium lauroyl isethionate|tetrasodium etidronate|sodium rosinate/i.test(fullLower)) {
+        return { domain: 'body', cat: 'Bath Soap / Bar', confident: true };
+      }
+
+      // Priority 3: Full OCR text
       const fromFull = matchRules(fullLower);
       if (fromFull) return fromFull;
 
-      // Priority 3: Soap base ingredient fallback
-      if (/sodium palmate|sodium palm kernelate|sodium cocoate/i.test(fullLower)) {
-        return { domain: 'body', cat: 'Bath Soap / Bar' };
-      }
-      return { domain: 'skin', cat: 'Moisturizer / Leave-On' };
+      // Uncertain fallback — do NOT lock as Face/Skin! Let user choose/confirm.
+      return { domain: 'skin', cat: 'Moisturizer / Leave-On', confident: false };
     }
 
+    // Smart Context-Aware Intended-Use Guidance (Actual Product Type vs. Where User Applies It)
     function updateDomainMismatchNotice() {
       const banner = document.getElementById('domainMismatchBanner');
       const txtEl = document.getElementById('domainMismatchText');
       if (!banner || !txtEl) return;
 
-      const prodName = document.getElementById('productNameInput').value.trim();
-      const inferred = state.detectedDomain
-        ? { domain: state.detectedDomain, cat: state.detectedCategoryLabel }
-        : (prodName ? detectProductDomainAndCategory(prodName, '') : null);
+      const selectedCat = document.getElementById('productCategorySelect').value;
+      const productHomeDomain = getCategoryDomain(selectedCat);
+      const useDomain = state.domain;
+      const isMl = state.lang === 'ml';
 
-      if (inferred && inferred.domain && inferred.domain !== state.domain && (state.analysis || prodName)) {
-        const expectedLabel = (DOMAIN_CONFIG[inferred.domain] || DOMAIN_CONFIG.skin).label;
-        const selectedLabel = (DOMAIN_CONFIG[state.domain] || DOMAIN_CONFIG.skin).label;
-        const prodKind = inferred.cat ? inferred.cat.split('/')[0].trim() : expectedLabel;
-        txtEl.textContent = state.lang === 'ml'
-          ? `ശ്രദ്ധിക്കുക: ഇത് ഒരു ${expectedLabel} ഉൽപ്പന്നമാണ് (${prodKind}) — ${selectedLabel}-ന് വേണ്ടി നിർമ്മിച്ചതല്ല. ചേരുവകളുടെ അടിസ്ഥാന റേറ്റിംഗിൽ മാറ്റമില്ല.`
-          : `Intended Use Notice: This product is detected as a ${expectedLabel} product (${prodKind}), not formulated for ${selectedLabel}. The base ingredient safety score remains unchanged.`;
-        banner.classList.remove('hidden');
-        if (window.lucide) lucide.createIcons();
-      } else {
+      if (!state.analysis && !document.getElementById('ingredientTextarea').value.trim()) {
         banner.classList.add('hidden');
+        return;
       }
+
+      // Same domain: clear banner unless it's a soap/cleanser with helpful pH note
+      if (productHomeDomain === useDomain) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      // Intelligent Cross-Use Clinical Warning (e.g., Bath Soap used on Face or Hair!)
+      let msg = '';
+      if (productHomeDomain === 'body' && /soap|bar/i.test(selectedCat) && useDomain === 'skin') {
+        msg = isMl
+          ? '⚠️ മുഖത്ത് ഉപയോഗിക്കുന്നതിനുള്ള മുന്നറിയിപ്പ്: ഇതൊരു ബാത്ത് സോപ്പ് (Bath Soap) ആണ്. മുഖത്തെ ചർമ്മം ശരീരത്തേക്കാൾ നേർത്തതായതിനാൽ, സോപ്പിലെ ഉയർന്ന pH-ഉം ശക്തമായ ക്ലെൻസിംഗ് സാൾട്ടുകളും മുഖത്ത് വരൾച്ചയും ബാരിയർ നഷ്ടവും ഉണ്ടാക്കാൻ സാധ്യതയുണ്ട് (മുഖത്തിന് pH 5.5 ഫേസ് വാഷ് ആണ് ഉചിതം).'
+          : 'Face Use Caution: This is a Bath Soap / Bar, not a facial cleanser. Alkaline soap salts and higher pH can strip delicate facial skin, causing dryness, tightness, or irritation. A pH-balanced (5.5) facial cleanser is safer for daily face use.';
+      } else if (productHomeDomain === 'body' && useDomain === 'hair') {
+        msg = isMl
+          ? '🚫 മുടിയിൽ ഉപയോഗിക്കരുത്: ഇതൊരു ബോഡി/സോപ്പ് ഉൽപ്പന്നമാണ്, ഹെയർ കെയറിന് വേണ്ടി നിർമ്മിച്ചതല്ല. സോപ്പ് മുടിയിൽ ഉപയോഗിച്ചാൽ ആൽക്കലൈൻ അവശിഷ്ടം (Soap scum) അടിഞ്ഞ് മുടി പരുപരുത്തതാകാനും വരണ്ട് പൊട്ടാനും സാധ്യതയുണ്ട്.'
+          : 'Not Recommended for Hair: This is a Body / Soap product, not formulated for hair or scalp. Soap bars can leave alkaline residue on hair shafts, causing cuticle roughness, frizz, and scalp buildup.';
+      } else if (productHomeDomain === 'hair' && useDomain === 'skin') {
+        msg = isMl
+          ? '⚠️ മുഖത്ത് ഉപയോഗിക്കാനുള്ളതല്ല: ഇതൊരു ഹെയർ കെയർ ഉൽപ്പന്നമാണ്. മുടിയിലെ കണ്ടീഷണറുകളും സിലിക്കോണുകളും മുഖത്തെ സുഷിരങ്ങൾ അടയ്ക്കാനും അലർജിക്കും കാരണമായേക്കാം.'
+          : 'Not Formulated for Face: This is a Hair Care product. Hair conditioning agents and heavy polymers may clog facial pores or irritate delicate facial skin.';
+      } else {
+        const expectedLabel = (DOMAIN_CONFIG[productHomeDomain] || DOMAIN_CONFIG.skin).label;
+        const selectedLabel = (DOMAIN_CONFIG[useDomain] || DOMAIN_CONFIG.skin).label;
+        const prodKind = selectedCat.split('/')[0].trim();
+        msg = isMl
+          ? `ശ്രദ്ധിക്കുക: നിങ്ങൾ തിരഞ്ഞെടുത്ത ഉൽപ്പന്നം "${prodKind}" (${expectedLabel}) ആണ് — ഇത് ${selectedLabel}-ന് വേണ്ടി നിർമ്മിച്ചതല്ല.`
+          : `Intended Use Notice: This product is set as "${prodKind}" (${expectedLabel}), which is not specifically formulated for ${selectedLabel}.`;
+      }
+
+      txtEl.textContent = msg;
+      banner.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
     }
 
     function setDomain(domainKey, preferredCategory = null) {
@@ -2833,16 +3173,25 @@
           : 'domain-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-mint-900 hover:bg-white/80';
       });
 
-      const catSel = document.getElementById('productCategorySelect');
-      catSel.innerHTML = cfg.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      if (preferredCategory && cfg.categories.includes(preferredCategory)) {
-        catSel.value = preferredCategory;
+      // Only update Actual Product Type dropdown when explicitly passed (e.g. from OCR auto-detect or Sample)
+      if (preferredCategory) {
+        const catSel = document.getElementById('productCategorySelect');
+        if (Array.from(catSel.options).some(o => o.value === preferredCategory)) {
+          catSel.value = preferredCategory;
+        }
       }
 
       const profGroup = document.getElementById('skinProfileGroup');
       profGroup.innerHTML = cfg.profiles.map((p, idx) => `
         <button type="button" data-skin="${escapeHtml(p)}" class="skin-chip px-2.5 py-1 rounded-full text-xs font-semibold border transition-all ${idx === 0 ? 'bg-mint-800 text-white border-mint-800' : 'bg-white text-mint-800 border-[#CBE2D5] hover:bg-mint-100'}">${escapeHtml(p)}</button>
       `).join('');
+
+      const topChips = document.getElementById('topProfileChips');
+      if (topChips) {
+        topChips.innerHTML = cfg.profiles.map((p, idx) => `
+          <button type="button" data-top-skin="${escapeHtml(p)}" class="top-skin-chip px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-all ${idx === 0 ? 'bg-mint-800 text-white border-mint-800' : 'bg-[#F4FBF7] text-mint-900 border-[#CBE2D5] hover:bg-mint-100'}">${escapeHtml(p)}</button>
+        `).join('');
+      }
     }
 
     function renderSuggestionsView() {
@@ -2919,6 +3268,11 @@
       document.getElementById('tabCompareBtn').addEventListener('click', () => switchTab('compare'));
       document.getElementById('tabSuggestBtn').addEventListener('click', () => switchTab('suggest'));
       document.getElementById('openFullReportBtn').addEventListener('click', () => switchTab('report'));
+      document.getElementById('topOpenReportBtn').addEventListener('click', () => switchTab('report'));
+      document.getElementById('guideFilterGroup').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-gfilter]');
+        if (btn) renderEasyIngredientGuide(btn.dataset.gfilter);
+      });
 
       // Domain toggle buttons (Face/Skin, Hair, Body & Soap)
       document.querySelectorAll('.domain-btn').forEach(btn => {
@@ -2963,16 +3317,19 @@
         btn.addEventListener('click', () => loadSample(btn.dataset.sample, true));
       });
 
-      // Delegated Profile chips (works for Skin, Hair, and Body profiles)
-      document.getElementById('skinProfileGroup').addEventListener('click', e => {
-        const btn = e.target.closest('.skin-chip');
-        if (!btn) return;
-        state.skinProfile = btn.dataset.skin;
+      function selectPersonalProfile(profileName) {
+        state.skinProfile = profileName;
         document.querySelectorAll('.skin-chip').forEach(b => {
           const active = b.dataset.skin === state.skinProfile;
           b.className = active
             ? 'skin-chip px-2.5 py-1 rounded-full text-xs font-semibold border transition-all bg-mint-800 text-white border-mint-800'
             : 'skin-chip px-2.5 py-1 rounded-full text-xs font-semibold border transition-all bg-white text-mint-800 border-[#CBE2D5] hover:bg-mint-100';
+        });
+        document.querySelectorAll('.top-skin-chip').forEach(b => {
+          const active = b.dataset.topSkin === state.skinProfile;
+          b.className = active
+            ? 'top-skin-chip px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-all bg-mint-800 text-white border-mint-800'
+            : 'top-skin-chip px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-all bg-[#F4FBF7] text-mint-900 border-[#CBE2D5] hover:bg-mint-100';
         });
         if (state.analysis) {
           state.analysis = analyzeFormula(
@@ -2987,6 +3344,15 @@
         } else {
           document.getElementById('miniSkinLabel').textContent = `Profile Score (${state.skinProfile})`;
         }
+      }
+
+      document.getElementById('skinProfileGroup').addEventListener('click', e => {
+        const btn = e.target.closest('.skin-chip');
+        if (btn) selectPersonalProfile(btn.dataset.skin);
+      });
+      document.getElementById('topProfileChips').addEventListener('click', e => {
+        const btn = e.target.closest('.top-skin-chip');
+        if (btn) selectPersonalProfile(btn.dataset.topSkin);
       });
 
       function resetCurrentProductState(keepPhotos = false) {
@@ -3002,6 +3368,8 @@
         }
         document.getElementById('ocrStatusBox').classList.add('hidden');
         document.getElementById('domainMismatchBanner').classList.add('hidden');
+        document.getElementById('topScoreBoard').classList.add('hidden');
+        document.getElementById('easyGuideSection').classList.add('hidden');
         state.detectedDomain = null;
         state.detectedCategoryLabel = '';
         state.analysis = null;
@@ -3038,6 +3406,10 @@
         const urlBox = document.getElementById('urlStatusBox');
         urlBox.innerHTML = '';
         urlBox.classList.add('hidden');
+        document.getElementById('barcodeInput').value = '';
+        const bcBox = document.getElementById('barcodeStatusBox');
+        bcBox.innerHTML = '';
+        bcBox.classList.add('hidden');
         resetCurrentProductState(false);
         showToast(state.lang === 'ml' ? 'ലിങ്കും വിവരങ്ങളും ക്ലിയർ ചെയ്തു.' : 'Cleared link, photos, and inputs for a fresh scan.');
       });
@@ -3078,9 +3450,13 @@
       });
 
       document.getElementById('productCategorySelect').addEventListener('change', () => {
+        const newCat = document.getElementById('productCategorySelect').value;
+        state.detectedDomain = getCategoryDomain(newCat);
+        state.detectedCategoryLabel = newCat;
         if (document.getElementById('ingredientTextarea').value.trim()) {
           runCurrentAnalysis(false, false);
         }
+        updateDomainMismatchNotice();
       });
 
       document.getElementById('runAnalysisBtn').addEventListener('click', () => {
@@ -3170,37 +3546,71 @@
       let camFacingMode = 'environment';
 
       function stopLiveCamera() {
+        barcodeScanActive = false;
+        if (barcodeScanTimer) { clearInterval(barcodeScanTimer); barcodeScanTimer = null; }
+        const modal = document.getElementById('liveCameraModal');
+        if (modal) modal.classList.add('hidden');
+        try { if (document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) {}
+        const vid = document.getElementById('liveCameraVideo');
+        if (vid) {
+          try { vid.pause(); } catch (e) {}
+          vid.srcObject = null;
+          try { vid.removeAttribute('src'); vid.load(); } catch (e) {}
+        }
         if (liveCamStream) {
-          liveCamStream.getTracks().forEach(t => t.stop());
+          liveCamStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
           liveCamStream = null;
         }
-        const vid = document.getElementById('liveCameraVideo');
-        if (vid) vid.srcObject = null;
-        document.getElementById('liveCameraModal').classList.add('hidden');
       }
 
-      async function openLiveCamera(facing = 'environment') {
+      async function openLiveCamera(facing = 'environment', mode = 'photo') {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          cameraInput.click();
-          return;
+          if (mode === 'photo') cameraInput.click();
+          else showToast('Camera permission not available — please enter barcode manually.');
+          return false;
         }
         try {
           if (liveCamStream) liveCamStream.getTracks().forEach(t => t.stop());
           liveCamStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+            video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
             audio: false
           });
           camFacingMode = facing;
-          const vid = document.getElementById('liveCameraVideo');
-          vid.srcObject = liveCamStream;
-          document.getElementById('camCaptureCountText').textContent = state.uploadedPhotos.length
-            ? `${state.uploadedPhotos.length} photo(s) captured — snap another or tap Use Photos`
-            : 'Point at Front or Back label & tap Capture';
+          const isBarcode = mode === 'barcode';
+          document.getElementById('camModalTitle').textContent = isBarcode ? 'Barcode Scanner' : 'Scan Product Label (Camera)';
+          document.getElementById('photoGuideFrame').classList.toggle('hidden', isBarcode);
+          document.getElementById('photoCameraControls').classList.toggle('hidden', isBarcode);
+          document.getElementById('barcodeGuideFrame').classList.toggle('hidden', !isBarcode);
+          document.getElementById('barcodeCameraControls').classList.toggle('hidden', !isBarcode);
+          document.getElementById('barcodeDetectedToast').classList.add('hidden');
+          document.getElementById('barcodeViewBox').classList.remove('border-emerald-300', 'bg-emerald-500/20');
+
+          document.getElementById('camCaptureCountText').textContent = isBarcode
+            ? (state.lang === 'ml' ? 'ബാർകോഡ് ചതുരത്തിനുള്ളിൽ കാണിക്കുക — സ്വയമേവ സ്കാൻ ആകും' : 'Point at barcode — scans automatically')
+            : (state.uploadedPhotos.length
+              ? `${state.uploadedPhotos.length} photo(s) captured — snap another or tap Use Photos`
+              : 'Point at Front or Back label & tap Capture');
+
+          // CRITICAL iOS FIX: Unhide the modal BEFORE attaching srcObject & calling play() so WebKit renders live video frames!
           document.getElementById('liveCameraModal').classList.remove('hidden');
+
+          const vid = document.getElementById('liveCameraVideo');
+          vid.setAttribute('playsinline', 'true');
+          vid.setAttribute('autoplay', 'true');
+          vid.setAttribute('muted', 'true');
+          vid.muted = true;
+          vid.srcObject = liveCamStream;
+          await new Promise(res => {
+            vid.onloadedmetadata = () => res();
+            setTimeout(res, 350);
+          });
+          try { await vid.play(); } catch (e) {}
           if (window.lucide) lucide.createIcons();
+          return true;
         } catch (err) {
-          // Graceful fallback to native camera file input if camera permission denied or unavailable
-          cameraInput.click();
+          if (mode === 'photo') cameraInput.click();
+          else showToast('Could not open camera — please check browser camera permission or enter barcode manually.');
+          return false;
         }
       }
 
@@ -3326,6 +3736,181 @@
         }
       }
 
+      // Gemini AI Vision Key Save & Status
+      const aiBadge = document.getElementById('aiVisionBadge');
+      try {
+        const k = localStorage.getItem('botanicheck_gemini_key');
+        if (k) {
+          document.getElementById('geminiKeyInput').value = k;
+          aiBadge.textContent = 'ON';
+          aiBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold badge-low';
+        }
+      } catch (e) {}
+      document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => {
+        const val = document.getElementById('geminiKeyInput').value.trim();
+        try {
+          if (val) {
+            localStorage.setItem('botanicheck_gemini_key', val);
+            aiBadge.textContent = 'ON';
+            aiBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold badge-low';
+            showToast('AI Vision Mode enabled!');
+          } else {
+            localStorage.removeItem('botanicheck_gemini_key');
+            aiBadge.textContent = 'OFF';
+            aiBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold badge-info';
+            showToast('AI Vision Mode turned off.');
+          }
+        } catch (e) {}
+      });
+
+      // Barcode Lookup via Open Beauty Facts API (free public CORS-enabled DB)
+      async function lookupBarcode(codeRaw) {
+        const code = (codeRaw || document.getElementById('barcodeInput').value).replace(/\D/g, '').trim();
+        const box = document.getElementById('barcodeStatusBox');
+        if (!code || code.length < 6) {
+          showToast('Please enter a valid product barcode number.');
+          return;
+        }
+        document.getElementById('barcodeInput').value = code;
+        box.classList.remove('hidden');
+        box.innerHTML = `<p class="font-semibold text-mint-900">Checking barcode <strong>${escapeHtml(code)}</strong> in Open Beauty Facts...</p>`;
+
+        try {
+          const resp = await fetch(`https://world.openbeautyfacts.org/api/v2/product/${encodeURIComponent(code)}.json`);
+          if (!resp.ok) throw new Error('API error');
+          const data = await resp.json();
+          const prod = data && data.status === 1 ? data.product : null;
+          if (!prod) throw new Error('Not found');
+
+          const pName = [prod.brands, prod.product_name].filter(Boolean).join(' — ') || `Barcode ${code}`;
+          const rawInci = prod.ingredients_text_en || prod.ingredients_text || '';
+          const cleanedInci = rawInci ? extractIngredientsFromOcrText('Ingredients: ' + rawInci) : '';
+
+          const det = detectProductDomainAndCategory(pName + ' ' + (prod.categories || ''), cleanedInci || rawInci);
+          state.detectedDomain = det.domain;
+          state.detectedCategoryLabel = det.cat;
+          setDomain(det.domain, det.cat);
+          document.getElementById('productNameInput').value = pName.slice(0, 64);
+
+          if (cleanedInci && cleanedInci.split(',').filter(Boolean).length >= 2) {
+            document.getElementById('ingredientTextarea').value = cleanedInci;
+            updateIngredientCount();
+            box.innerHTML = `<p class="font-semibold text-emerald-800">Found <strong>${escapeHtml(pName)}</strong> via barcode! Full ingredients loaded and analyzed.</p>`;
+            runCurrentAnalysis(true, true);
+          } else {
+            box.innerHTML = `
+              <p class="font-semibold text-amber-900">Product found (<strong>${escapeHtml(pName)}</strong>), but its full ingredient list is missing in the barcode database.</p>
+              <p class="text-[11px] text-[#355A49]">Please scan or upload a photo of the back ingredient label below to complete the rating.</p>
+            `;
+          }
+        } catch (err) {
+          box.innerHTML = `
+            <p class="font-semibold text-amber-900">${state.lang === 'ml'
+              ? `ബാർകോഡ് (${escapeHtml(code)}) ഓൺലൈൻ ഡാറ്റാബേസിൽ ലഭ്യമല്ല. താഴെ ലേബൽ ഫോട്ടോ സ്കാൻ ചെയ്യുക.`
+              : `Barcode <strong>${escapeHtml(code)}</strong> was not found in the Open Beauty Facts database.`}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="https://www.google.com/search?q=${encodeURIComponent(code + ' ingredients')}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-mint-800 text-white font-semibold inline-flex items-center gap-1">Search Barcode Online ↗</a>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('lookupBarcodeBtn').addEventListener('click', () => lookupBarcode());
+      document.getElementById('barcodeInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); lookupBarcode(); }
+      });
+
+      // Live Camera Barcode Scanner (works on BOTH iPhone/iOS Safari and Android via BarcodeDetector + ZXing fallback)
+      let barcodeScanActive = false;
+      let barcodeScanTimer = null;
+
+      function decodeBarcodeFromCanvas(canvasEl) {
+        if (!window.ZXing) return null;
+        try {
+          const luminanceSource = new window.ZXing.HTMLCanvasElementLuminanceSource(canvasEl);
+          const binaryBitmap = new window.ZXing.BinaryBitmap(new window.ZXing.HybridBinarizer(luminanceSource));
+          const reader = new window.ZXing.MultiFormatReader();
+          const result = reader.decode(binaryBitmap);
+          return result && result.getText ? result.getText() : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function onBarcodeDetectedSuccess(code) {
+        if (!barcodeScanActive) return;
+        if (navigator.vibrate) { try { navigator.vibrate(80); } catch (e) {} }
+        // Close iOS/Android camera IMMEDIATELY so WebKit never freezes on a blank video frame!
+        stopLiveCamera();
+        showToast(state.lang === 'ml' ? `✓ ബാർകോഡ് കണ്ടെത്തി: ${code}` : `✓ Barcode Detected: ${code}`);
+        lookupBarcode(code);
+      }
+
+      document.getElementById('barcodeCancelBtn').addEventListener('click', () => {
+        stopLiveCamera();
+        document.getElementById('barcodeInput').focus();
+      });
+
+      document.getElementById('barcodeSnapFallbackBtn').addEventListener('click', () => {
+        const vid = document.getElementById('liveCameraVideo');
+        if (!vid || !vid.videoWidth) { showToast('Camera is still loading...'); return; }
+        const c = document.getElementById('cameraCaptureCanvas');
+        c.width = vid.videoWidth;
+        c.height = vid.videoHeight;
+        c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+        const zCode = decodeBarcodeFromCanvas(c);
+        if (zCode) onBarcodeDetectedSuccess(zCode);
+        else showToast(state.lang === 'ml' ? 'ബാർകോഡ് വ്യക്തമായില്ല — അല്പം അകറ്റി പിടിക്കൂ.' : 'Barcode not clear yet — hold steady in good light and try again.');
+      });
+
+      document.getElementById('scanBarcodeCamBtn').addEventListener('click', async () => {
+        barcodeScanActive = true;
+        const ok = await openLiveCamera('environment', 'barcode');
+        if (!ok || !liveCamStream) {
+          barcodeScanActive = false;
+          return;
+        }
+
+        let nativeDetector = null;
+        if ('BarcodeDetector' in window) {
+          try {
+            nativeDetector = new window.BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'] });
+          } catch (e) { nativeDetector = null; }
+        }
+
+        if (barcodeScanTimer) clearInterval(barcodeScanTimer);
+        barcodeScanTimer = setInterval(async () => {
+          const vid = document.getElementById('liveCameraVideo');
+          if (!barcodeScanActive || !liveCamStream || document.getElementById('liveCameraModal').classList.contains('hidden')) {
+            clearInterval(barcodeScanTimer);
+            barcodeScanActive = false;
+            return;
+          }
+          if (!vid || vid.readyState < 2 || !vid.videoWidth) return;
+
+          if (nativeDetector) {
+            try {
+              const codes = await nativeDetector.detect(vid);
+              if (codes && codes.length && codes[0].rawValue) {
+                onBarcodeDetectedSuccess(codes[0].rawValue);
+                return;
+              }
+            } catch (e) {}
+          }
+
+          try {
+            const c = document.getElementById('cameraCaptureCanvas');
+            c.width = Math.min(960, vid.videoWidth);
+            c.height = Math.round(c.width * (vid.videoHeight / vid.videoWidth));
+            c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+            const zCode = decodeBarcodeFromCanvas(c);
+            if (zCode) {
+              onBarcodeDetectedSuccess(zCode);
+            }
+          } catch (e) {}
+        }, 380);
+      });
+
       document.getElementById('fetchUrlBtn').addEventListener('click', fetchProductFromUrl);
       document.getElementById('productUrlInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); fetchProductFromUrl(); }
@@ -3385,43 +3970,57 @@
         });
       }
 
-      // Extract clean Brand + Product Name using OCR bounding-box font height & confidence (ignores marketing noise)
+      // Extract clean Brand + Product Name: strictly blocks Toll-Free/Phone/Address/Date lines, prioritizes Front Photo (Photo 1) & known brands
       function extractSmartProductName(ocrResults, fallbackCategory) {
-        const noiseRe = /^(ingredients?|composition|contains|directions?|how to use|warnings?|caution|storage|store in|keep out|for external|manufactured|marketed|distributed|made in|net wt|net vol|batch|mrp|mfg|exp|use before|best before|customer care|dermatologically|clinically|paraben free|sulfate free|fragrance free|cruelty free|non[- ]?comedogenic|all skin types|india|pvt|ltd|www\.|http|\d+\s?(ml|gm|g|oz))/i;
-        const productTypeRe = /\b(cream|gel|serum|lotion|sunscreen|sunblock|spf|shampoo|conditioner|soap|bar|wash|cleanser|toner|oil|mask|moisturizer|moisturiser|ointment|emulsion|treatment|balm|scrub|foam)\b/i;
+        const noiseAnywhereRe = /\b(ingredients?|composition|contains|directions?|how to use|warnings?|caution|storage|store in|keep out|for external|manufactured|marketed|packed by|distributed|made in|net wt|net vol|batch|b\.no|lot no|mrp|m\.r\.p|incl\.|taxes|mfg|mfd|pkd|exp|expiry|use before|best before|customer care|consumer care|levercare|toll\s*free|helpline|call|contact|feedback|questions|comments|p\.o\.?\s*box|pin|mumbai|delhi|kolkata|chennai|bangalore|bengaluru|hyderabad|baddi|haridwar|chakala|andheri|unilever|hindustan|procter|pvt\.?|ltd\.?|limited|dermatologically|clinically|paraben free|sulfate free|cruelty free|non[- ]?comedogenic|all skin types|www\.|http|@)\b/i;
+        const knownBrandsRe = /\b(pears|dove|cetaphil|minimalist|re'?equil|sebamed|aveeno|neutrogena|la\s*shield|nivea|garnier|l'?oreal|himalaya|biotique|mamaearth|plum|dot\s*&\s*key|derma\s*co|simple|cerave|clinique|bioderma|vaseline|santoor|medimix|chandrika|cinthol|mysore\s*sandal|dettol|lifebuoy|lux|hamam|fiama|ponds|pond's|lakme|olay|garnier|neutrogena|lotus|vlcc|kaya|forest\s*essentials|kama\s*ayurveda|st\.?\s*botanica|mcaffeine|aqualogica|dr\.?\s*sheth|fixderma)\b/i;
+        const productTypeRe = /\b(cream|gel|serum|lotion|sunscreen|sunblock|spf|shampoo|conditioner|soap|bar|wash|cleanser|toner|oil|mask|moisturizer|moisturiser|ointment|emulsion|treatment|balm|scrub|foam|pure\s*&\s*gentle)\b/i;
 
-        // Prefer Photo 1 (usually front label), fall back to all photos
-        const candidatePages = ocrResults.length ? [ocrResults[0], ...ocrResults.slice(1)] : [];
-        const scoredLines = [];
+        // First check if a known brand appears anywhere in OCR text
+        const allRawText = ocrResults.map(p => (p && p.text) ? p.text : '').join(' ');
+        const brandHit = allRawText.match(knownBrandsRe);
 
-        candidatePages.forEach((page, pageIdx) => {
+        const frontLines = [];
+        const backLines = [];
+
+        ocrResults.forEach((page, pageIdx) => {
           const lines = (page && page.lines) ? page.lines : [];
           lines.forEach(line => {
             const conf = typeof line.confidence === 'number' ? line.confidence : 60;
-            const clean = (line.text || '').replace(/[^a-zA-Z0-9\s&+'%.-]/g, ' ').replace(/\s+/g, ' ').trim();
+            const rawLine = (line.text || '').trim();
+            // Reject phone numbers, toll-free numbers, emails, barcodes, or digit-heavy strings
+            if (/@|1800|\+\d{2}|\d{3,}[-\s.]\d{3,}|\b\d{5,}\b/.test(rawLine)) return;
+            const clean = rawLine.replace(/[^a-zA-Z0-9\s&+'%.-]/g, ' ').replace(/\s+/g, ' ').trim();
             const letters = (clean.match(/[a-zA-Z]/g) || []).length;
-            if (clean.length < 3 || clean.length > 48 || letters < 3 || conf < 48) return;
-            if (noiseRe.test(clean)) return;
-            // Skip ingredient-looking lines with multiple commas
-            if ((clean.match(/,/g) || []).length >= 2) return;
+            const digits = (clean.match(/[0-9]/g) || []).length;
+            if (clean.length < 3 || clean.length > 46 || letters < 3 || digits > letters * 0.45 || conf < 42) return;
+            if (noiseAnywhereRe.test(clean)) return;
+            if ((rawLine.match(/,/g) || []).length >= 2) return;
 
             const height = line.bbox ? Math.max(1, line.bbox.y1 - line.bbox.y0) : 14;
             let rank = height * (conf / 100);
-            if (pageIdx === 0) rank *= 1.6; // Front photo priority
-            if (productTypeRe.test(clean)) rank *= 1.35; // Contains product type (Cream, Serum, SPF, etc.)
-            if (/\d+\s?%|spf\s?\d+/i.test(clean)) rank *= 1.25; // Concentration/SPF (e.g., 10% Cream, SPF 50)
-            scoredLines.push({ text: clean, rank, y: line.bbox ? line.bbox.y0 : 0, pageIdx });
+            if (knownBrandsRe.test(clean)) rank *= 2.4;
+            if (productTypeRe.test(clean)) rank *= 1.45;
+            if (/\d+\s?%|spf\s?\d+/i.test(clean)) rank *= 1.25;
+
+            const item = { text: clean, rank, y: line.bbox ? line.bbox.y0 : 0, pageIdx };
+            if (pageIdx === 0) frontLines.push(item);
+            else backLines.push(item);
           });
         });
 
-        if (!scoredLines.length) {
+        // Strictly prefer Photo 1 (Front label) when it has valid candidates!
+        const pool = frontLines.length ? frontLines : backLines;
+        if (!pool.length) {
+          if (brandHit) {
+            const b = brandHit[0].replace(/\b\w/g, c => c.toUpperCase());
+            return `${b} — ${fallbackCategory.split('/')[0].trim()}`;
+          }
           return `Detected ${fallbackCategory.split('/')[0].trim()}`;
         }
 
-        // Take top 2 highest-ranked prominent lines (typically Brand + Product Title) ordered top-to-bottom
-        scoredLines.sort((a, b) => b.rank - a.rank);
-        const top = scoredLines.slice(0, 2);
-        // Deduplicate substring overlap
+        pool.sort((a, b) => b.rank - a.rank);
+        const top = pool.slice(0, 2);
         const picked = [];
         for (const t of top) {
           if (!picked.some(p => p.text.toLowerCase().includes(t.text.toLowerCase()) || t.text.toLowerCase().includes(p.text.toLowerCase()))) {
@@ -3429,27 +4028,34 @@
           }
         }
         picked.sort((a, b) => a.pageIdx - b.pageIdx || a.y - b.y);
-        return picked.map(p => p.text).join(' — ').slice(0, 64);
+        let finalName = picked.map(p => p.text).join(' — ').slice(0, 64);
+        if (brandHit && !finalName.toLowerCase().includes(brandHit[0].toLowerCase())) {
+          const b = brandHit[0].replace(/\b\w/g, c => c.toUpperCase());
+          finalName = `${b} — ${finalName}`.slice(0, 64);
+        }
+        return finalName;
       }
 
-      // Strict filter: keeps ALL real scientific/botanical INCI names while blocking Dates, Mfg/Exp, MRP, Batch, Addresses, and Website UI junk
+      // Strict filter: keeps ALL real scientific/botanical INCI names while blocking Addresses, Pin codes, Factory codes, Mfg/Exp, Toll-Free, and UI junk
       function isUiOrMarketingJunk(tok) {
         const lower = tok.toLowerCase().trim();
-        if (!lower || lower.length < 2 || lower.length > 65) return true;
+        if (!lower || lower.length < 3 || lower.length > 58) return true;
         const words = lower.split(/\s+/);
-        if (words.length > 6) return true;
+        if (words.length > 5) return true;
 
-        // Reject dates (12/2026, 05-25, Jan 2026, 2026-12), pin codes (400001), or 4+ digit numbers
+        // Reject emails, phone numbers, toll-free numbers, dates, pin codes (444 303, 210 502), or 3+ digit numbers (except CI colorants & PEG/PPG numbers)
+        if (/@|1800|\+\d{2}|\d{3,}[-\s.]\d{3,}/.test(lower)) return true;
         if (/\b\d{1,2}\s*[\/\-]\s*\d{2,4}\b/.test(lower)) return true;
         if (/\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*['\-]?\s*\d{2,4}\b/i.test(lower)) return true;
-        if (/\b\d{4,}\b/.test(lower) && !/^ci\s?\d{5}$/i.test(lower)) return true;
+        if (/\b\d{3}\s+\d{3}\b/.test(lower)) return true; // Indian PIN codes like "444 303", "210 502", "400 099"
+        if (/\b\d{3,}\b/.test(lower) && !/^ci\s?\d{4,5}$/i.test(lower)) return true;
+        if (/^(?:[a-z]\d+|\d+[a-z]|[a-z]-\d+|\d+\s*(?:g|gm|ml|kg|oz))$/i.test(lower)) return true; // codes like D2, Z1, C-9, 100 g
 
-        // Reject manufacturing, expiry, address, packaging, TFM, grade, and website UI terms
-        const junkRe = /\b(mfg|mfd|pkd|packed|exp|expiry|use before|best before|batch|lot no|b\.no|mrp|m\.r\.p|rs\.?|inr|incl|taxes|net wt|net weight|gross wt|tfm|grade|m\.l\.|lic\.?|license|manufactured|marketed|distributed|consumer|customer care|toll free|helpline|complaint|feedback|email|pvt\.?|ltd\.?|limited|llp|plot no|sector|midc|gidc|industrial|estate|phase|road|marg|nagar|pin|india|toilet soap|bathing bar|bar soap|click|export|import|button|yes|no|helpful|report|abuse|review|rating|stars?|verified|buyer|purchase|add to|buy now|cart|bag|wishlist|share|login|sign in|menu|search|filter|sort|delivery|shipping|return|refund|exchange|in stock|out of stock|seller|sold by|price|offer|discount|pack of|combo|subscribe|copyright|privacy|terms|policy|contact us|about us|my account|specifications?|how to use|directions?|store in|keep out|cool|dry place|external use|dermatologically|clinically|read more|show more|show less|see more|view all|close|cancel|submit|http|www|\.com|\.in)\b/i;
+        // Reject manufacturing, expiry, address, company, toll-free, TFM, grade, and website UI terms
+        const junkRe = /\b(mfg|mfd|pkd|packed|exp|expiry|use before|best before|batch|lot no|b\.no|mrp|m\.r\.p|rs\.?|inr|incl|taxes|net wt|net weight|gross wt|tfm|grade|m\.l\.|lic\.?|license|manufactured|marketed|mktd|distributed|consumer|customer care|levercare|toll\s*free|helpline|complaint|feedback|email|questions|comments|p\.o\.?\s*box|po box|unilever|hindustan|procter|gamble|godrej|wipro|marico|dabur|emami|saharsh|associate|packaging|trademark|registered|hul|unit|flap|code|character|pvt\.?|ltd\.?|limited|llp|plot|sector|midc|gidc|upsidc|industrial|estate|phase|road|marg|nagar|dist\.?|distt\.?|taq\.?|taluka|gut no|sutala|khamgaon|buldhana|bharua|sumerpur|hamirpur|uttar pradesh|chakala|andheri|mumbai|delhi|kolkata|chennai|bangalore|bengaluru|hyderabad|pune|ahmedabad|baddi|haridwar|pondicherry|maharashtra|himachal|uttarakhand|gujarat|karnataka|pin|india|toilet soap|bathing bar|bar soap|human skin|safety|click|export|import|button|yes|no|helpful|report|abuse|review|rating|stars?|verified|buyer|purchase|add to|buy now|cart|bag|wishlist|share|login|sign in|menu|search|filter|sort|delivery|shipping|return|refund|exchange|in stock|out of stock|seller|sold by|price|offer|discount|pack of|combo|subscribe|copyright|privacy|terms|policy|contact us|about us|my account|specifications?|how to use|directions?|store in|keep out|cool|dry place|external use|dermatologically|dermatological|clinically|read more|show more|show less|see more|view all|close|cancel|submit|http|www|\.com|\.in)\b/i;
         if (junkRe.test(lower)) return true;
 
-        // Reject conversational sentences ("this product helps your skin...")
-        if (/\b(is|are|was|were|will|can|helps?|makes?|gives?|provides?|your|our|this|that|with|from|into|onto|when|while)\b/i.test(lower) && words.length >= 4) return true;
+        if (/\b(is|are|was|were|will|can|helps?|makes?|gives?|provides?|your|our|this|that|with|from|into|onto|when|while|for|see|found)\b/i.test(lower) && words.length >= 3) return true;
         return false;
       }
 
@@ -3461,7 +4067,6 @@
       function extractIngredientsFromOcrText(rawText, strictMode = false) {
         if (!rawText) return '';
 
-        // 1. Strip Markdown links/images, URLs, HTML tags, prices, and hyphenated line breaks
         let cleanedSource = rawText
           .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
           .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -3471,28 +4076,63 @@
           .replace(/-\s*\n\s*/g, '')
           .replace(/\r/g, '');
 
-        // 2. Find the best "Ingredients / Full Ingredients / Composition" paragraph (never grab the whole webpage!)
+        const endOfIngredientsLineRe = /\b(?:directions?|how to use|warnings?|caution|storage|store below|store in|keep out|manufactured|marketed|mktd\.?|packed by|distributed|made in|net wt|net weight|best before|use before|mfg\.?|mfd\.?|pkd\.?|exp\.?|expiry|batch|lot no|b\.no|mrp|m\.r\.p|incl\.?\s*of\s*all\s*taxes|tfm|grade|m\.l\.|lic\.?|consumer care|customer care|levercare|toll\s*free|helpline|1800|p\.o\.?\s*box|po box|questions\??|comments\??|trademark|registered|tested for|unilever|hindustan|hul|upsidc|midc|gidc|dist\.?|distt\.?|pin\s*\d|plot|gut no|mumbai|delhi|chennai|kolkata|bangalore|baddi|haridwar|hamirpur|khamgaon|uttar pradesh|pvt\.?\s*ltd|@|www\.)\b/i;
+
+        // 1. Find candidate blocks starting after "Ingredients:" (tolerating minor OCR typos like INGREDlENTS)
         let candidateBlocks = [];
-        const headerRe = /(?:full\s*ingredients?|key\s*ingredients?|active\s*ingredients?|ingredients?\s*list|ingredients?|composition|each\s*(?:g|gm|ml)\s*contains)\s*[:\-–\*]*\s*/gi;
+        const headerRe = /(?:full\s*ingredients?|key\s*ingredients?|active\s*ingredients?|ingredients?\s*list|ingred[il1]ents?|composition|each\s*(?:g|gm|ml)\s*contains)\s*[:\-–\*]*\s*/gi;
         let match;
         while ((match = headerRe.exec(cleanedSource)) !== null) {
-          const after = cleanedSource.slice(match.index + match[0].length, match.index + match[0].length + 2200);
-          // Stop at double newline, markdown heading, or next major webpage section
-          const stopIdx = after.search(/\n\s*\n|\n\s*#{1,6}\s|\n\s*\*\*(?:how to use|directions?|benefits?|warnings?|reviews?|ratings?|specifications?|about|product details?|faq|questions?)/i);
-          const block = (stopIdx > 15 ? after.slice(0, stopIdx) : after).trim();
-          if (block.length >= 12) candidateBlocks.push(block);
+          const after = cleanedSource.slice(match.index + match[0].length, match.index + match[0].length + 1800);
+          const lines = after.split('\n');
+          const keptLines = [];
+          for (const ln of lines) {
+            const trimmedLn = ln.trim();
+            if (!trimmedLn) {
+              if (keptLines.length >= 2) break;
+              continue;
+            }
+            if (endOfIngredientsLineRe.test(trimmedLn)) break;
+            const sentenceBreak = trimmedLn.match(/^(.+?\.)\s+(?:PEARS|MADE IN|MKTD|MFG|FOR\s+MFG|DIRECTIONS|WARNINGS|TESTED\s+FOR)/i);
+            if (sentenceBreak) {
+              keptLines.push(sentenceBreak[1]);
+              break;
+            }
+            keptLines.push(trimmedLn);
+          }
+          // Join lines smartly: if a line ends with a comma/semicolon, join with space; otherwise join with space so "SODIUM\nPALMATE" stays "SODIUM PALMATE"!
+          let joinedBlock = '';
+          for (const kl of keptLines) {
+            if (!joinedBlock) { joinedBlock = kl; continue; }
+            if (/[,;]\s*$/.test(joinedBlock)) joinedBlock += ' ' + kl;
+            else joinedBlock += ' ' + kl;
+          }
+          // Replace OCR-misread periods between capitalized INCI items (e.g. "PALMATE. SODIUM") back to commas, EXCEPT before end-of-list!
+          joinedBlock = joinedBlock.replace(/\.\s+(?=[A-Z]{3,})/g, ', ');
+          const block = joinedBlock.trim();
+          if (block.length >= 10) candidateBlocks.push(block);
         }
 
-        // Pick the candidate block with the highest density of real cosmetic ingredients
-        let bestBlock = cleanedSource;
+        let bestBlock = '';
         let bestScore = -1;
         for (const blk of candidateBlocks) {
-          const toks = blk.replace(/\n+/g, ', ').replace(/[•·|▪●;]/g, ', ').split(/,+/).map(s => s.trim()).filter(Boolean);
-          const validCount = toks.filter(t => !isUiOrMarketingJunk(t) && (lookupIngredient(t).risk !== 'INSUFFICIENT INFORMATION' || /\b(aqua|water|acid|oil|extract|glycol|alcohol|glycerin|sodium|potassium|cetyl|stearyl|peg-|ci\s?\d{5}|parfum|dimethicone|tocopherol)\b/i.test(t))).length;
+          const toks = blk.replace(/[•·|▪●;]/g, ', ').split(/,+/).map(s => s.trim()).filter(Boolean);
+          const validCount = toks.filter(t => !isUiOrMarketingJunk(t) && (lookupIngredient(t).risk !== 'INSUFFICIENT INFORMATION' || /\b(aqua|water|acid|oil|extract|glycol|alcohol|glycerin|sodium|potassium|cetyl|stearyl|peg-|ci\s?\d{4,5}|parfum|perfume|dimethicone|tocopherol|sorbitol|rosinate|metabisulfite|etidronate|cinnamal)\b/i.test(t))).length;
           if (validCount > bestScore) {
             bestScore = validCount;
             bestBlock = blk;
           }
+        }
+
+        // Fallback if no "Ingredients:" header was read by OCR: filter line-by-line
+        if (!bestBlock) {
+          const safeLines = [];
+          for (const ln of cleanedSource.split('\n')) {
+            const t = ln.trim();
+            if (!t || endOfIngredientsLineRe.test(t)) continue;
+            safeLines.push(t);
+          }
+          bestBlock = safeLines.join(', ');
         }
 
         let cleaned = bestBlock
@@ -3502,8 +4142,8 @@
           .replace(/\s+/g, ' ')
           .trim();
 
-        const stopMatch = cleaned.match(/^(.*?)(?:\b(?:directions?|how to use|warnings?|caution|storage|store below|store in|keep out|manufactured|marketed|packed by|distributed|made in|net wt|net weight|best before|use before|mfg\.?|mfd\.?|pkd\.?|exp\.?|expiry|batch|lot no|mrp|m\.r\.p|tfm|grade|m\.l\.\s*no|lic\.?\s*no|consumer care|customer care|toll free|for external use|customer\s*reviews?|frequently\s*bought|add\s*to\s*(?:cart|bag))\b\s*[:\-–.]?)/i);
-        if (stopMatch && stopMatch[1] && stopMatch[1].trim().length > 12) {
+        const stopMatch = cleaned.match(/^(.*?)(?:\b(?:directions?|how to use|warnings?|caution|storage|store below|store in|keep out|manufactured|marketed|mktd|packed by|distributed|made in|net wt|net weight|best before|use before|mfg\.?|mfd\.?|pkd\.?|exp\.?|expiry|batch|lot no|mrp|m\.r\.p|tfm|grade|m\.l\.\s*no|lic\.?\s*no|consumer care|customer care|levercare|toll\s*free|1800|p\.o\.?\s*box|po box|for external use|trademark|registered|tested for|customer\s*reviews?|frequently\s*bought|add\s*to\s*(?:cart|bag))\b\s*[:\-–.]?)/i);
+        if (stopMatch && stopMatch[1] && stopMatch[1].trim().length > 10) {
           cleaned = stopMatch[1];
         }
 
@@ -3522,7 +4162,6 @@
         for (const tok of rawTokens) {
           const alphaCount = (tok.match(/[a-zA-Z]/g) || []).length;
           if (alphaCount < 3) continue;
-          // Always filter out UI/button/non-ingredient noise
           if (!isLikelyCosmeticIngredient(tok)) continue;
           const key = tok.toLowerCase();
           if (seen.has(key)) continue;
@@ -3602,6 +4241,51 @@
         percentText.textContent = '5%';
         progressBar.style.width = '5%';
 
+        // Optional AI Vision Mode (Gemini 2.5 Flash) if user saved an API key
+        let savedAiKey = '';
+        try { savedAiKey = localStorage.getItem('botanicheck_gemini_key') || ''; } catch (e) {}
+        if (savedAiKey) {
+          try {
+            statusText.textContent = state.lang === 'ml' ? 'AI ഉപയോഗിച്ച് ലേബൽ വായിക്കുന്നു...' : 'Reading label with AI Vision...';
+            percentText.textContent = '50%';
+            progressBar.style.width = '50%';
+            const parts = [
+              { text: 'Extract from these product label photos: 1) productName (brand + product name, never a phone/toll-free number), 2) category (one of: Bath Soap / Bar, Body Wash / Shower Gel, Moisturizer / Leave-On, Serum / Treatment (Leave-On), Cleanser / Rinse-Off, Sunscreen / UV Protection, Hair Serum / Leave-In, Shampoo / Scalp Cleanser), 3) ingredients (comma-separated INCI list ONLY — exclude Mfg date, Expiry, Batch, MRP, Address, Pin codes, Company names, Toll-Free numbers). Return strict JSON: {"productName":"...","category":"...","ingredients":"..."}' }
+            ];
+            for (const item of state.uploadedPhotos) {
+              const base64 = item.dataUrl.split(',')[1];
+              const mime = (item.dataUrl.match(/data:([^;]+);/) || [])[1] || 'image/jpeg';
+              if (base64) parts.push({ inlineData: { mimeType: mime, data: base64 } });
+            }
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(savedAiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json' } })
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              const parsed = JSON.parse(rawJson);
+              if (parsed && parsed.ingredients && parsed.ingredients.split(',').length >= 2) {
+                const det = detectProductDomainAndCategory((parsed.productName || '') + ' ' + (parsed.category || ''), parsed.ingredients);
+                state.detectedDomain = det.domain;
+                state.detectedCategoryLabel = parsed.category || det.cat;
+                setDomain(det.domain, parsed.category || det.cat);
+                document.getElementById('productNameInput').value = parsed.productName || det.cat;
+                document.getElementById('ingredientTextarea').value = parsed.ingredients;
+                updateIngredientCount();
+                statusText.textContent = state.lang === 'ml' ? 'AI വഴി ചേരുവകൾ കൃത്യമായി വേർതിരിച്ചെടുത്തു!' : 'Extracted cleanly with AI Vision!';
+                percentText.textContent = '100%';
+                progressBar.style.width = '100%';
+                runCurrentAnalysis(true, true);
+                return;
+              }
+            }
+          } catch (aiErr) {
+            // Fall through smoothly to built-in Tesseract OCR
+          }
+        }
+
         if (!window.Tesseract) {
           statusText.textContent = 'OCR engine unavailable offline — please paste the ingredient list below.';
           percentText.textContent = '—';
@@ -3653,10 +4337,15 @@
           const detDomain = detected.domain;
           const detCat = detected.cat;
 
-          state.detectedDomain = detDomain;
-          state.detectedCategoryLabel = detCat;
+          state.detectedDomain = detected.confident ? detDomain : null;
+          state.detectedCategoryLabel = detected.confident ? detCat : '';
           setDomain(detDomain, detCat);
           document.getElementById('productNameInput').value = preName.startsWith('Detected ') ? `Detected ${detCat.split('/')[0].trim()}` : preName;
+          if (!detected.confident) {
+            showToast(state.lang === 'ml'
+              ? 'ഉൽപ്പന്ന വിഭാഗം മുകളിൽ നിന്ന് (Soap / Face / Hair) ശരിയാണോ എന്ന് ഉറപ്പുവരുത്തുക.'
+              : 'Please confirm Actual Product Type & Where you are using it (Face / Hair / Body).');
+          }
 
           // 2. Extract ingredients & verify real cosmetic ingredients were actually found (no fake score!)
           const extracted = extractIngredientsFromOcrText(combinedOcrText);
