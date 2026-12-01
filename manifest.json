@@ -1,0 +1,9 @@
+{
+  "name": "BotaniCheck — AI Beauty Product Ingredient Analyzer",
+  "short_name": "BotaniCheck",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EDF7F1",
+  "theme_color": "#16452C",
+  "description": "AI Beauty Product Ingredient Analyzer, Chatbot, 3-Page Visual Report, and PNG/PDF Exporter."
+}
