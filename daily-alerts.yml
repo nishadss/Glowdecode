@@ -1,0 +1,46 @@
+name: Daily Cosmetic Ban Alerts Updater
+
+on:
+  schedule:
+    - cron: '30 2 * * *' # Runs daily at 8:00 AM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-alerts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch latest Kerala & India cosmetic ban news
+        run: |
+          python3 - << 'PY'
+          import json, urllib.request, xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+
+          url = "https://news.google.com/rss/search?q=(%22Operation+Soundarya%22+OR+%22banned+cosmetics%22+OR+%22mercury+fairness+cream%22+OR+%22CDSCO+cosmetic+alert%22)+India+OR+Kerala&hl=en-IN&gl=IN&ceid=IN:en"
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              xml_data = resp.read()
+          root = ET.fromstring(xml_data)
+          items = []
+          for el in root.findall(".//item")[:8]:
+              title = (el.findtext("title") or "").strip()
+              link = (el.findtext("link") or "").strip()
+              pub = (el.findtext("pubDate") or "")[:16]
+              src_el = el.find("source")
+              source = src_el.text.strip() if (src_el is not None and src_el.text) else "News Alert"
+              if title and link:
+                  items.append({"title": title, "date": pub, "source": source, "url": link})
+          if items:
+              payload = {"updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "items": items}
+              with open("alerts.json", "w", encoding="utf-8") as f:
+                  json.dump(payload, f, indent=2, ensure_ascii=False)
+          PY
+      - name: Commit updated alerts.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add alerts.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update daily cosmetic ban alerts" && git push)
