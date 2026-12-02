@@ -149,6 +149,10 @@
           <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
           <span data-i18n="nav_report">Visual Report</span>
         </button>
+        <button id="tabKidsBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
+          <i data-lucide="baby" class="w-4 h-4"></i>
+          <span data-i18n="nav_kids">For Kids</span>
+        </button>
         <button id="tabHistoryBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
           <i data-lucide="history" class="w-4 h-4"></i>
           <span data-i18n="nav_history">Saved Scans</span>
@@ -229,7 +233,10 @@
             <div class="min-w-0">
               <p class="text-[10px] font-bold uppercase tracking-wider text-mint-700" id="topCatLabel">Overall Safety Score</p>
               <h3 id="topProductTitle" class="font-display font-extrabold text-base text-mint-900 truncate">—</h3>
-              <span id="topOverallBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold badge-info">—</span>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                <span id="topOverallBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold badge-info">—</span>
+                <span id="topBabyDetectedBadge" class="hidden inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900 border border-sky-200">👶 Baby Product Detected</span>
+              </div>
             </div>
           </div>
 
@@ -251,6 +258,7 @@
             <div class="flex flex-wrap gap-1.5">
               <span id="topPhPill" class="px-2.5 py-1 rounded-full text-[10px] font-bold badge-info">pH --</span>
               <span id="topBanPill" class="px-2.5 py-1 rounded-full text-[10px] font-bold badge-info">Bans: --</span>
+              <button id="topKidsPillBtn" type="button" class="px-2.5 py-1 rounded-full text-[10px] font-bold badge-info hover:opacity-85 transition-opacity cursor-pointer">👶 Kids: --</button>
             </div>
             <div class="flex items-center gap-2">
               <a href="#easyGuideSection" class="text-xs font-bold text-mint-800 hover:underline">Ingredient Guide ↓</a>
@@ -394,17 +402,24 @@
                     <option value="Conditioner / Hair Mask">Conditioner / Hair Mask</option>
                     <option value="Hair Oil / Scalp Serum">Hair Oil / Scalp Serum</option>
                   </optgroup>
+                  <optgroup label="Baby &amp; Kids Products">
+                    <option value="Baby Soap / Bar (For Baby)">Baby Soap / Bar (For Baby)</option>
+                    <option value="Baby Wash / Shampoo (For Baby)">Baby Wash / Shampoo (For Baby)</option>
+                    <option value="Baby Lotion / Cream (For Baby)">Baby Lotion / Cream (For Baby)</option>
+                    <option value="Baby Oil / Diaper Cream (For Baby)">Baby Oil / Diaper Cream (For Baby)</option>
+                  </optgroup>
                 </select>
               </div>
             </div>
 
-            <!-- Intended Usage Area Selector (Where will you use this product?) -->
+            <!-- Intended Usage Area Selector (Face / Hair / Body / Baby & Kids) -->
             <div>
-              <label data-i18n="domain_label" class="block text-xs font-semibold text-mint-900 mb-1.5">Where are you using it? (Face / Hair / Body)</label>
-              <div id="domainToggleGroup" class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF7F2] border border-[#D4E8DC]">
+              <label data-i18n="domain_label" class="block text-xs font-semibold text-mint-900 mb-1.5">Where are you using it? (Face / Hair / Body / Baby)</label>
+              <div id="domainToggleGroup" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#EEF7F2] border border-[#D4E8DC]">
                 <button type="button" data-domain="skin" class="domain-btn py-1.5 px-2 rounded-lg text-xs font-bold transition-all bg-mint-800 text-white shadow-sm">Face / Skin</button>
                 <button type="button" data-domain="hair" class="domain-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-mint-900 hover:bg-white/80">Hair Care</button>
                 <button type="button" data-domain="body" class="domain-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-mint-900 hover:bg-white/80">Body &amp; Soap</button>
+                <button type="button" data-domain="baby" class="domain-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-mint-900 hover:bg-white/80">👶 Baby &amp; Kids</button>
               </div>
             </div>
 
@@ -828,6 +843,72 @@
       </article>
     </section>
 
+    <!-- VIEW 7: DEDICATED FOR KIDS & BABY SAFETY CHECK -->
+    <section id="kidsSection" class="hidden space-y-5 no-print">
+      <div class="skincare-card p-5 sm:p-6 bg-gradient-to-br from-[#F2FBF6] via-white to-[#FEF9EE] border-[#C6E2D2] space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-100 text-mint-900 text-xs font-bold">👶 Pediatric &amp; Family Suitability Guide</span>
+            <h2 id="kidsPageHeading" class="font-display text-xl sm:text-2xl font-extrabold text-mint-900">Kids &amp; Baby Suitability Check</h2>
+          </div>
+          <button id="kidsBackToScanBtn" type="button" class="px-3.5 py-2 rounded-xl bg-mint-800 hover:bg-mint-900 text-white text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto">
+            <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
+            <span>Scan Another Product</span>
+          </button>
+        </div>
+        <p id="kidsPageSub" class="text-xs sm:text-sm text-[#355A49] leading-relaxed">
+          Children's skin is thinner and more permeable than adult skin. Below is an age-group breakdown (0–2 years, 3–7 years, and 8–12 years) based on the scanned product's ingredients.
+        </p>
+      </div>
+
+      <!-- Empty State when no product scanned yet -->
+      <div id="kidsEmptyState" class="skincare-card p-8 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-mint-100 text-mint-800 flex items-center justify-center mx-auto">
+          <i data-lucide="baby" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-bold text-base text-mint-900">No product scanned yet</h3>
+        <p class="text-xs sm:text-sm text-[#456B59] max-w-md mx-auto">Scan a product label, barcode, or paste ingredients on the Analyzer tab first — then open <strong>For Kids</strong> to see if it is suitable for babies or children.</p>
+      </div>
+
+      <!-- Populated Kids Suitability Breakdown -->
+      <div id="kidsContentWrap" class="hidden space-y-5">
+        <!-- Product Header Summary -->
+        <div class="skincare-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-mint-700" id="kidsProdCat">—</p>
+            <h3 id="kidsProdName" class="font-display font-extrabold text-lg text-mint-900">—</h3>
+          </div>
+          <span id="kidsOverallBadge" class="px-3 py-1 rounded-full text-xs font-bold badge-info self-start sm:self-auto">—</span>
+        </div>
+
+        <!-- 3 Age-Group Cards -->
+        <div id="kidsAgeCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <!-- Detailed Flagged vs Gentle Ingredients for Children -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="skincare-card p-5 border-amber-200 bg-[#FFFBF5] space-y-2.5">
+            <h4 id="kidsFlaggedHeading" class="font-display font-bold text-sm text-amber-950 flex items-center gap-1.5">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+              Ingredients Requiring Caution for Kids
+            </h4>
+            <ul id="kidsFlaggedList" class="space-y-1.5 text-xs text-amber-950"></ul>
+          </div>
+          <div class="skincare-card p-5 border-emerald-200 bg-[#F6FCF8] space-y-2.5">
+            <h4 id="kidsGentleHeading" class="font-display font-bold text-sm text-emerald-950 flex items-center gap-1.5">
+              <i data-lucide="leaf" class="w-4 h-4 text-emerald-700"></i>
+              Gentle / Barrier-Friendly Ingredients Found
+            </h4>
+            <ul id="kidsGentleList" class="space-y-1.5 text-xs text-emerald-950"></ul>
+          </div>
+        </div>
+
+        <!-- Responsible Pediatric Disclaimer -->
+        <div class="rounded-2xl border border-[#D4E8DC] bg-white p-4 text-xs text-[#456B59] leading-relaxed">
+          <strong class="text-mint-900">Important Pediatric Notice:</strong> No cosmetic product should be assumed "100% baby-safe" from an ingredient list alone because exact percentages are undisclosed. For newborns, infants, or children with eczema or sensitive skin, always patch-test first and consult a pediatrician or dermatologist.
+        </div>
+      </div>
+    </section>
+
     <!-- VIEW 3: SAVED SCAN HISTORY -->
     <section id="historySection" class="hidden space-y-5 no-print">
       <div class="skincare-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -979,31 +1060,43 @@
 
   </main>
 
-  <!-- Mobile Bottom App Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#D4E8DC] px-2 py-1.5 flex items-center justify-around no-print shadow-[0_-4px_20px_-6px_rgba(20,61,43,0.12)]" aria-label="Mobile navigation">
-    <button type="button" data-mobtab="analyzer" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-mint-900 bg-mint-100 font-semibold text-[11px]">
+  <!-- Mobile "More" Popover Menu (Saved Scans, Compare, Suggestions) -->
+  <div id="mobileMoreMenu" class="hidden md:hidden fixed bottom-16 right-3 z-50 w-52 rounded-2xl bg-white border border-[#CBE2D5] shadow-xl p-2 space-y-1 no-print">
+    <button type="button" data-mobtab="history" class="mob-more-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-semibold text-mint-900 hover:bg-mint-100">
+      <i data-lucide="history" class="w-4 h-4 text-mint-700"></i>
+      <span data-i18n="nav_history">Saved Scans</span>
+    </button>
+    <button type="button" data-mobtab="compare" class="mob-more-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-semibold text-mint-900 hover:bg-mint-100">
+      <i data-lucide="git-compare" class="w-4 h-4 text-mint-700"></i>
+      <span data-i18n="nav_compare">Compare</span>
+    </button>
+    <button type="button" data-mobtab="suggest" class="mob-more-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-semibold text-mint-900 hover:bg-mint-100">
+      <i data-lucide="shopping-bag" class="w-4 h-4 text-mint-700"></i>
+      <span data-i18n="nav_suggest">Suggestions</span>
+    </button>
+  </div>
+
+  <!-- Compact 5-Slot Mobile Bottom App Navigation Bar (Zero clipping on any phone!) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#D4E8DC] px-1.5 py-1.5 grid grid-cols-5 gap-1 no-print shadow-[0_-4px_20px_-6px_rgba(20,61,43,0.12)]" aria-label="Mobile navigation">
+    <button type="button" data-mobtab="analyzer" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-mint-900 bg-mint-100 font-semibold text-[10px]">
       <i data-lucide="sparkles" class="w-4 h-4"></i>
       <span data-i18n="nav_analyzer_short">Analyze</span>
     </button>
-    <button type="button" data-mobtab="report" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[#456B59] font-medium text-[11px]">
+    <button type="button" data-mobtab="report" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#456B59] font-medium text-[10px]">
       <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
       <span data-i18n="nav_report_short">Report</span>
     </button>
-    <button type="button" data-mobtab="history" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[#456B59] font-medium text-[11px]">
-      <i data-lucide="history" class="w-4 h-4"></i>
-      <span data-i18n="nav_history_short">Saved</span>
+    <button type="button" data-mobtab="kids" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#456B59] font-medium text-[10px]">
+      <i data-lucide="baby" class="w-4 h-4"></i>
+      <span data-i18n="nav_kids_short">Kids</span>
     </button>
-    <button type="button" data-mobtab="compare" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[#456B59] font-medium text-[11px]">
-      <i data-lucide="git-compare" class="w-4 h-4"></i>
-      <span data-i18n="nav_compare_short">Compare</span>
-    </button>
-    <button type="button" data-mobtab="suggest" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[#456B59] font-medium text-[11px]">
-      <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-      <span data-i18n="nav_suggest_short">Suggest</span>
-    </button>
-    <button type="button" data-mobtab="alerts" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-red-700 font-semibold text-[11px]">
+    <button type="button" data-mobtab="alerts" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-red-700 font-semibold text-[10px]">
       <i data-lucide="shield-alert" class="w-4 h-4"></i>
       <span data-i18n="nav_alerts_short">Alerts</span>
+    </button>
+    <button id="mobileMoreBtn" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#456B59] font-medium text-[10px]">
+      <i data-lucide="menu" class="w-4 h-4"></i>
+      <span>More</span>
     </button>
   </nav>
 
@@ -1097,7 +1190,9 @@
         suggest_title: 'Smart Product Suggestions & Buying Links',
         domain_label: 'Where are you using it? (Face / Hair / Body)',
         nav_alerts: 'Banned Alerts',
-        nav_alerts_short: 'Alerts'
+        nav_alerts_short: 'Alerts',
+        nav_kids: 'For Kids',
+        nav_kids_short: 'Kids'
       },
       ml: {
         nav_analyzer: 'അനലൈസർ & ചാറ്റ്',
@@ -1128,7 +1223,9 @@
         suggest_title: 'മികച്ച ഉൽപ്പന്ന നിർദ്ദേശങ്ങളും വാങ്ങാനുള്ള ലിങ്കുകളും',
         domain_label: 'എവിടെയാണ് ഉപയോഗിക്കുന്നത്? (മുഖം / മുടി / ശരീരം)',
         nav_alerts: 'നിരോധിത ലിസ്റ്റ്',
-        nav_alerts_short: 'അലർട്ട്'
+        nav_alerts_short: 'അലർട്ട്',
+        nav_kids: 'കുട്ടികൾക്ക്',
+        nav_kids_short: 'കുട്ടികൾ'
       }
     };
 
@@ -1316,6 +1413,11 @@
         label: 'Body & Soap',
         categories: ['Bath Soap / Bar', 'Body Wash / Shower Gel', 'Body Lotion / Butter', 'Body Scrub / Exfoliant', 'Deodorant / Roll-On'],
         profiles: ['General', 'Dry Body', 'Sensitive / Eczema-Prone', 'Oily / Body Acne', 'Normal Body']
+      },
+      baby: {
+        label: 'Baby & Kids',
+        categories: ['Baby Soap / Bar (For Baby)', 'Baby Wash / Shampoo (For Baby)', 'Baby Lotion / Cream (For Baby)', 'Baby Oil / Diaper Cream (For Baby)'],
+        profiles: ['General', 'Newborn (0–2 yrs)', 'Kids (3–7 yrs)', 'Older Kids (8–12 yrs)']
       }
     };
 
@@ -1912,7 +2014,11 @@
         'Dry Body': { score: sDryBody, color: scoreToColor(sDryBody), status: sDryBody >= 70 ? 'LOW CONCERN' : sDryBody >= 50 ? 'MODERATE CONCERN' : 'HIGH CONCERN', note: hasAlkalineSoap ? 'Alkaline soap base (pH 9–10.5) may leave dry body skin feeling tight; consider a pH 5.5 syndet bar.' : 'Gentle moisture-preserving base suitable for dry body skin.' },
         'Sensitive / Eczema-Prone': { score: sSensBody, color: scoreToColor(sSensBody), status: sSensBody >= 70 ? 'LOW CONCERN' : sSensBody >= 50 ? 'MODERATE CONCERN' : 'HIGH CONCERN', note: (hasAlkalineSoap || allergens.length) ? 'Alkaline pH or fragrance allergens can trigger itching on sensitive body skin.' : 'Fragrance-free, skin-friendly pH profile suitable for reactive skin.' },
         'Oily / Body Acne': { score: sOilyBody, color: scoreToColor(sOilyBody), status: sOilyBody >= 70 ? 'LOW CONCERN' : sOilyBody >= 50 ? 'MODERATE CONCERN' : 'HIGH CONCERN', note: hasComedogenic ? 'Rich body butters may clog pores on back/chest.' : 'Clean-rinsing or lightweight profile suitable for acne-prone body areas.' },
-        'Normal Body': { score: sNormBody, color: scoreToColor(sNormBody), status: sNormBody >= 70 ? 'LOW CONCERN' : sNormBody >= 50 ? 'MODERATE CONCERN' : 'HIGH CONCERN', note: hasAlkalineSoap ? 'Usable for normal body skin, though moisturizing afterward helps restore pH.' : 'Well-balanced for daily body care.' }
+        'Normal Body': { score: sNormBody, color: scoreToColor(sNormBody), status: sNormBody >= 70 ? 'LOW CONCERN' : sNormBody >= 50 ? 'MODERATE CONCERN' : 'HIGH CONCERN', note: hasAlkalineSoap ? 'Usable for normal body skin, though moisturizing afterward helps restore pH.' : 'Well-balanced for daily body care.' },
+        // Baby & Kids Profiles
+        'Newborn (0–2 yrs)': { score: clampScore(baseForSkin - (items.some(i => i.baby === 'high' || i.banned) ? 45 : 0) - (allergens.length * 10) - (hasAlkalineSoap ? 16 : 0)), color: scoreToColor(clampScore(baseForSkin - (items.some(i => i.baby === 'high' || i.banned) ? 45 : 0) - (allergens.length * 10) - (hasAlkalineSoap ? 16 : 0)) || 0), status: (items.some(i => i.baby === 'high' || i.banned) || allergens.length >= 2) ? 'HIGH CONCERN' : (allergens.length > 0 || hasAlkalineSoap) ? 'MODERATE CONCERN' : 'LOW CONCERN', note: (allergens.length > 0 || hasAlkalineSoap) ? 'Contains fragrance or alkaline soap salts; choose fragrance-free pH 5.5 formulas for newborns.' : 'Gentle profile; confirm with a pediatrician for newborn use.' },
+        'Kids (3–7 yrs)': { score: clampScore(baseForSkin - (items.some(i => i.baby === 'high' || i.banned) ? 35 : 0) - (allergens.length * 6) - (hasAlkalineSoap ? 10 : 0)), color: scoreToColor(clampScore(baseForSkin - (items.some(i => i.baby === 'high' || i.banned) ? 35 : 0) - (allergens.length * 6) - (hasAlkalineSoap ? 10 : 0)) || 0), status: items.some(i => i.baby === 'high' || i.banned) ? 'HIGH CONCERN' : (allergens.length > 0 || hasAlkalineSoap) ? 'MODERATE CONCERN' : 'LOW CONCERN', note: items.some(i => i.baby === 'high' || i.banned) ? 'Contains actives or preservatives not recommended for young children.' : 'Generally suitable for ages 3–7 with standard patch testing.' },
+        'Older Kids (8–12 yrs)': { score: clampScore(baseForSkin - (highItems.length * 25) - (allergens.length * 4)), color: scoreToColor(clampScore(baseForSkin - (highItems.length * 25) - (allergens.length * 4)) || 0), status: highItems.length ? 'HIGH CONCERN' : (allergens.length >= 2 || hasAlkalineSoap) ? 'MODERATE CONCERN' : 'LOW CONCERN', note: highItems.length ? 'Contains high-concern ingredients unsuitable for children.' : 'Suitable for older kids with routine precautions.' }
       };
 
       const regulatoryNotes = items.filter(i => i.regulatory).map(i => `${i.canonical}: ${i.regulatory}`);
@@ -1953,10 +2059,99 @@
         isRinseOff,
         phEstimate,
         domain: state.domain,
+        isBabyProduct: /baby|infant|newborn|tedibar|for baby|tear[- ]?free/i.test(productName + ' ' + category) || state.domain === 'baby',
         isInsufficient,
         recognizedCount: recognizedItems.length,
         bannedItems: items.filter(i => i.banned || (i.risk === 'HIGH CONCERN' && i.regulatory)),
-        restrictedItems: items.filter(i => !i.banned && i.risk !== 'HIGH CONCERN' && i.regulatory)
+        restrictedItems: items.filter(i => !i.banned && i.risk !== 'HIGH CONCERN' && i.regulatory),
+        kidsProfile: (() => {
+          const calcKids = (scoreVal, penalty, capVal) => {
+            if (isInsufficient) return { score: null, status: 'INSUFFICIENT INFORMATION', color: '#64748B' };
+            let s = Math.max(5, Math.min(capVal, Math.round(scoreVal - penalty)));
+            const st = s >= 75 ? 'LOW CONCERN' : s >= 50 ? 'MODERATE CONCERN' : 'HIGH CONCERN';
+            const col = s >= 75 ? '#15803D' : s >= 50 ? '#D97706' : '#DC2626';
+            return { score: s, status: st, color: col };
+          };
+          const babyHighItems = items.filter(i => i.baby === 'high' || i.banned || i.risk === 'HIGH CONCERN');
+          const babyModItems = items.filter(i => i.baby === 'moderate' || i.allergen || i.soapAlkaline);
+          const hasStrongActives = activeGroups.has('retinoid') || activeGroups.has('aha') || activeGroups.has('bha') || activeGroups.has('bpo') || items.some(i => /hydroquinone|kojic/i.test(i.canonical));
+          const hasPhenoxyOrParaben = items.some(i => /phenoxyethanol|propylparaben|butylparaben/i.test(i.canonical));
+          const hasAlkaline = items.some(i => i.soapAlkaline);
+          const hasFrag = allergens.length > 0;
+
+          // Group 1: Newborn & Infants (0-2 Years) — strictest
+          let p0 = (babyHighItems.length * 24) + (babyModItems.length * 8) + (hasFrag ? 14 : 0) + (hasAlkaline ? 16 : 0) + (hasPhenoxyOrParaben ? 10 : 0);
+          let cap0 = (babyHighItems.length > 0 || hasStrongActives) ? 35 : (hasFrag || hasAlkaline) ? 62 : 92;
+          const infant = calcKids(score || 0, p0, cap0);
+
+          // Group 2: Young Kids (3-7 Years) — moderate-strict
+          let p3 = (babyHighItems.length * 20) + (hasFrag ? 10 : 0) + (hasAlkaline ? 10 : 0) + (irritants.length * 4);
+          let cap3 = (hasStrongActives || highItems.length > 0) ? 42 : (babyHighItems.length > 0) ? 58 : 94;
+          const youngKids = calcKids(score || 0, p3, cap3);
+
+          // Group 3: Older Kids / Pre-Teens (8-12 Years) — kid-gentle
+          let p8 = (highItems.length * 22) + (activeGroups.has('retinoid') ? 25 : 0) + (hasFrag ? 6 : 0) + (hasAlkaline ? 6 : 0);
+          let cap8 = (highItems.length > 0 || activeGroups.has('retinoid')) ? 48 : 96;
+          const olderKids = calcKids(score || 0, p8, cap8);
+
+          return {
+            groups: [
+              {
+                id: 'infant',
+                ageEn: 'Newborn & Infants (0–2 Years)',
+                ageMl: 'നവജാത ശിശുക്കൾ (0–2 വയസ്സ്)',
+                icon: 'baby',
+                ...infant,
+                noteEn: infant.status === 'LOW CONCERN'
+                  ? 'Mild, fragrance-free profile; still consult a pediatrician before routine infant use.'
+                  : infant.status === 'MODERATE CONCERN'
+                    ? 'Contains fragrance, alkaline soap salts, or preservatives that may irritate delicate baby skin.'
+                    : 'Not recommended for babies under 2 due to strong actives, harsh surfactants, or high-concern sensitizers.',
+                noteMl: infant.status === 'LOW CONCERN'
+                  ? 'മൃദുവായ ചേരുവകളാണ്; എങ്കിലും നവജാത ശിശുക്കളിൽ ഉപയോഗിക്കുന്നതിന് മുമ്പ് ഡോക്ടറോട് ചോദിക്കുന്നത് നല്ലതാണ്.'
+                  : infant.status === 'MODERATE CONCERN'
+                    ? 'സുഗന്ധദ്രവ്യങ്ങളോ ആൽക്കലൈൻ സോപ്പ് ഘടകങ്ങളോ ഉള്ളതിനാൽ കുഞ്ഞുങ്ങളുടെ നേർത്ത ചർമ്മത്തിൽ വരൾച്ച ഉണ്ടാക്കാം.'
+                    : '2 വയസ്സിൽ താഴെയുള്ള കുഞ്ഞുങ്ങൾക്ക് അനുയോജ്യമല്ല — ശക്തമായ ആക്ടീവുകളോ അലർജി സാധ്യതയുള്ള ചേരുവകളോ അടങ്ങിയിട്ടുണ്ട്.'
+              },
+              {
+                id: 'young',
+                ageEn: 'Toddlers & Young Kids (3–7 Years)',
+                ageMl: 'ചെറിയ കുട്ടികൾ (3–7 വയസ്സ്)',
+                icon: 'smile',
+                ...youngKids,
+                noteEn: youngKids.status === 'LOW CONCERN'
+                  ? 'Generally gentle profile suitable for young children, subject to individual patch testing.'
+                  : youngKids.status === 'MODERATE CONCERN'
+                    ? 'Use with caution; fragrance or cleansing agents may cause dryness on sensitive child skin.'
+                    : 'Avoid for young children — contains adult-strength actives (like retinoids/exfoliants) or high-concern ingredients.',
+                noteMl: youngKids.status === 'LOW CONCERN'
+                  ? '3–7 വയസ്സുള്ള കുട്ടികൾക്ക് പൊതുവെ അനുയോജ്യമാണ്; പാച്ച് ടെസ്റ്റ് ചെയ്ത് ഉപയോഗിക്കാം.'
+                  : youngKids.status === 'MODERATE CONCERN'
+                    ? 'ശ്രദ്ധയോടെ ഉപയോഗിക്കുക; സെൻസിറ്റീവ് ചർമ്മമുള്ള കുട്ടികളിൽ വരൾച്ചയോ ചുവപ്പോ ഉണ്ടാക്കാം.'
+                    : 'ചെറിയ കുട്ടികളിൽ ഉപയോഗിക്കരുത് — മുതിർന്നവർക്കുള്ള ശക്തമായ ആക്ടീവുകളോ ഉയർന്ന അപകടസാധ്യതയുള്ള ചേരുവകളോ ഇതിലുണ്ട്.'
+              },
+              {
+                id: 'older',
+                ageEn: 'Older Kids & Pre-Teens (8–12 Years)',
+                ageMl: 'വലിയ കുട്ടികൾ (8–12 വയസ്സ്)',
+                icon: 'user',
+                ...olderKids,
+                noteEn: olderKids.status === 'LOW CONCERN'
+                  ? 'Suitable for regular kid/pre-teen hygiene or gentle hydration with standard precautions.'
+                  : olderKids.status === 'MODERATE CONCERN'
+                    ? 'Usable with caution if skin is not sensitive; avoid overuse of drying cleansers or fragranced leave-ons.'
+                    : 'Not suitable for children — contains anti-aging retinoids, harsh chemicals, or banned/high-risk ingredients.',
+                noteMl: olderKids.status === 'LOW CONCERN'
+                  ? '8–12 വയസ്സുള്ള കുട്ടികൾക്ക് പതിവായി ഉപയോഗിക്കാൻ പൊതുവെ അനുയോജ്യമാണ്.'
+                  : olderKids.status === 'MODERATE CONCERN'
+                    ? 'സെൻസിറ്റീവ് ചർമ്മമില്ലാത്ത കുട്ടികൾക്ക് മിതമായി ഉപയോഗിക്കാം; വരൾച്ച ശ്രദ്ധിക്കുക.'
+                    : 'കുട്ടികൾക്ക് അനുയോജ്യമല്ല — മുതിർന്നവർക്കുള്ള ശക്തമായ രാസവസ്തുക്കളോ നിരോധിത ഘടകങ്ങളോ ഇതിലുണ്ട്.'
+              }
+            ],
+            flagged: [...new Map([...babyHighItems, ...babyModItems].map(x => [x.canonical, x])).values()],
+            gentle: items.filter(i => i.beneficial && i.baby === 'low' && i.risk === 'LOW CONCERN')
+          };
+        })()
       };
     }
 
@@ -2159,6 +2354,7 @@
         renderAnalysis(state.analysis);
       }
       renderBannedAlertsView();
+      renderKidsView();
     }
 
     function renderAnalysis(a) {
@@ -2414,7 +2610,16 @@
         topRing.style.strokeDashoffset = a.score !== null ? 163.36 - (a.score / 100) * 163.36 : 163.36;
         const topBadge = document.getElementById('topOverallBadge');
         topBadge.textContent = a.score !== null ? `${trBand(a.band)} (${a.score}/100)` : (state.lang === 'ml' ? 'വീണ്ടും സ്കാൻ ചെയ്യുക' : 'RESCAN NEEDED');
-        topBadge.className = `inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeClass(a.overallLabel)}`;
+        topBadge.className = `inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeClass(a.overallLabel)}`;
+        const babyBadge = document.getElementById('topBabyDetectedBadge');
+        if (babyBadge) {
+          if (a.isBabyProduct) {
+            babyBadge.textContent = state.lang === 'ml' ? '👶 ബേബി പ്രോഡക്റ്റ് (For Baby)' : '👶 Baby Product Detected';
+            babyBadge.classList.remove('hidden');
+          } else {
+            babyBadge.classList.add('hidden');
+          }
+        }
 
         const topPLabel = document.getElementById('topPersonalLabel');
         const topPScore = document.getElementById('topPersonalScore');
@@ -2462,6 +2667,14 @@
         } else {
           topBan.textContent = state.lang === 'ml' ? '✓ നിരോധനമില്ല' : '✓ No Bans';
           topBan.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold badge-low';
+        }
+        const topKids = document.getElementById('topKidsPillBtn');
+        if (topKids && a.kidsProfile) {
+          const yg = a.kidsProfile.groups[1];
+          topKids.textContent = state.lang === 'ml'
+            ? `👶 കുട്ടികൾക്ക്: ${trRisk(yg.status)} →`
+            : `👶 For Kids: ${yg.status} →`;
+          topKids.className = `px-2.5 py-1 rounded-full text-[10px] font-bold ${badgeClass(yg.status)} hover:opacity-85 transition-opacity cursor-pointer`;
         }
       }
 
@@ -3117,11 +3330,13 @@
         history: document.getElementById('historySection'),
         compare: document.getElementById('compareSection'),
         suggest: document.getElementById('suggestSection'),
-        alerts: document.getElementById('alertsSection')
+        alerts: document.getElementById('alertsSection'),
+        kids: document.getElementById('kidsSection')
       };
       const desktopBtns = {
         analyzer: document.getElementById('tabAnalyzerBtn'),
         report: document.getElementById('tabReportBtn'),
+        kids: document.getElementById('tabKidsBtn'),
         history: document.getElementById('tabHistoryBtn'),
         compare: document.getElementById('tabCompareBtn'),
         suggest: document.getElementById('tabSuggestBtn'),
@@ -3151,6 +3366,7 @@
       if (tab === 'compare') populateCompareSelects();
       if (tab === 'suggest') renderSuggestionsView();
       if (tab === 'alerts') { renderBannedAlertsView(); fetchLiveCosmeticAlerts(false); }
+      if (tab === 'kids') renderKidsView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3203,6 +3419,7 @@
 
     function getCategoryDomain(catValue) {
       if (!catValue) return 'skin';
+      if (/baby|for baby|diaper/i.test(catValue)) return 'baby';
       if (/hair|shampoo|conditioner/i.test(catValue)) return 'hair';
       if (/soap|body wash|body lotion|body scrub|deodorant/i.test(catValue)) return 'body';
       return 'skin';
@@ -3213,6 +3430,13 @@
       const fullLower = (fullText || '').toLowerCase();
 
       function matchRules(txt) {
+        // Priority 0: Explicitly labelled Baby / Infant / Kids products (e.g., Baby Soap, Baby Wash, Tedibar, Johnson's Baby, Himalaya Baby)
+        if (/\b(baby|infant|newborn|tedibar|chicco|no\s*more\s*tears|tear[- ]?free|diaper\s*rash)\b/i.test(txt)) {
+          if (/soap|bar|tedibar/i.test(txt)) return { domain: 'baby', cat: 'Baby Soap / Bar (For Baby)', confident: true, isBabyProduct: true };
+          if (/wash|shampoo|top[- ]?to[- ]?toe|head[- ]?to[- ]?toe/i.test(txt)) return { domain: 'baby', cat: 'Baby Wash / Shampoo (For Baby)', confident: true, isBabyProduct: true };
+          if (/oil|diaper|rash|massage/i.test(txt)) return { domain: 'baby', cat: 'Baby Oil / Diaper Cream (For Baby)', confident: true, isBabyProduct: true };
+          return { domain: 'baby', cat: 'Baby Lotion / Cream (For Baby)', confident: true, isBabyProduct: true };
+        }
         if (/hair\s*serum|anti[- ]?frizz|split\s*end|leave[- ]?in/i.test(txt)) return { domain: 'hair', cat: 'Hair Serum / Leave-In', confident: true };
         if (/shampoo|anti[- ]?dandruff|scalp\s*cleanser/i.test(txt)) return { domain: 'hair', cat: 'Shampoo / Scalp Cleanser', confident: true };
         if (/conditioner|hair\s*mask/i.test(txt)) return { domain: 'hair', cat: 'Conditioner / Hair Mask', confident: true };
@@ -3464,6 +3688,80 @@
       `).join('');
     }
 
+    function renderKidsView() {
+      const a = state.analysis;
+      const emptyEl = document.getElementById('kidsEmptyState');
+      const wrapEl = document.getElementById('kidsContentWrap');
+      if (!emptyEl || !wrapEl) return;
+
+      const isMl = state.lang === 'ml';
+      document.getElementById('kidsPageHeading').textContent = isMl
+        ? 'കുട്ടികൾക്കും കുഞ്ഞുങ്ങൾക്കും അനുയോജ്യമാണോ? (For Kids)'
+        : 'Kids & Baby Suitability Check';
+      document.getElementById('kidsPageSub').textContent = isMl
+        ? 'കുട്ടികളുടെ ചർമ്മം മുതിർന്നവരേക്കാൾ നേർത്തതും സെൻസിറ്റീവുമാണ്. സ്കാൻ ചെയ്ത ഉൽപ്പന്നം 0–2 വയസ്സ്, 3–7 വയസ്സ്, 8–12 വയസ്സ് എന്നിങ്ങനെ മൂന്ന് പ്രായവിഭാഗങ്ങൾക്ക് എത്രത്തോളം അനുയോജ്യമാണെന്ന് താഴെ കാണാം.'
+        : "Children's skin is thinner and more permeable than adult skin. Below is an age-group breakdown (0–2 years, 3–7 years, and 8–12 years) based on the scanned product's ingredients.";
+
+      if (!a || !a.kidsProfile) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapEl.classList.remove('hidden');
+
+      document.getElementById('kidsProdName').textContent = a.productName;
+      document.getElementById('kidsProdCat').textContent = `${a.category} · ${a.items.length} ingredients`;
+
+      const youngGrp = a.kidsProfile.groups[1];
+      const overallBadge = document.getElementById('kidsOverallBadge');
+      overallBadge.textContent = isMl
+        ? `കുട്ടികൾക്ക്: ${trRisk(youngGrp.status)}`
+        : `Kids Overall: ${youngGrp.status}`;
+      overallBadge.className = `px-3 py-1 rounded-full text-xs font-bold ${badgeClass(youngGrp.status)}`;
+
+      document.getElementById('kidsAgeCardsGrid').innerHTML = a.kidsProfile.groups.map(g => `
+        <div class="skincare-card p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-9 h-9 rounded-xl bg-mint-100 text-mint-800 flex items-center justify-center shrink-0">
+                <i data-lucide="${g.icon}" class="w-4 h-4"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeClass(g.status)}">${trRisk(g.status)}</span>
+            </div>
+            <h4 class="font-display font-bold text-sm text-mint-900">${escapeHtml(isMl ? g.ageMl : g.ageEn)}</h4>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-[#456B59]">${isMl ? 'അനുയോജ്യതാ സ്കോർ' : 'Suitability Score'}</span>
+                <span class="font-display font-extrabold text-base" style="color:${g.color}">${g.score !== null ? g.score + '/100' : '--/100'}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#E5F2EB] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${g.score || 0}%; background:${g.color}"></div>
+              </div>
+            </div>
+            <p class="text-xs text-[#355A49] leading-relaxed">${escapeHtml(isMl ? g.noteMl : g.noteEn)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('kidsFlaggedList').innerHTML = a.kidsProfile.flagged.length
+        ? a.kidsProfile.flagged.slice(0, 8).map(item => {
+            const det = trIngredientDetails(item);
+            return `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>${escapeHtml(item.canonical)}</strong> — ${escapeHtml(det.concern)}</span></li>`;
+          }).join('')
+        : `<li class="text-emerald-800">${isMl ? 'കുട്ടികൾക്ക് ദോഷകരമായ പ്രത്യേക ചേരുവകളൊന്നും ഇതിൽ കണ്ടെത്തിയില്ല.' : 'No common kid-unfriendly actives, harsh sulfates, or allergens flagged.'}</li>`;
+
+      document.getElementById('kidsGentleList').innerHTML = a.kidsProfile.gentle.length
+        ? a.kidsProfile.gentle.slice(0, 8).map(item => {
+            const det = trIngredientDetails(item);
+            return `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>${escapeHtml(item.canonical)}</strong> — ${escapeHtml(det.func)}</span></li>`;
+          }).join('')
+        : `<li class="text-[#5B7F6E]">${isMl ? 'പ്രത്യേക ബാരിയർ-സപ്പോർട്ടിംഗ് ചേരുവകൾ പട്ടികയിലില്ല.' : 'No standout barrier-soothing actives listed.'}</li>`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
     function renderBannedAlertsView() {
       const grid = document.getElementById('bannedProductsGrid');
       if (!grid) return;
@@ -3546,10 +3844,32 @@
         document.getElementById(id).addEventListener('change', renderSuggestionsView);
       });
 
-      // Mobile bottom nav
+      // Mobile bottom nav + More popover menu
+      const moreMenu = document.getElementById('mobileMoreMenu');
+      const moreBtn = document.getElementById('mobileMoreBtn');
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.mobtab));
+        btn.addEventListener('click', () => {
+          if (moreMenu) moreMenu.classList.add('hidden');
+          switchTab(btn.dataset.mobtab);
+        });
       });
+      if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          moreMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mob-more-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            moreMenu.classList.add('hidden');
+            switchTab(btn.dataset.mobtab);
+          });
+        });
+        document.addEventListener('click', e => {
+          if (!moreMenu.contains(e.target) && !moreBtn.contains(e.target)) {
+            moreMenu.classList.add('hidden');
+          }
+        });
+      }
 
       // Language toggle (EN / ML)
       document.getElementById('langToggleBtn').addEventListener('click', () => {
@@ -3750,6 +4070,9 @@
 
       document.getElementById('chatHistoryQuickBtn').addEventListener('click', () => switchTab('history'));
       document.getElementById('tabAlertsBtn').addEventListener('click', () => switchTab('alerts'));
+      document.getElementById('tabKidsBtn').addEventListener('click', () => switchTab('kids'));
+      document.getElementById('topKidsPillBtn').addEventListener('click', () => switchTab('kids'));
+      document.getElementById('kidsBackToScanBtn').addEventListener('click', () => switchTab('analyzer'));
       document.getElementById('openAlertsFromBannerBtn').addEventListener('click', () => switchTab('alerts'));
       document.getElementById('alertsSearchInput').addEventListener('input', renderBannedAlertsView);
       document.getElementById('refreshLiveNewsBtn').addEventListener('click', () => {
