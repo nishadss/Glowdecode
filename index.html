@@ -36,24 +36,54 @@
       }
     };
   </script>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0F3D2E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BotaniCheck" />
   <style>
     :root {
-      --bg-mint: #EDF7F1;
+      --bg-mint: #F2F9F5;
       --card-bg: #FFFFFF;
-      --text-dark-green: #143D2B;
-      --text-muted-green: #456B59;
-      --border-mint: #D4E8DC;
+      --text-dark-green: #0F3D2E;
+      --text-muted-green: #3E6655;
+      --border-mint: rgba(15, 61, 46, 0.10);
+      --accent-emerald: #136F4F;
     }
     body {
-      background-color: var(--bg-mint);
+      background: linear-gradient(180deg, #E6F4EC 0%, #F3FAF6 26%, #F8FCFA 100%);
+      background-attachment: fixed;
       color: var(--text-dark-green);
       font-family: 'Inter', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
     }
     .skincare-card {
-      background: var(--card-bg);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border-mint);
-      border-radius: 1.25rem;
-      box-shadow: 0 8px 24px -12px rgba(20, 61, 43, 0.10);
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px -14px rgba(15, 61, 46, 0.12), 0 1px 3px rgba(15, 61, 46, 0.04);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .skincare-card-hover:hover {
+      box-shadow: 0 16px 36px -14px rgba(15, 61, 46, 0.18);
+      transform: translateY(-1px);
+    }
+    .hero-surface {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F2FBF6 52%, #E3F5EB 100%);
+      border: 1px solid rgba(19, 111, 79, 0.16);
+      border-radius: 1.75rem;
+      box-shadow: 0 18px 42px -20px rgba(15, 61, 46, 0.18);
+    }
+    .glass-header {
+      background: rgba(242, 249, 245, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(15, 61, 46, 0.09);
+    }
+    .safety-pill {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .safety-pill:active {
+      transform: scale(0.97);
     }
     .score-ring-track {
       stroke: #E2F1E8;
@@ -68,7 +98,7 @@
       background: transparent;
     }
     .chat-scroll::-webkit-scrollbar-thumb {
-      background: #C7E2D2;
+      background: #C2DFCE;
       border-radius: 9999px;
     }
     .badge-low {
@@ -90,6 +120,13 @@
       background-color: #F1F5F9;
       color: #475569;
       border: 1px solid #E2E8F0;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: fadeSlideUp 0.25s ease-out;
     }
     @media print {
       body {
@@ -127,64 +164,79 @@
   <div id="toastContainer" class="fixed bottom-20 md:bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-[#EDF7F1]/90 backdrop-blur-md border-b border-[#D4E8DC] no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-mint-800 text-white flex items-center justify-center shrink-0 shadow-sm">
+  <header class="sticky top-0 z-40 glass-header no-print">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#0F3D2E] to-[#1D7A56] text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/15">
           <i data-lucide="flask-conical" class="w-5 h-5"></i>
         </div>
-        <div class="truncate">
-          <h1 class="font-display font-bold text-base sm:text-lg leading-tight text-mint-900 truncate">BotaniCheck</h1>
-          <p id="appSubtitle" class="text-[11px] text-[#456B59] hidden sm:block">AI Beauty Product Ingredient Analyzer</p>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-display font-extrabold text-base leading-tight text-[#0F3D2E] tracking-tight whitespace-nowrap">BotaniCheck</h1>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[9px] font-extrabold uppercase tracking-wider">2.0</span>
+          </div>
+          <p id="appSubtitle" class="text-[10px] text-[#3E6655] hidden xl:block whitespace-nowrap">Smart Cosmetic &amp; Baby Safety</p>
         </div>
       </div>
 
       <!-- Desktop App Navigation Tabs -->
-      <nav class="hidden md:flex items-center bg-white/85 p-1 rounded-xl border border-[#D4E8DC] shadow-sm" aria-label="Main views">
-        <button id="tabAnalyzerBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 bg-mint-800 text-white shadow-sm">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span data-i18n="nav_analyzer">Analyzer &amp; Chat</span>
+      <nav class="hidden md:flex items-center bg-white/90 p-1 rounded-2xl border border-[#D4E8DC] shadow-sm gap-0.5" aria-label="Main views">
+        <button id="tabAnalyzerBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 bg-[#0F3D2E] text-white shadow-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_analyzer">Analyze</span>
         </button>
-        <button id="tabReportBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
-          <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
-          <span data-i18n="nav_report">Visual Report</span>
+        <button id="tabReportBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
+          <i data-lucide="file-bar-chart-2" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_report">Report</span>
         </button>
-        <button id="tabKidsBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
-          <i data-lucide="baby" class="w-4 h-4"></i>
+        <button id="tabKidsBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
+          <i data-lucide="baby" class="w-3.5 h-3.5"></i>
           <span data-i18n="nav_kids">For Kids</span>
         </button>
-        <button id="tabHistoryBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
-          <i data-lucide="history" class="w-4 h-4"></i>
-          <span data-i18n="nav_history">Saved Scans</span>
-          <span id="historyCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-mint-100 text-mint-900">0</span>
+        <button id="tabRoutineBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_routine">Routine</span>
         </button>
-        <button id="tabCompareBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
-          <i data-lucide="git-compare" class="w-4 h-4"></i>
+        <button id="tabHistoryBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
+          <i data-lucide="history" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_history">Saved</span>
+          <span id="historyCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-900 font-bold">0</span>
+        </button>
+        <button id="tabCompareBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
+          <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
           <span data-i18n="nav_compare">Compare</span>
         </button>
-        <button id="tabSuggestBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-mint-800 hover:bg-mint-100">
-          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-          <span data-i18n="nav_suggest">Suggestions</span>
+        <button id="tabSuggestBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_suggest">Suggest</span>
         </button>
-        <button id="tabAlertsBtn" type="button" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 text-red-800 hover:bg-red-50">
-          <i data-lucide="shield-alert" class="w-4 h-4"></i>
-          <span data-i18n="nav_alerts">Banned Alerts</span>
+        <button id="tabAlertsBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-red-800 hover:bg-red-50">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_alerts">Alerts</span>
           <span id="alertsCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-red-100 text-red-900 font-bold">LIVE</span>
         </button>
       </nav>
 
       <!-- Quick Actions -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="langToggleBtn" type="button" title="Switch English / Malayalam" class="px-2.5 py-1.5 rounded-xl bg-white border border-[#C6E0D0] text-mint-900 hover:bg-mint-100 text-xs font-bold transition-colors shadow-sm">
+      <div class="flex items-center gap-1.5">
+        <button id="langToggleBtn" type="button" title="Switch English / Malayalam" class="px-2.5 py-1.5 rounded-xl bg-white border border-[#C6E0D0] text-[#0F3D2E] hover:bg-emerald-50 text-xs font-bold transition-colors shadow-sm">
           മല
         </button>
-        <button id="downloadPngBtn" type="button" title="Download Mobile Visual Report (PNG)" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-[#C6E0D0] text-mint-800 hover:bg-mint-100 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
-          <i data-lucide="image-down" class="w-4 h-4"></i>
-          <span class="hidden lg:inline">PNG Card</span>
+        <button id="installPwaBtn" type="button" title="Install BotaniCheck App on Phone" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-100 text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline" data-i18n="btn_install_app">Install</span>
         </button>
-        <button id="downloadPdfBtn" type="button" title="Print / Save Complete 3-Page PDF" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-mint-700 text-white hover:bg-mint-800 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
-          <i data-lucide="file-down" class="w-4 h-4"></i>
-          <span class="hidden lg:inline">PDF Report</span>
+        <button id="headerShareCardBtn" type="button" title="Share WhatsApp Score Card" class="px-2.5 py-1.5 rounded-xl bg-[#16A34A] text-white hover:bg-[#15803D] text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden lg:inline" data-i18n="btn_share_card">Share</span>
+        </button>
+        <button id="downloadPngBtn" type="button" title="Download Mobile Visual Report (PNG)" class="hidden xl:flex px-2.5 py-1.5 rounded-xl bg-white border border-[#C6E0D0] text-[#0F3D2E] hover:bg-emerald-50 text-xs font-semibold items-center gap-1 transition-colors shadow-sm">
+          <i data-lucide="image-down" class="w-3.5 h-3.5"></i>
+          <span class="hidden xl:inline">PNG</span>
+        </button>
+        <button id="downloadPdfBtn" type="button" title="Print / Save Complete 3-Page PDF" class="px-2.5 py-1.5 rounded-xl bg-[#0F3D2E] text-white hover:bg-[#14533C] text-xs font-semibold flex items-center gap-1 transition-colors shadow-sm">
+          <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+          <span class="hidden lg:inline">PDF</span>
         </button>
       </div>
     </div>
@@ -195,14 +247,51 @@
 
     <!-- VIEW 1: ANALYZER & CHATBOT -->
     <section id="analyzerSection" class="space-y-6 no-print">
-      <!-- Clean App Description Banner (No sample product buttons) -->
-      <div class="skincare-card px-5 py-4 bg-gradient-to-r from-white via-[#F7FCF9] to-[#EAF6EE]">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-mint-100 text-mint-800 text-[11px] font-bold" data-i18n="hero_pill">Evidence-Based Cosmetic Ingredient Analyzer</span>
+      <!-- Redesigned Welcome Hero & Personal Safety Control Strip -->
+      <div class="hero-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100/90 text-emerald-900 text-[11px] font-bold tracking-tight" data-i18n="hero_pill">✨ Evidence-Based Cosmetic &amp; Baby Safety Analyzer</span>
+            </div>
+            <h2 data-i18n="hero_title" class="font-display text-lg sm:text-2xl font-extrabold text-[#0F3D2E] tracking-tight leading-snug">Know what is really inside your skincare, haircare, soap &amp; baby products</h2>
+            <p data-i18n="hero_desc" class="text-xs sm:text-sm text-[#3E6655] leading-relaxed">Snap a label photo, scan a barcode, or paste ingredients for an instant 0–100 safety score, baby &amp; pregnancy check, allergy alerts, routine conflict check, and live mercury warnings.</p>
           </div>
-          <h2 data-i18n="hero_title" class="font-display text-base sm:text-lg font-bold text-mint-900">Know what is really inside your skincare, haircare &amp; soap before you buy or apply</h2>
-          <p data-i18n="hero_desc" class="text-xs sm:text-sm text-[#456B59] leading-relaxed">Snap or upload product label photos, scan a barcode, or paste an ingredient list to get an instant 0–100 safety score, personalized skin/hair/body match, pH estimate, country-wise ban check, and live mercury alerts — without judging by brand, price, or marketing claims.</p>
+          <!-- Simple 3-Step Visual Guide -->
+          <div class="grid grid-cols-3 gap-2 shrink-0 lg:w-[340px]">
+            <div class="rounded-2xl bg-white/90 border border-[#D4E8DC] p-2.5 text-center shadow-sm">
+              <div class="text-lg leading-none mb-1">📸</div>
+              <p class="text-[10px] font-extrabold text-[#0F3D2E]" data-i18n="step1_title">1. Scan</p>
+              <p class="text-[9px] text-[#456B59]" data-i18n="step1_sub">Photo / Barcode</p>
+            </div>
+            <div class="rounded-2xl bg-white/90 border border-[#D4E8DC] p-2.5 text-center shadow-sm">
+              <div class="text-lg leading-none mb-1">🛡️</div>
+              <p class="text-[10px] font-extrabold text-[#0F3D2E]" data-i18n="step2_title">2. Score</p>
+              <p class="text-[9px] text-[#456B59]" data-i18n="step2_sub">0–100 Safety</p>
+            </div>
+            <div class="rounded-2xl bg-white/90 border border-[#D4E8DC] p-2.5 text-center shadow-sm">
+              <div class="text-lg leading-none mb-1">👶🤰</div>
+              <p class="text-[10px] font-extrabold text-[#0F3D2E]" data-i18n="step3_title">3. Protect</p>
+              <p class="text-[9px] text-[#456B59]" data-i18n="step3_sub">Kids &amp; Allergy</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Safety Controls Bar (Pregnancy Mode + Allergy Avoid List + Routine Checker) -->
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#D4E8DC]/80">
+          <button id="pregnancyModeToggleBtn" type="button" class="safety-pill px-3.5 py-2 rounded-2xl bg-white border border-purple-200 text-purple-900 hover:bg-purple-50 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <span>🤰</span>
+            <span id="pregnancyModeBtnText" data-i18n="preg_mode_off">Pregnancy Safe Mode: OFF</span>
+          </button>
+          <button id="openAllergyModalBtn" type="button" class="safety-pill px-3.5 py-2 rounded-2xl bg-white border border-rose-200 text-rose-900 hover:bg-rose-50 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <span>🚫</span>
+            <span data-i18n="avoid_list_btn">My Allergy / Avoid List</span>
+            <span id="avoidListCountBadge" class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">0</span>
+          </button>
+          <button id="heroOpenRoutineBtn" type="button" class="safety-pill px-3.5 py-2 rounded-2xl bg-white border border-emerald-200 text-[#0F3D2E] hover:bg-emerald-50 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <span>🧪</span>
+            <span data-i18n="routine_quick_btn">Routine Conflict Checker</span>
+          </button>
         </div>
       </div>
 
@@ -215,57 +304,92 @@
         <p id="criticalMercuryText" class="text-xs leading-relaxed"></p>
       </div>
 
-      <!-- TOP LIVE SCOREBOARD (Always visible without scrolling down!) -->
-      <div id="topScoreBoard" class="hidden skincare-card p-4 sm:p-5 bg-gradient-to-r from-white via-[#F6FCF8] to-[#ECF8F1] border-2 border-[#BFE0CC]">
+      <!-- PERSONAL ALLERGY / AVOID LIST ALERT BANNER -->
+      <div id="personalAllergyBanner" class="hidden rounded-2xl border-2 border-rose-500 bg-rose-50 p-4 text-rose-950 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <strong class="text-sm flex items-center gap-1.5 text-rose-800" id="personalAllergyTitle">🚨 Personal Allergy Alert — Ingredient on Your Avoid List Detected!</strong>
+          <button id="editAllergyFromBannerBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-700 text-white text-xs font-bold hover:bg-rose-800">Edit Avoid List</button>
+        </div>
+        <div id="personalAllergyChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- TOP LIVE SCOREBOARD (Redesigned Clarity Card) -->
+      <div id="topScoreBoard" class="hidden skincare-card p-5 bg-gradient-to-br from-white via-[#F7FCF9] to-[#EAF7F0] border-2 border-[#BFE0CC]">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <!-- Overall Score Ring + Product -->
-          <div class="md:col-span-5 flex items-center gap-3.5">
-            <div class="relative w-16 h-16 shrink-0">
-              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+          <div class="md:col-span-5 flex items-center gap-4">
+            <div class="relative w-18 h-18 w-[72px] h-[72px] shrink-0">
+              <svg class="w-[72px] h-[72px] -rotate-90" viewBox="0 0 64 64">
                 <circle cx="32" cy="32" r="26" fill="none" stroke="#E2F1E8" stroke-width="6"></circle>
                 <circle id="topOverallRing" cx="32" cy="32" r="26" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="score-ring-progress"></circle>
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span id="topOverallNum" class="font-display font-extrabold text-base leading-none text-mint-900">--</span>
-                <span class="text-[9px] text-[#456B59]">/100</span>
+                <span id="topOverallNum" class="font-display font-extrabold text-lg leading-none text-[#0F3D2E]">--</span>
+                <span class="text-[9px] text-[#3E6655] font-semibold">/100</span>
               </div>
             </div>
             <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-mint-700" id="topCatLabel">Overall Safety Score</p>
-              <h3 id="topProductTitle" class="font-display font-extrabold text-base text-mint-900 truncate">—</h3>
-              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700" id="topCatLabel">Overall Safety Score</p>
+              <h3 id="topProductTitle" class="font-display font-extrabold text-base sm:text-lg text-[#0F3D2E] truncate">—</h3>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                 <span id="topOverallBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold badge-info">—</span>
                 <span id="topBabyDetectedBadge" class="hidden inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900 border border-sky-200">👶 Baby Product Detected</span>
+                <button id="topPregPillBtn" type="button" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100 cursor-pointer">🤰 Pregnancy: --</button>
               </div>
             </div>
           </div>
 
           <!-- Personal Skin/Hair/Body Rating + Quick Profile Switcher -->
-          <div class="md:col-span-4 rounded-2xl bg-white border border-[#CBE2D5] p-3 space-y-2">
+          <div class="md:col-span-4 rounded-2xl bg-white/95 border border-[#CBE2D5] p-3.5 space-y-2 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span id="topPersonalLabel" class="text-xs font-bold text-mint-900">Your Profile Match</span>
-              <span id="topPersonalScore" class="font-display font-extrabold text-sm text-mint-900">--/100</span>
+              <span id="topPersonalLabel" class="text-xs font-bold text-[#0F3D2E]">Your Profile Match</span>
+              <span id="topPersonalScore" class="font-display font-extrabold text-sm text-[#0F3D2E]">--/100</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-[#E5F2EB] overflow-hidden">
-              <div id="topPersonalBar" class="h-full rounded-full transition-all duration-500 bg-mint-700" style="width:0%"></div>
+            <div class="w-full h-2.5 rounded-full bg-[#E5F2EB] overflow-hidden">
+              <div id="topPersonalBar" class="h-full rounded-full transition-all duration-500 bg-emerald-700" style="width:0%"></div>
             </div>
-            <p id="topPersonalNote" class="text-[11px] text-[#456B59] line-clamp-2">Pick your profile below to check your personal rating:</p>
+            <p id="topPersonalNote" class="text-[11px] text-[#3E6655] line-clamp-2">Pick your profile below to check your personal rating:</p>
             <div id="topProfileChips" class="flex flex-wrap gap-1 pt-0.5"></div>
           </div>
 
-          <!-- Quick Pills: pH + Country Bans + Guide Jump -->
-          <div class="md:col-span-3 flex flex-wrap md:flex-col gap-1.5 md:items-end justify-between">
-            <div class="flex flex-wrap gap-1.5">
+          <!-- Quick Pills + One-Tap WhatsApp Share & Expiry Tracker -->
+          <div class="md:col-span-3 flex flex-wrap md:flex-col gap-2 md:items-end justify-between">
+            <div class="flex flex-wrap gap-1.5 md:justify-end">
               <span id="topPhPill" class="px-2.5 py-1 rounded-full text-[10px] font-bold badge-info">pH --</span>
               <span id="topBanPill" class="px-2.5 py-1 rounded-full text-[10px] font-bold badge-info">Bans: --</span>
               <button id="topKidsPillBtn" type="button" class="px-2.5 py-1 rounded-full text-[10px] font-bold badge-info hover:opacity-85 transition-opacity cursor-pointer">👶 Kids: --</button>
             </div>
-            <div class="flex items-center gap-2">
-              <a href="#easyGuideSection" class="text-xs font-bold text-mint-800 hover:underline">Ingredient Guide ↓</a>
-              <button id="topOpenReportBtn" type="button" class="px-3 py-1 rounded-lg bg-mint-800 hover:bg-mint-900 text-white text-xs font-semibold">Full Report</button>
+            <div class="flex flex-wrap items-center gap-1.5 md:justify-end">
+              <button id="topShareCardBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+                <span>💬</span>
+                <span data-i18n="share_wa_short">Share Card</span>
+              </button>
+              <button id="topSetExpiryBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-bold flex items-center gap-1">
+                <span>📅</span>
+                <span data-i18n="track_expiry_short">Expiry</span>
+              </button>
+              <button id="topOpenReportBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#0F3D2E] hover:bg-[#14533C] text-white text-[11px] font-semibold">Full Report</button>
             </div>
+            <a href="#easyGuideSection" class="text-[11px] font-bold text-emerald-800 hover:underline">Ingredient Guide ↓</a>
           </div>
         </div>
+      </div>
+
+      <!-- PREGNANCY & BREASTFEEDING SAFETY DETAIL CARD -->
+      <div id="pregnancySafetyCard" class="hidden skincare-card p-4 sm:p-5 border-2 border-purple-200 bg-gradient-to-r from-purple-50/80 via-white to-pink-50/60 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🤰</span>
+            <div>
+              <h4 class="font-display font-bold text-sm text-purple-950" id="pregCardTitle">Pregnancy &amp; Breastfeeding Safety Check</h4>
+              <p class="text-[11px] text-purple-800" id="pregCardSubtitle">Screening for retinoids, hydroquinone, mercury, formaldehyde releasers, high-dose salicylic acid &amp; chemical UV filters</p>
+            </div>
+          </div>
+          <span id="pregCardStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold badge-info">--</span>
+        </div>
+        <div id="pregCardFlags" class="flex flex-wrap gap-1.5"></div>
+        <p id="pregCardAdvice" class="text-xs text-purple-950 leading-relaxed"></p>
+        <p class="text-[10px] text-purple-700/90 italic" data-i18n="preg_disclaimer">Medical note: Cosmetic safety during pregnancy and breastfeeding varies by concentration and individual health. Always confirm with your OB-GYN or dermatologist before use.</p>
       </div>
 
       <!-- Two-Column Workspace: Left = Input + Live Score Summary, Right = AI Analyst Chatbot -->
@@ -921,6 +1045,21 @@
           Clear History
         </button>
       </div>
+      <!-- Expiry & PAO Tracker Summary Strip -->
+      <div id="expirySummaryBar" class="grid grid-cols-3 gap-3">
+        <div class="skincare-card p-3.5 text-center border-emerald-200 bg-emerald-50/50">
+          <p class="text-[10px] font-bold uppercase text-emerald-800" data-i18n="exp_fresh_lbl">🟢 Fresh</p>
+          <p id="expFreshCount" class="font-display text-xl font-extrabold text-emerald-900">0</p>
+        </div>
+        <div class="skincare-card p-3.5 text-center border-amber-200 bg-amber-50/60">
+          <p class="text-[10px] font-bold uppercase text-amber-800" data-i18n="exp_soon_lbl">🟡 Expiring Soon</p>
+          <p id="expSoonCount" class="font-display text-xl font-extrabold text-amber-900">0</p>
+        </div>
+        <div class="skincare-card p-3.5 text-center border-red-200 bg-red-50/60">
+          <p class="text-[10px] font-bold uppercase text-red-800" data-i18n="exp_expired_lbl">🔴 Expired</p>
+          <p id="expExpiredCount" class="font-display text-xl font-extrabold text-red-900">0</p>
+        </div>
+      </div>
       <div id="historyListGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
@@ -944,6 +1083,69 @@
       </div>
 
       <div id="compareResultContainer" class="skincare-card p-5 sm:p-6 overflow-x-auto"></div>
+    </section>
+
+    <!-- VIEW: ROUTINE CONFLICT CHECKER -->
+    <section id="routineSection" class="hidden space-y-5 no-print tab-animate">
+      <div class="hero-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase tracking-wider">🧪 Active Layering Safety</span>
+            <h2 data-i18n="routine_title" class="font-display text-xl sm:text-2xl font-extrabold text-[#0F3D2E] mt-1">Skincare Routine Conflict Checker</h2>
+            <p data-i18n="routine_desc" class="text-xs sm:text-sm text-[#3E6655]">Check if 2–4 products in your routine clash (like Retinol + AHA/BHA or Vitamin C + Benzoyl Peroxide) and get a safe Morning (AM) vs. Night (PM) schedule.</p>
+          </div>
+          <button id="clearRoutineBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-red-200 text-red-800 hover:bg-red-50 text-xs font-bold self-start sm:self-auto">Clear Routine</button>
+        </div>
+
+        <!-- Quick-Add Common Actives -->
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-[#0F3D2E]" data-i18n="routine_quick_add">Tap to add common skincare actives or products to your routine:</p>
+          <div id="routineQuickActives" class="flex flex-wrap gap-1.5">
+            <button type="button" data-routine-preset="Retinol Night Serum|retinol, squalane" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Retinol Serum</button>
+            <button type="button" data-routine-preset="Vitamin C 15% Serum|ascorbic acid, ferulic acid, tocopherol" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Vitamin C Serum</button>
+            <button type="button" data-routine-preset="Glycolic Acid 7% AHA Toner|glycolic acid, aloe" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Glycolic Acid (AHA)</button>
+            <button type="button" data-routine-preset="Salicylic Acid 2% BHA Cleanser|salicylic acid, glycerin" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Salicylic Acid (BHA)</button>
+            <button type="button" data-routine-preset="Benzoyl Peroxide 2.5% Gel|benzoyl peroxide" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Benzoyl Peroxide</button>
+            <button type="button" data-routine-preset="Niacinamide 10% + Zinc Serum|niacinamide, zinc pca" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Niacinamide Serum</button>
+            <button type="button" data-routine-preset="Copper Peptides Serum|copper tripeptide-1, hyaluronic acid" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Copper Peptides</button>
+            <button type="button" data-routine-preset="Azelaic Acid 10% Cream|azelaic acid, glycerin" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Azelaic Acid</button>
+            <button type="button" data-routine-preset="Hyaluronic Acid + Ceramide Moisturizer|hyaluronic acid, ceramide np, glycerin" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Ceramide Moisturizer</button>
+            <button type="button" data-routine-preset="Broad Spectrum Sunscreen SPF 50|zinc oxide, titanium dioxide, niacinamide" class="routine-preset-btn px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] hover:bg-emerald-50 text-xs font-semibold text-[#0F3D2E]">+ Sunscreen SPF 50</button>
+          </div>
+        </div>
+
+        <!-- Add from Saved Scans -->
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <select id="routineSavedSelect" class="flex-1 px-3 py-2.5 rounded-xl border border-[#CBE2D5] bg-white text-xs sm:text-sm text-[#0F3D2E] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="">-- Or pick from your Saved Scans --</option>
+          </select>
+          <button id="addSavedToRoutineBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0F3D2E] hover:bg-[#14533C] text-white text-xs font-bold shrink-0">+ Add Saved Product</button>
+        </div>
+      </div>
+
+      <!-- Selected Routine List -->
+      <div class="skincare-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-sm text-[#0F3D2E]">Selected Products in Your Routine (<span id="routineCountNum">0</span>)</h3>
+          <button id="runRoutineCheckBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm">Check Conflicts Now</button>
+        </div>
+        <div id="routineSelectedList" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Routine Results: Conflicts + Synergies + AM/PM Schedule -->
+      <div id="routineResultBox" class="hidden space-y-4">
+        <div id="routineConflictsContainer" class="space-y-2.5"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="skincare-card p-5 bg-gradient-to-br from-amber-50/70 to-white border-amber-200 space-y-2">
+            <h4 class="font-display font-bold text-sm text-amber-950 flex items-center gap-1.5">☀️ Recommended Morning (AM) Routine</h4>
+            <ul id="routineAmList" class="space-y-1.5 text-xs text-[#0F3D2E]"></ul>
+          </div>
+          <div class="skincare-card p-5 bg-gradient-to-br from-indigo-50/70 to-white border-indigo-200 space-y-2">
+            <h4 class="font-display font-bold text-sm text-indigo-950 flex items-center gap-1.5">🌙 Recommended Night (PM) Routine</h4>
+            <ul id="routinePmList" class="space-y-1.5 text-xs text-[#0F3D2E]"></ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- VIEW 5: PRODUCT SUGGESTIONS & BUYING LINKS -->
@@ -1074,6 +1276,14 @@
       <i data-lucide="shopping-bag" class="w-4 h-4 text-mint-700"></i>
       <span data-i18n="nav_suggest">Suggestions</span>
     </button>
+    <button type="button" data-mobmore="routine" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#0F3D2E] hover:bg-emerald-50 text-left">
+      <i data-lucide="layers" class="w-4 h-4 text-emerald-700"></i>
+      <span data-i18n="nav_routine">Routine Checker</span>
+    </button>
+    <button type="button" id="mobMoreAllergyBtn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-800 hover:bg-rose-50 text-left">
+      <i data-lucide="shield-x" class="w-4 h-4 text-rose-600"></i>
+      <span data-i18n="avoid_list_btn">My Allergy List</span>
+    </button>
   </div>
 
   <!-- Compact 5-Slot Mobile Bottom App Navigation Bar (Zero clipping on any phone!) -->
@@ -1152,6 +1362,121 @@
 
     <canvas id="cameraCaptureCanvas" class="hidden"></canvas>
   </div>
+
+  <!-- MODAL 1: PERSONAL ALLERGY & AVOID LIST -->
+  <div id="allergyModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-[#D4E8DC] space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-[#0F3D2E]">🚫 Personal Allergy &amp; Avoid List</h3>
+          <p class="text-xs text-[#3E6655]">Any product containing these ingredients will flash a red alert automatically.</p>
+        </div>
+        <button id="closeAllergyModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="customAllergyInput" type="text" placeholder="Type any ingredient (e.g. Linalool, Almond Oil)..." class="flex-1 px-3.5 py-2 rounded-xl border border-[#CBE2D5] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-rose-400" />
+        <button id="addCustomAllergyBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0">+ Add</button>
+      </div>
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold text-[#0F3D2E]">Quick-Toggle Common Allergens &amp; Triggers:</p>
+        <div id="commonAllergenChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="space-y-1.5 pt-2 border-t border-[#E6F2EB]">
+        <p class="text-[11px] font-bold text-rose-900">Your Active Avoid List (<span id="modalAvoidCount">0</span>):</p>
+        <div id="activeAvoidChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="clearAllergyListBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold">Clear All</button>
+        <button id="saveAllergyModalBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0F3D2E] hover:bg-[#14533C] text-white text-xs font-bold">Done &amp; Re-Check</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EXPIRY & PAO TRACKER -->
+  <div id="expiryModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-[#D4E8DC] space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-display font-extrabold text-base text-[#0F3D2E]">📅 Track Product Expiry (PAO)</h3>
+          <p id="expiryModalProductName" class="text-xs text-[#3E6655] font-semibold truncate">—</p>
+        </div>
+        <button id="closeExpiryModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="expiryOpenedDateInput" class="block text-xs font-bold text-[#0F3D2E] mb-1">Date Opened (തുറന്ന തീയതി)</label>
+          <input id="expiryOpenedDateInput" type="date" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] text-sm text-[#0F3D2E]" />
+        </div>
+        <div>
+          <label for="expiryPaoSelect" class="block text-xs font-bold text-[#0F3D2E] mb-1">PAO Period on Jar (6M / 12M / 24M)</label>
+          <select id="expiryPaoSelect" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] text-sm text-[#0F3D2E] bg-white">
+            <option value="3">3M — 3 Months after opening</option>
+            <option value="6">6M — 6 Months after opening</option>
+            <option value="12" selected>12M — 12 Months after opening</option>
+            <option value="18">18M — 18 Months after opening</option>
+            <option value="24">24M — 24 Months after opening</option>
+            <option value="36">36M — 36 Months after opening</option>
+          </select>
+        </div>
+        <div>
+          <label for="expiryCustomDateInput" class="block text-xs font-bold text-[#0F3D2E] mb-1">Or Printed Expiry Date (Optional — overrides PAO)</label>
+          <input id="expiryCustomDateInput" type="date" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] text-sm text-[#0F3D2E]" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelExpiryModalBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold">Cancel</button>
+        <button id="saveExpiryBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0F3D2E] hover:bg-[#14533C] text-white text-xs font-bold">Save Expiry Tracker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ONE-TAP WHATSAPP / INSTAGRAM SHAREABLE SCORE CARD -->
+  <div id="shareCardModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-[#D4E8DC] space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-display font-extrabold text-base text-[#0F3D2E]">📲 Shareable Safety Score Card</h3>
+        <button id="closeShareCardModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-[#D4E8DC] bg-[#F2F9F5] flex items-center justify-center">
+        <img id="shareCardPreviewImg" alt="BotaniCheck Safety Score Card" class="max-w-full h-auto max-h-[54vh] object-contain" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button id="shareWhatsAppBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+          <span>💬</span>
+          <span>Share to WhatsApp</span>
+        </button>
+        <button id="downloadShareCardPngBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0F3D2E] hover:bg-[#14533C] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+          <span>⬇️</span>
+          <span>Download PNG</span>
+        </button>
+      </div>
+      <button id="copyShareSummaryBtn" type="button" class="w-full px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold">📋 Copy Summary Text</button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PWA INSTALL APP GUIDE -->
+  <div id="installPwaModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-[#D4E8DC] space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-display font-extrabold text-base text-[#0F3D2E]">📲 Install BotaniCheck on Your Phone</h3>
+        <button id="closeInstallPwaModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-xs text-[#3E6655] leading-relaxed">Add BotaniCheck to your Home Screen to use it full-screen like a native app with instant loading:</p>
+      <div class="space-y-2.5 text-xs text-[#0F3D2E]">
+        <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+          <p class="font-bold">🍎 iPhone (Safari):</p>
+          <p class="text-[#3E6655] mt-0.5">Tap the <strong>Share (⬆️)</strong> button at the bottom → Scroll down → Tap <strong>"Add to Home Screen"</strong> → Tap <strong>Add</strong>.</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-sky-50/70 border border-sky-200">
+          <p class="font-bold">🤖 Android (Chrome):</p>
+          <p class="text-[#3E6655] mt-0.5">Tap the <strong>⋮ Menu</strong> (top right) → Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
+        </div>
+      </div>
+      <button id="closeInstallPwaOkBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#0F3D2E] text-white text-xs font-bold">Got it</button>
+    </div>
+  </div>
+
+  <canvas id="shareCardCanvas" width="1080" height="1350" class="hidden"></canvas>
 
   <!-- Hidden Canvas for High-Res Mobile PNG Dashboard Export -->
   <canvas id="pngExportCanvas" width="900" height="1480" class="hidden"></canvas>
@@ -2700,6 +3025,7 @@
         }
       }
 
+      if (typeof updatePersonalSafetyOverlays === "function") updatePersonalSafetyOverlays(a);
       renderEasyIngredientGuide('ALL');
       updateDomainMismatchNotice();
       if (window.lucide) lucide.createIcons();
@@ -2748,7 +3074,7 @@
             <div class="space-y-1.5">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <h4 class="font-display font-bold text-sm text-mint-900">${escapeHtml(item.canonical)}</h4>
+                  <h4 class="font-display font-bold text-sm text-[#0F3D2E]">${escapeHtml(item.canonical)} ${(typeof isIngredientOnAvoidList === "function" && isIngredientOnAvoidList(item.canonical)) ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-extrabold">🚨 AVOID LIST</span>' : ''}</h4>
                   <span class="text-[10px] font-semibold text-[#456B59]">${escapeHtml(det.cat)} · ${escapeHtml(det.type)}</span>
                 </div>
                 <span class="px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${badgeClass(item.risk)}">${trRisk(item.risk)}</span>
@@ -2813,43 +3139,90 @@
     // =========================================================================
     // 5. SAVED HISTORY & SIDE-BY-SIDE COMPARE VIEWS
     // =========================================================================
+    function computeExpiryStatus(item) {
+      if (!item) return null;
+      let expDate = null;
+      if (item.expiryDate) {
+        expDate = new Date(item.expiryDate + 'T00:00:00');
+      } else if (item.openedDate && item.paoMonths) {
+        const d = new Date(item.openedDate + 'T00:00:00');
+        d.setMonth(d.getMonth() + Number(item.paoMonths));
+        expDate = d;
+      }
+      if (!expDate || isNaN(expDate.getTime())) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+      const dateStr = expDate.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+      if (diffDays <= 0) {
+        return { state: 'expired', days: diffDays, dateStr, cls: 'bg-red-100 text-red-900 border-red-200', label: `🔴 Expired (${dateStr})` };
+      } else if (diffDays <= 60) {
+        return { state: 'soon', days: diffDays, dateStr, cls: 'bg-amber-100 text-amber-900 border-amber-200', label: `🟡 ${diffDays}d left (${dateStr})` };
+      } else {
+        return { state: 'fresh', days: diffDays, dateStr, cls: 'bg-emerald-100 text-emerald-900 border-emerald-200', label: `🟢 ${diffDays}d left (${dateStr})` };
+      }
+    }
+
     function renderHistoryView() {
       const badge = document.getElementById('historyCountBadge');
       if (badge) badge.textContent = String(state.history.length);
+
+      let freshCnt = 0, soonCnt = 0, expCnt = 0;
+      state.history.forEach(it => {
+        const st = computeExpiryStatus(it);
+        if (!st) return;
+        if (st.state === 'fresh') freshCnt++;
+        else if (st.state === 'soon') soonCnt++;
+        else if (st.state === 'expired') expCnt++;
+      });
+      const ef = document.getElementById('expFreshCount');
+      const es = document.getElementById('expSoonCount');
+      const ee = document.getElementById('expExpiredCount');
+      if (ef) ef.textContent = String(freshCnt);
+      if (es) es.textContent = String(soonCnt);
+      if (ee) ee.textContent = String(expCnt);
 
       const grid = document.getElementById('historyListGrid');
       if (!state.history.length) {
         grid.innerHTML = `
           <div class="md:col-span-2 lg:col-span-3 skincare-card p-8 text-center space-y-2">
-            <p class="font-display font-bold text-mint-900">No saved scans yet</p>
-            <p class="text-xs text-[#456B59]">Analyze a product on the Analyzer tab and it will appear here automatically.</p>
+            <p class="font-display font-bold text-[#0F3D2E]">No saved scans yet</p>
+            <p class="text-xs text-[#3E6655]">Analyze a product on the Analyzer tab and it will appear here automatically so you can track expiry dates &amp; routine conflicts.</p>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = state.history.map(item => `
-        <div class="skincare-card p-5 flex flex-col justify-between gap-3">
+      grid.innerHTML = state.history.map(item => {
+        const expSt = computeExpiryStatus(item);
+        const expBadgeHtml = expSt
+          ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${expSt.cls}">${escapeHtml(expSt.label)}</span>`
+          : `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600">📅 No expiry set</span>`;
+        return `
+        <div class="skincare-card skincare-card-hover p-5 flex flex-col justify-between gap-3">
           <div class="flex items-start justify-between gap-3">
-            <div>
-              <h3 class="font-display font-bold text-sm text-mint-900">${escapeHtml(item.productName)}</h3>
-              <p class="text-[11px] text-[#456B59]">${escapeHtml(item.category)}</p>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-sm text-[#0F3D2E] truncate">${escapeHtml(item.productName)}</h3>
+              <p class="text-[11px] text-[#3E6655]">${escapeHtml(item.category)}</p>
               <p class="text-[10px] text-[#6B8E7D] mt-0.5">${escapeHtml(item.timestamp)}</p>
+              <div class="mt-1.5">${expBadgeHtml}</div>
             </div>
-            <div class="w-12 h-12 rounded-full flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0" style="background:${item.ringColor}">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0 shadow-sm" style="background:${item.ringColor}">
               ${item.score}
             </div>
           </div>
           <p class="text-xs text-[#355A49] line-clamp-2">${escapeHtml(item.verdictHeadline)}</p>
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#E6F2EB]">
+          <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#E6F2EB]">
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeClass(item.overallLabel)}">${escapeHtml(item.band.toUpperCase())}</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-open-history="${item.id}" class="px-2.5 py-1 rounded-lg bg-mint-800 text-white text-[11px] font-semibold hover:bg-mint-900">Open</button>
+              <button type="button" data-expiry-history="${item.id}" class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold hover:bg-amber-100">📅 Expiry</button>
+              <button type="button" data-open-history="${item.id}" class="px-2.5 py-1 rounded-lg bg-[#0F3D2E] text-white text-[11px] font-semibold hover:bg-[#14533C]">Open</button>
               <button type="button" data-del-history="${item.id}" class="px-2 py-1 rounded-lg border border-[#F3C6C6] text-red-700 text-[11px] font-semibold hover:bg-red-50">Delete</button>
             </div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function getComparePool() {
@@ -3331,12 +3704,14 @@
         compare: document.getElementById('compareSection'),
         suggest: document.getElementById('suggestSection'),
         alerts: document.getElementById('alertsSection'),
-        kids: document.getElementById('kidsSection')
+        kids: document.getElementById('kidsSection'),
+        routine: document.getElementById('routineSection')
       };
       const desktopBtns = {
         analyzer: document.getElementById('tabAnalyzerBtn'),
         report: document.getElementById('tabReportBtn'),
         kids: document.getElementById('tabKidsBtn'),
+        routine: document.getElementById('tabRoutineBtn'),
         history: document.getElementById('tabHistoryBtn'),
         compare: document.getElementById('tabCompareBtn'),
         suggest: document.getElementById('tabSuggestBtn'),
@@ -3357,9 +3732,10 @@
 
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
         const active = btn.dataset.mobtab === tab;
+        const isAlert = btn.dataset.mobtab === 'alerts';
         btn.className = active
-          ? 'mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-mint-900 bg-mint-100 font-semibold text-[11px]'
-          : 'mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[#456B59] font-medium text-[11px]';
+          ? 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#0F3D2E] bg-emerald-100 font-bold text-[10px]'
+          : `mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl ${isAlert ? 'text-red-700 font-semibold' : 'text-[#3E6655] font-medium'} text-[10px]`;
       });
 
       if (tab === 'history') renderHistoryView();
@@ -3367,6 +3743,7 @@
       if (tab === 'suggest') renderSuggestionsView();
       if (tab === 'alerts') { renderBannedAlertsView(); fetchLiveCosmeticAlerts(false); }
       if (tab === 'kids') renderKidsView();
+      if (tab === 'routine') populateRoutineSavedSelect();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -4999,13 +5376,731 @@
       resetCurrentProductState(false);
       appendChatMessage('bot', `
         <p>Welcome to <strong>BotaniCheck Web App</strong> — your AI cosmetic ingredient analyst.</p>
-        <p class="text-xs text-[#355A49]">Upload or snap a photo of any product's ingredient label to <strong>automatically extract and score</strong> its ingredients, paste an INCI list directly, or click any sample product above for a quick demo.</p>
+        <p class="text-xs text-[#355A49]">Upload or snap a photo of any product's ingredient label to <strong>automatically extract and score</strong> its ingredients, paste an INCI list, scan a barcode, or use Pregnancy Mode, Allergy List &amp; Routine Checker above.</p>
       `);
       renderHistoryView();
       populateCompareSelects();
     }
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    
+    // =========================================================================
+    // BOTANICHECK 2.0 ADVANCED ENGINES:
+    // 1. Personal Allergy / Avoid List
+    // 2. Pregnancy & Breastfeeding Safety Mode
+    // 3. Routine Conflict Checker + AM/PM Scheduler
+    // 4. Expiry & PAO Tracker Modal
+    // 5. WhatsApp / Instagram 1080x1350 Shareable Score Card + PWA Install
+    // =========================================================================
+    const AVOID_STORAGE_KEY = 'botanicheck_avoid_list_v1';
+    const PREG_MODE_KEY = 'botanicheck_preg_mode_v1';
+
+    const COMMON_ALLERGENS = [
+      { label: 'Fragrance / Parfum', aliases: ['fragrance', 'parfum', 'perfume', 'linalool', 'limonene', 'citronellol', 'geraniol', 'eugenol', 'coumarin', 'citral', 'aroma'] },
+      { label: 'Essential Oils', aliases: ['essential oil', 'lavender', 'peppermint', 'eucalyptus', 'tea tree', 'rosemary', 'bergamot', 'citrus', 'ylang', 'clove'] },
+      { label: 'Sulfates (SLS/SLES)', aliases: ['sodium lauryl sulfate', 'sodium laureth sulfate', 'sls', 'sles', 'ammonium lauryl sulfate'] },
+      { label: 'Parabens', aliases: ['paraben', 'methylparaben', 'propylparaben', 'butylparaben', 'ethylparaben'] },
+      { label: 'Coconut Oil', aliases: ['coconut', 'cocos nucifera'] },
+      { label: 'Silicones', aliases: ['dimethicone', 'cyclopentasiloxane', 'cyclomethicone', 'amodimethicone', 'siloxane'] },
+      { label: 'Alcohol Denat', aliases: ['alcohol denat', 'sd alcohol', 'isopropyl alcohol', 'ethanol'] },
+      { label: 'Lanolin', aliases: ['lanolin'] },
+      { label: 'Propylene Glycol', aliases: ['propylene glycol'] },
+      { label: 'Mineral Oil / Petrolatum', aliases: ['mineral oil', 'paraffinum liquidum', 'petrolatum'] },
+      { label: 'Formaldehyde Releasers', aliases: ['formaldehyde', 'dmdm hydantoin', 'imidazolidinyl urea', 'diazolidinyl urea', 'quaternium-15', 'bronopol'] },
+      { label: 'Niacinamide', aliases: ['niacinamide'] },
+      { label: 'Salicylic Acid', aliases: ['salicylic acid'] },
+      { label: 'Retinol / Retinoids', aliases: ['retinol', 'retinal', 'tretinoin', 'adapalene', 'retinyl'] },
+      { label: 'Shea / Tree Nuts', aliases: ['shea', 'butyrospermum', 'almond', 'prunus amygdalus', 'macadamia', 'argan'] }
+    ];
+
+    const v2State = {
+      avoidList: [],
+      pregnancyMode: false,
+      routineItems: [],
+      activeExpiryHistoryId: null,
+      deferredInstallPrompt: null
+    };
+
+    function loadV2Prefs() {
+      try {
+        const av = JSON.parse(localStorage.getItem(AVOID_STORAGE_KEY) || '[]');
+        if (Array.isArray(av)) v2State.avoidList = av;
+      } catch (e) { v2State.avoidList = []; }
+      try {
+        v2State.pregnancyMode = localStorage.getItem(PREG_MODE_KEY) === '1';
+      } catch (e) { v2State.pregnancyMode = false; }
+    }
+
+    function saveV2Prefs() {
+      try {
+        localStorage.setItem(AVOID_STORAGE_KEY, JSON.stringify(v2State.avoidList));
+        localStorage.setItem(PREG_MODE_KEY, v2State.pregnancyMode ? '1' : '0');
+      } catch (e) {}
+    }
+
+    function isIngredientOnAvoidList(ingName) {
+      if (!ingName || !v2State.avoidList.length) return false;
+      const low = String(ingName).toLowerCase();
+      return v2State.avoidList.some(entry => {
+        const eLow = entry.toLowerCase();
+        if (low.includes(eLow) || eLow.includes(low)) return true;
+        const preset = COMMON_ALLERGENS.find(c => c.label.toLowerCase() === eLow);
+        if (preset) return preset.aliases.some(al => low.includes(al));
+        return false;
+      });
+    }
+
+    // --- 2. PREGNANCY & BREASTFEEDING RULE ENGINE ---
+    const PREG_AVOID_RULES = [
+      { key: 'Retinoids (Vitamin A derivatives)', terms: ['retinol', 'retinal', 'retinaldehyde', 'retinyl palmitate', 'retinyl acetate', 'tretinoin', 'adapalene', 'tazarotene', 'isotretinoin', 'hydroxypinacolone retinoate'], note: 'Avoid oral & topical retinoids during pregnancy.' },
+      { key: 'Hydroquinone', terms: ['hydroquinone'], note: 'High systemic absorption (~35–45%); avoid in pregnancy.' },
+      { key: 'Mercury / Heavy Metals', terms: ['mercury', 'calomel', 'mercuric', 'ammoniated mercury', 'mercurous'], note: 'Strictly toxic to fetal neurological & kidney development.' },
+      { key: 'Formaldehyde & Releasers', terms: ['formaldehyde', 'dmdm hydantoin', 'imidazolidinyl urea', 'diazolidinyl urea', 'quaternium-15', 'bronopol'], note: 'Avoid formaldehyde-releasing preservatives.' },
+      { key: 'Phthalates & Triclosan', terms: ['phthalate', 'dibutyl phthalate', 'diethyl phthalate', 'triclosan'], note: 'Endocrine-disrupting chemicals to avoid.' },
+      { key: 'Oxybenzone / Octinoxate', terms: ['oxybenzone', 'benzophenone-3', 'octinoxate', 'ethylhexyl methoxycinnamate', 'homosalate'], note: 'Mineral UV filters (Zinc Oxide / Titanium Dioxide) are preferred in pregnancy.' }
+    ];
+
+    const PREG_CAUTION_RULES = [
+      { key: 'Salicylic Acid (BHA)', terms: ['salicylic acid', 'beta hydroxy'], note: 'Low-dose (≤2%) wash-off cleansers are often considered acceptable by doctors, but avoid high-strength leave-on peels.' },
+      { key: 'Benzoyl Peroxide', terms: ['benzoyl peroxide'], note: 'Use only in small areas with OB-GYN approval.' },
+      { key: 'Alpha-Arbutin / Kojic Acid', terms: ['arbutin', 'kojic acid'], note: 'Arbutin converts to trace hydroquinone; prefer Azelaic Acid or Vitamin C.' },
+      { key: 'Essential Oils / Strong Fragrance', terms: ['rosemary', 'clary sage', 'peppermint oil', 'sage oil', 'essential oil', 'fragrance', 'parfum'], note: 'Can trigger pregnancy skin sensitivity or nausea.' },
+      { key: 'Parabens (Long-Chain)', terms: ['propylparaben', 'butylparaben', 'isobutylparaben'], note: 'Prefer paraben-free formulas during pregnancy.' }
+    ];
+
+    function evaluatePregnancySafety(a) {
+      if (!a || !a.items || !a.items.length || a.isInsufficient) {
+        return { status: 'UNKNOWN', label: 'Needs INCI', badgeCls: 'badge-info', avoids: [], cautions: [], summary: 'Scan a complete ingredient list to check pregnancy & breastfeeding suitability.' };
+      }
+      const names = a.items.map(i => (i.canonical || i.raw || '').toLowerCase());
+      const fullText = names.join(' , ');
+      const avoids = [];
+      const cautions = [];
+      PREG_AVOID_RULES.forEach(r => {
+        if (r.terms.some(t => fullText.includes(t))) avoids.push(r);
+      });
+      PREG_CAUTION_RULES.forEach(r => {
+        if (r.terms.some(t => fullText.includes(t))) cautions.push(r);
+      });
+
+      if (avoids.length) {
+        return {
+          status: 'AVOID',
+          label: state.lang === 'ml' ? 'ഗർഭിണികൾ ഒഴിവാക്കുക' : 'Avoid in Pregnancy',
+          badgeCls: 'badge-high',
+          avoids,
+          cautions,
+          summary: state.lang === 'ml'
+            ? `ഈ ഉൽപ്പന്നത്തിൽ ഗർഭകാലത്ത് ഒഴിവാക്കേണ്ട ${avoids.length} ചേരുവ(കൾ) കണ്ടെത്തി. പകരം Niacinamide, Hyaluronic Acid, Azelaic Acid അല്ലെങ്കിൽ Mineral Sunscreen തിരഞ്ഞെടുക്കുക.`
+            : `Contains ${avoids.length} ingredient(s) typically advised to avoid during pregnancy/breastfeeding. Prefer gentler options like Niacinamide, Hyaluronic Acid, Azelaic Acid, or Mineral UV filters.`
+        };
+      }
+      if (cautions.length) {
+        return {
+          status: 'CAUTION',
+          label: state.lang === 'ml' ? 'ഡോക്ടറുടെ ഉപദേശം തേടുക' : 'Use with Caution',
+          badgeCls: 'badge-moderate',
+          avoids,
+          cautions,
+          summary: state.lang === 'ml'
+            ? `പ്രധാന അപകടകരമായ ചേരുവകളില്ല, എങ്കിലും ${cautions.length} ശ്രദ്ധിക്കേണ്ട ഘടകങ്ങളുണ്ട്. ഉപയോഗിക്കുന്നതിന് മുൻപ് ഡോക്ടറോട് ചോദിക്കുക.`
+            : `No strictly prohibited pregnancy actives detected, but ${cautions.length} caution item(s) found. Check concentration and confirm with your OB-GYN.`
+        };
+      }
+      return {
+        status: 'SAFE',
+        label: state.lang === 'ml' ? 'പൊതുവെ സുരക്ഷിതം' : 'Generally Pregnancy-Friendly',
+        badgeCls: 'badge-low',
+        avoids: [],
+        cautions: [],
+        summary: state.lang === 'ml'
+          ? 'Retinoids, Hydroquinone, Mercury തുടങ്ങിയ ഗർഭകാലത്ത് ഒഴിവാക്കേണ്ട ചേരുവകളൊന്നും ഇതിൽ കണ്ടെത്തിയില്ല.'
+          : 'No retinoids, hydroquinone, mercury, formaldehyde releasers, or restricted pregnancy actives detected in the listed ingredients.'
+      };
+    }
+
+    function updatePregnancyModeUI() {
+      const btn = document.getElementById('pregnancyModeToggleBtn');
+      const txt = document.getElementById('pregnancyModeBtnText');
+      if (!btn || !txt) return;
+      if (v2State.pregnancyMode) {
+        btn.className = 'safety-pill px-3.5 py-2 rounded-2xl bg-purple-700 border border-purple-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-md';
+        txt.textContent = state.lang === 'ml' ? 'ഗർഭിണി സുരക്ഷാ മോഡ്: ON' : 'Pregnancy Safe Mode: ON';
+      } else {
+        btn.className = 'safety-pill px-3.5 py-2 rounded-2xl bg-white border border-purple-200 text-purple-900 hover:bg-purple-50 text-xs font-bold flex items-center gap-1.5 shadow-sm';
+        txt.textContent = state.lang === 'ml' ? 'ഗർഭിണി സുരക്ഷാ മോഡ്: OFF' : 'Pregnancy Safe Mode: OFF';
+      }
+    }
+
+    function updatePersonalSafetyOverlays(a) {
+      // 1. Update Avoid List Count Badge
+      const avBadge = document.getElementById('avoidListCountBadge');
+      if (avBadge) avBadge.textContent = String(v2State.avoidList.length);
+
+      // 2. Check Allergy Matches
+      const allergyBanner = document.getElementById('personalAllergyBanner');
+      const allergyChips = document.getElementById('personalAllergyChips');
+      const matches = (a && a.items) ? a.items.filter(it => isIngredientOnAvoidList(it.canonical)) : [];
+      if (allergyBanner && allergyChips) {
+        if (matches.length) {
+          allergyBanner.classList.remove('hidden');
+          allergyChips.innerHTML = matches.map(m => `<span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">🚨 ${escapeHtml(m.canonical)}</span>`).join('');
+        } else {
+          allergyBanner.classList.add('hidden');
+          allergyChips.innerHTML = '';
+        }
+      }
+
+      // 3. Pregnancy Evaluation
+      const preg = evaluatePregnancySafety(a);
+      const topPregPill = document.getElementById('topPregPillBtn');
+      if (topPregPill) {
+        topPregPill.textContent = `🤰 ${preg.label}`;
+        topPregPill.className = `inline-block px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${preg.badgeCls}`;
+      }
+      const pregCard = document.getElementById('pregnancySafetyCard');
+      if (pregCard) {
+        const shouldShow = a && !a.isInsufficient && (v2State.pregnancyMode || preg.status === 'AVOID');
+        if (shouldShow) {
+          pregCard.classList.remove('hidden');
+          document.getElementById('pregCardStatusBadge').textContent = preg.label;
+          document.getElementById('pregCardStatusBadge').className = `px-3 py-1 rounded-full text-xs font-extrabold ${preg.badgeCls}`;
+          document.getElementById('pregCardAdvice').textContent = preg.summary;
+          const flagsEl = document.getElementById('pregCardFlags');
+          const allFlags = [
+            ...preg.avoids.map(r => `<span class="px-2.5 py-1 rounded-xl bg-red-100 text-red-900 border border-red-200 text-[11px] font-bold">🚫 ${escapeHtml(r.key)} — ${escapeHtml(r.note)}</span>`),
+            ...preg.cautions.map(r => `<span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-bold">⚠️ ${escapeHtml(r.key)} — ${escapeHtml(r.note)}</span>`)
+          ];
+          flagsEl.innerHTML = allFlags.length ? allFlags.join('') : '<span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-[11px] font-bold">✓ No flagged pregnancy-risk actives found</span>';
+        } else {
+          pregCard.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderAllergyModal() {
+      const commonEl = document.getElementById('commonAllergenChips');
+      const activeEl = document.getElementById('activeAvoidChips');
+      const cntEl = document.getElementById('modalAvoidCount');
+      const badgeEl = document.getElementById('avoidListCountBadge');
+      if (cntEl) cntEl.textContent = String(v2State.avoidList.length);
+      if (badgeEl) badgeEl.textContent = String(v2State.avoidList.length);
+
+      if (commonEl) {
+        commonEl.innerHTML = COMMON_ALLERGENS.map(c => {
+          const on = v2State.avoidList.includes(c.label);
+          return `<button type="button" data-toggle-allergen="${escapeHtml(c.label)}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${on ? 'bg-rose-600 text-white border-rose-700 shadow-sm' : 'bg-[#F8FCFA] text-[#0F3D2E] border-[#CBE2D5] hover:bg-rose-50'}">${on ? '✓ ' : '+ '}${escapeHtml(c.label)}</button>`;
+        }).join('');
+      }
+      if (activeEl) {
+        activeEl.innerHTML = v2State.avoidList.length
+          ? v2State.avoidList.map(item => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 border border-rose-200 text-xs font-bold">${escapeHtml(item)} <button type="button" data-remove-allergen="${escapeHtml(item)}" class="text-rose-700 hover:text-rose-950 font-extrabold">×</button></span>`).join('')
+          : '<span class="text-xs text-slate-500">No ingredients added yet. Tap any chip above or type a custom ingredient.</span>';
+      }
+    }
+
+    // --- 3. ROUTINE CONFLICT CHECKER ENGINE ---
+    const ROUTINE_ACTIVES = [
+      { id: 'retinoid', name: 'Retinol / Retinoids', time: 'PM', terms: ['retinol', 'retinal', 'tretinoin', 'adapalene', 'retinyl'] },
+      { id: 'aha', name: 'AHA (Glycolic / Lactic / Mandelic)', time: 'PM', terms: ['glycolic acid', 'lactic acid', 'mandelic acid', 'aha'] },
+      { id: 'bha', name: 'BHA (Salicylic Acid)', time: 'PM', terms: ['salicylic acid', 'bha'] },
+      { id: 'vitc', name: 'Vitamin C (L-Ascorbic Acid)', time: 'AM', terms: ['ascorbic acid', 'vitamin c', 'ethyl ascorbic'] },
+      { id: 'bpo', name: 'Benzoyl Peroxide', time: 'AM', terms: ['benzoyl peroxide'] },
+      { id: 'copper', name: 'Copper Peptides', time: 'AM', terms: ['copper tripeptide', 'copper peptide'] },
+      { id: 'niacinamide', name: 'Niacinamide', time: 'BOTH', terms: ['niacinamide'] },
+      { id: 'azelaic', name: 'Azelaic Acid', time: 'BOTH', terms: ['azelaic acid'] },
+      { id: 'hydrator', name: 'Hydrator / Ceramides', time: 'BOTH', terms: ['hyaluronic', 'ceramide', 'glycerin', 'panthenol', 'squalane'] },
+      { id: 'spf', name: 'Sunscreen (SPF)', time: 'AM', terms: ['zinc oxide', 'titanium dioxide', 'sunscreen', 'spf', 'avobenzone', 'uvinul', 'tinosorb'] }
+    ];
+
+    const ROUTINE_CONFLICTS = [
+      { a: 'retinoid', b: 'aha', sev: 'HIGH', title: 'Retinol + AHA Exfoliant', reason: 'Layering retinoids and alpha-hydroxy acids in the same routine causes severe dryness, redness, and skin barrier damage.', fix: 'Use AHA on alternate nights (e.g., Mon/Thu) and Retinol on other nights.' },
+      { a: 'retinoid', b: 'bha', sev: 'HIGH', title: 'Retinol + Salicylic Acid (BHA)', reason: 'Combining both increases peeling and irritation significantly.', fix: 'Use Salicylic Acid cleanser in the Morning (AM) and Retinol at Night (PM), or alternate nights.' },
+      { a: 'retinoid', b: 'bpo', sev: 'HIGH', title: 'Retinol + Benzoyl Peroxide', reason: 'Benzoyl Peroxide can oxidize/deactivate standard retinol and causes strong irritation.', fix: 'Use Benzoyl Peroxide in the Morning (AM) and Retinol at Night (PM).' },
+      { a: 'retinoid', b: 'vitc', sev: 'MODERATE', title: 'Retinol + Pure Vitamin C', reason: 'Different optimal pH levels and combined potency can irritate sensitive skin.', fix: 'Use Vitamin C in the Morning (AM) under sunscreen, and Retinol at Night (PM).' },
+      { a: 'vitc', b: 'bpo', sev: 'HIGH', title: 'Vitamin C + Benzoyl Peroxide', reason: 'Benzoyl Peroxide oxidizes Vitamin C, making it ineffective.', fix: 'Use on alternate mornings or use Benzoyl Peroxide at night.' },
+      { a: 'vitc', b: 'copper', sev: 'MODERATE', title: 'Vitamin C + Copper Peptides', reason: 'Low-pH L-Ascorbic Acid can destabilize copper peptides.', fix: 'Use Vitamin C in the Morning (AM) and Copper Peptides at Night (PM).' },
+      { a: 'aha', b: 'copper', sev: 'MODERATE', title: 'AHA/BHA + Copper Peptides', reason: 'Strong acids break down fragile peptide bonds.', fix: 'Separate into AM (Copper Peptides) and PM (AHA).' },
+      { a: 'aha', b: 'bha', sev: 'MODERATE', title: 'AHA + BHA Double Exfoliation', reason: 'Using two separate acid products together can over-exfoliate your skin barrier.', fix: 'Alternate days unless formulated together in one gentle wash.' },
+      { a: 'aha', b: 'bpo', sev: 'HIGH', title: 'AHA/BHA + Benzoyl Peroxide', reason: 'High risk of excessive dryness, flaking, and redness.', fix: 'Use Benzoyl Peroxide in AM and gentle acid on alternate nights.' }
+    ];
+
+    const ROUTINE_SYNERGIES = [
+      { a: 'vitc', b: 'spf', title: 'Vitamin C + Sunscreen (Power Duo!)', note: 'Antioxidants boost UV protection and fight daytime free radicals.' },
+      { a: 'niacinamide', b: 'retinoid', title: 'Niacinamide + Retinol (Great Match)', note: 'Niacinamide strengthens the barrier and reduces retinol irritation.' },
+      { a: 'niacinamide', b: 'bha', title: 'Niacinamide + Salicylic Acid', note: 'Excellent combination for oily, acne-prone, or enlarged-pore skin.' },
+      { a: 'hydrator', b: 'retinoid', title: 'Ceramides / Hyaluronic Acid + Retinol', note: 'Sandwiching retinol with ceramides minimizes dryness.' }
+    ];
+
+    function populateRoutineSavedSelect() {
+      const sel = document.getElementById('routineSavedSelect');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">-- Or pick from your Saved Scans --</option>' +
+        state.history.map(h => `<option value="${escapeHtml(h.id)}">${escapeHtml(h.productName)} (${h.score}/100)</option>`).join('');
+      renderRoutineSelectedList();
+    }
+
+    function renderRoutineSelectedList() {
+      const el = document.getElementById('routineSelectedList');
+      const cnt = document.getElementById('routineCountNum');
+      if (cnt) cnt.textContent = String(v2State.routineItems.length);
+      if (!el) return;
+      if (!v2State.routineItems.length) {
+        el.innerHTML = '<p class="text-xs text-[#3E6655]">No products added yet. Tap 2 or more quick actives above or pick from your Saved Scans.</p>';
+        return;
+      }
+      el.innerHTML = v2State.routineItems.map((it, idx) => `
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#0F3D2E]">
+          <span>${escapeHtml(it.name)}</span>
+          <button type="button" data-remove-routine="${idx}" class="w-5 h-5 rounded-full bg-white text-red-700 hover:bg-red-50 flex items-center justify-center font-extrabold">×</button>
+        </span>
+      `).join('');
+    }
+
+    function runRoutineConflictCheck() {
+      const box = document.getElementById('routineResultBox');
+      const confEl = document.getElementById('routineConflictsContainer');
+      const amEl = document.getElementById('routineAmList');
+      const pmEl = document.getElementById('routinePmList');
+      if (!box || !confEl || !amEl || !pmEl) return;
+
+      if (v2State.routineItems.length < 2) {
+        showToast('Add at least 2 products to check routine conflicts.');
+        return;
+      }
+
+      const detected = new Set();
+      const amItems = [];
+      const pmItems = [];
+
+      v2State.routineItems.forEach(item => {
+        const txt = (item.name + ' ' + item.ingredients).toLowerCase();
+        let pref = 'BOTH';
+        ROUTINE_ACTIVES.forEach(act => {
+          if (act.terms.some(t => txt.includes(t))) {
+            detected.add(act.id);
+            if (act.time === 'PM') pref = 'PM';
+            else if (act.time === 'AM' && pref !== 'PM') pref = 'AM';
+          }
+        });
+        if (pref === 'AM') amItems.push(item.name);
+        else if (pref === 'PM') pmItems.push(item.name);
+        else { amItems.push(item.name); pmItems.push(item.name); }
+      });
+
+      const foundConflicts = ROUTINE_CONFLICTS.filter(c => detected.has(c.a) && detected.has(c.b));
+      const foundSynergies = ROUTINE_SYNERGIES.filter(s => detected.has(s.a) && detected.has(s.b));
+
+      let htmlOut = '';
+      if (foundConflicts.length) {
+        htmlOut += foundConflicts.map(c => `
+          <div class="rounded-2xl border-2 ${c.sev === 'HIGH' ? 'border-red-300 bg-red-50/80' : 'border-amber-300 bg-amber-50/80'} p-4 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm ${c.sev === 'HIGH' ? 'text-red-900' : 'text-amber-900'}">⚠️ ${escapeHtml(c.title)}</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${c.sev === 'HIGH' ? 'badge-high' : 'badge-moderate'}">${c.sev} CONFLICT</span>
+            </div>
+            <p class="text-xs text-slate-800">${escapeHtml(c.reason)}</p>
+            <p class="text-xs font-bold text-[#0F3D2E]">💡 Safe Fix: ${escapeHtml(c.fix)}</p>
+          </div>
+        `).join('');
+      } else {
+        htmlOut += `
+          <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/80 p-4">
+            <strong class="text-sm text-emerald-900">✅ No Active Conflicts Detected!</strong>
+            <p class="text-xs text-emerald-800 mt-0.5">These products can be safely used in your routine without major ingredient clashes.</p>
+          </div>
+        `;
+      }
+
+      if (foundSynergies.length) {
+        htmlOut += foundSynergies.map(s => `
+          <div class="rounded-2xl border border-emerald-200 bg-white p-3.5 flex items-start gap-2.5">
+            <span class="text-base">✨</span>
+            <div>
+              <strong class="text-xs text-emerald-900">${escapeHtml(s.title)}</strong>
+              <p class="text-[11px] text-[#3E6655]">${escapeHtml(s.note)}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      confEl.innerHTML = htmlOut;
+      amEl.innerHTML = amItems.length ? amItems.map(n => `<li class="flex items-center gap-1.5"><span>☀️</span><span>${escapeHtml(n)}</span></li>`).join('') : '<li class="text-slate-500">Gentle cleanser + moisturizer + SPF</li>';
+      pmEl.innerHTML = pmItems.length ? pmItems.map(n => `<li class="flex items-center gap-1.5"><span>🌙</span><span>${escapeHtml(n)}</span></li>`).join('') : '<li class="text-slate-500">Gentle cleanser + hydrating moisturizer</li>';
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // --- 4. EXPIRY & PAO TRACKER MODAL ---
+    function openExpiryModalForHistoryId(histId) {
+      let item = state.history.find(h => h.id === histId);
+      if (!item && state.analysis && !state.analysis.isInsufficient) {
+        // Ensure current analyzed product is saved in history first
+        const rawText = document.getElementById('ingredientTextarea')?.value || '';
+        recordScanInHistory(state.analysis, rawText);
+        item = state.history[0];
+      }
+      if (!item) {
+        showToast('Analyze a product first to track its expiry date.');
+        return;
+      }
+      v2State.activeExpiryHistoryId = item.id;
+      document.getElementById('expiryModalProductName').textContent = item.productName;
+      document.getElementById('expiryOpenedDateInput').value = item.openedDate || new Date().toISOString().slice(0, 10);
+      document.getElementById('expiryPaoSelect').value = String(item.paoMonths || 12);
+      document.getElementById('expiryCustomDateInput').value = item.expiryDate || '';
+      document.getElementById('expiryModal').classList.remove('hidden');
+    }
+
+    // --- 5. ONE-TAP WHATSAPP / INSTAGRAM 1080x1350 SHAREABLE SCORE CARD ---
+    function generateShareScoreCardDataUrl() {
+      const a = state.analysis;
+      if (!a || a.score === null) {
+        showToast('Analyze a product first to generate a Shareable Score Card.');
+        return null;
+      }
+      const canvas = document.getElementById('shareCardCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1350;
+
+      // Background botanical gradient
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#E3F5EB');
+      bg.addColorStop(0.5, '#F4FBF7');
+      bg.addColorStop(1, '#DCEFE5');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Inner white card
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(60, 60, W - 120, H - 120, 48);
+      ctx.fill();
+      ctx.strokeStyle = '#CBE2D5';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Top brand header
+      ctx.fillStyle = '#0F3D2E';
+      ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.fillText('BotaniCheck  ·  Ingredient Safety Card', 115, 145);
+
+      // Category pill
+      ctx.fillStyle = '#DCFCE7';
+      ctx.beginPath();
+      ctx.roundRect(115, 175, 420, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = '#166534';
+      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.fillText((a.isBabyProduct ? '👶 For Baby · ' : '') + (a.category || 'Cosmetic').slice(0, 26), 140, 208);
+
+      // Product Name
+      ctx.fillStyle = '#0F3D2E';
+      ctx.font = '800 46px Inter, sans-serif';
+      const titleLines = [];
+      let cur = '';
+      (a.productName || 'Product').split(' ').forEach(w => {
+        if ((cur + ' ' + w).length > 28) { titleLines.push(cur.trim()); cur = w; }
+        else cur += ' ' + w;
+      });
+      if (cur.trim()) titleLines.push(cur.trim());
+      titleLines.slice(0, 2).forEach((ln, idx) => ctx.fillText(ln, 115, 295 + idx * 58));
+
+      // Giant Score Ring
+      const cx = W / 2, cy = 540, rad = 145;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = '#E5F2EB';
+      ctx.lineWidth = 26;
+      ctx.stroke();
+
+      const startAng = -Math.PI / 2;
+      const endAng = startAng + (Math.PI * 2) * (a.score / 100);
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, startAng, endAng);
+      ctx.strokeStyle = a.ringColor || '#15803D';
+      ctx.lineWidth = 26;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.fillStyle = '#0F3D2E';
+      ctx.textAlign = 'center';
+      ctx.font = '800 96px Inter, sans-serif';
+      ctx.fillText(String(a.score), cx, cy + 20);
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.fillStyle = '#3E6655';
+      ctx.fillText('OUT OF 100', cx, cy + 64);
+
+      // Band Pill
+      ctx.fillStyle = a.ringColor || '#15803D';
+      ctx.beginPath();
+      ctx.roundRect(cx - 210, 725, 420, 62, 31);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 28px Inter, sans-serif';
+      ctx.fillText((a.band || 'SCORED').toUpperCase(), cx, 766);
+
+      // 3 Mini Info Cards (pH, Pregnancy, Baby/Allergy)
+      const preg = evaluatePregnancySafety(a);
+      const allergyMatches = (a.items || []).filter(i => isIngredientOnAvoidList(i.canonical));
+      const boxes = [
+        { label: 'ESTIMATED pH', val: a.phEstimate ? a.phEstimate.range : 'N/A' },
+        { label: 'PREGNANCY', val: preg.status === 'AVOID' ? '🚫 Avoid' : preg.status === 'CAUTION' ? '⚠️ Caution' : '✅ Friendly' },
+        { label: 'ALLERGY LIST', val: allergyMatches.length ? `🚨 ${allergyMatches.length} Match` : '✅ Clear' }
+      ];
+      ctx.textAlign = 'left';
+      boxes.forEach((b, i) => {
+        const bx = 115 + i * 290;
+        ctx.fillStyle = '#F4FBF7';
+        ctx.beginPath();
+        ctx.roundRect(bx, 830, 270, 120, 24);
+        ctx.fill();
+        ctx.strokeStyle = '#CBE2D5';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#3E6655';
+        ctx.font = 'bold 20px Inter, sans-serif';
+        ctx.fillText(b.label, bx + 22, 872);
+        ctx.fillStyle = '#0F3D2E';
+        ctx.font = '800 28px Inter, sans-serif';
+        ctx.fillText(b.val, bx + 22, 922);
+      });
+
+      // Verdict summary
+      ctx.fillStyle = '#0F3D2E';
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText('Key Verdict:', 115, 1015);
+      ctx.fillStyle = '#315747';
+      ctx.font = '24px Inter, sans-serif';
+      const vText = a.verdictHeadline || 'Analyzed by BotaniCheck ingredient database.';
+      let vCur = '', vY = 1058, vLines = 0;
+      vText.split(' ').forEach(w => {
+        if ((vCur + ' ' + w).length > 52 && vLines < 3) {
+          ctx.fillText(vCur.trim(), 115, vY);
+          vCur = w; vY += 38; vLines++;
+        } else vCur += ' ' + w;
+      });
+      if (vCur.trim() && vLines < 3) ctx.fillText(vCur.trim(), 115, vY);
+
+      // Footer
+      ctx.fillStyle = '#6B8E7D';
+      ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.fillText('Verified with BotaniCheck 2.0  ·  Evidence-Based Cosmetic Safety', 115, 1240);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function openShareScoreCardModal() {
+      const url = generateShareScoreCardDataUrl();
+      if (!url) return;
+      document.getElementById('shareCardPreviewImg').src = url;
+      document.getElementById('shareCardModal').classList.remove('hidden');
+    }
+
+    function initBotaniCheckV2() {
+      loadV2Prefs();
+      updatePregnancyModeUI();
+      renderAllergyModal();
+
+      // Register Service Worker safely when hosted over HTTPS (skipped in sandbox/srcdoc)
+      try {
+        if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.includes('googleusercontent')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (e) {}
+
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        v2State.deferredInstallPrompt = e;
+      });
+
+      // Desktop Routine Tab + Hero Quick Button
+      document.getElementById('tabRoutineBtn')?.addEventListener('click', () => switchTab('routine'));
+      document.getElementById('heroOpenRoutineBtn')?.addEventListener('click', () => switchTab('routine'));
+      document.getElementById('mobMoreAllergyBtn')?.addEventListener('click', () => {
+        document.getElementById('mobileMoreMenu')?.classList.add('hidden');
+        renderAllergyModal();
+        document.getElementById('allergyModal').classList.remove('hidden');
+      });
+
+      // Pregnancy Mode Toggle
+      document.getElementById('pregnancyModeToggleBtn')?.addEventListener('click', () => {
+        v2State.pregnancyMode = !v2State.pregnancyMode;
+        saveV2Prefs();
+        updatePregnancyModeUI();
+        if (state.analysis) updatePersonalSafetyOverlays(state.analysis);
+        showToast(v2State.pregnancyMode ? '🤰 Pregnancy Safe Mode turned ON' : 'Pregnancy Safe Mode turned OFF');
+      });
+      document.getElementById('topPregPillBtn')?.addEventListener('click', () => {
+        const card = document.getElementById('pregnancySafetyCard');
+        if (card) {
+          card.classList.toggle('hidden');
+          if (!card.classList.contains('hidden')) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      // Personal Allergy Modal
+      const openAllergy = () => { renderAllergyModal(); document.getElementById('allergyModal').classList.remove('hidden'); };
+      document.getElementById('openAllergyModalBtn')?.addEventListener('click', openAllergy);
+      document.getElementById('editAllergyFromBannerBtn')?.addEventListener('click', openAllergy);
+      const closeAllergy = () => {
+        document.getElementById('allergyModal').classList.add('hidden');
+        if (state.analysis) { updatePersonalSafetyOverlays(state.analysis); renderEasyIngredientGuide('ALL'); }
+      };
+      document.getElementById('closeAllergyModalBtn')?.addEventListener('click', closeAllergy);
+      document.getElementById('saveAllergyModalBtn')?.addEventListener('click', closeAllergy);
+      document.getElementById('clearAllergyListBtn')?.addEventListener('click', () => {
+        v2State.avoidList = [];
+        saveV2Prefs();
+        renderAllergyModal();
+      });
+      document.getElementById('addCustomAllergyBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('customAllergyInput');
+        const val = (inp.value || '').trim();
+        if (!val) return;
+        if (!v2State.avoidList.some(x => x.toLowerCase() === val.toLowerCase())) {
+          v2State.avoidList.push(val);
+          saveV2Prefs();
+          renderAllergyModal();
+        }
+        inp.value = '';
+      });
+      document.getElementById('allergyModal')?.addEventListener('click', e => {
+        const tog = e.target.closest('button[data-toggle-allergen]');
+        if (tog) {
+          const lbl = tog.dataset.toggleAllergen;
+          if (v2State.avoidList.includes(lbl)) v2State.avoidList = v2State.avoidList.filter(x => x !== lbl);
+          else v2State.avoidList.push(lbl);
+          saveV2Prefs();
+          renderAllergyModal();
+        }
+        const rem = e.target.closest('button[data-remove-allergen]');
+        if (rem) {
+          v2State.avoidList = v2State.avoidList.filter(x => x !== rem.dataset.removeAllergen);
+          saveV2Prefs();
+          renderAllergyModal();
+        }
+      });
+
+      // Routine Conflict Checker Events
+      document.querySelectorAll('.routine-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [name, ingredients] = btn.dataset.routinePreset.split('|');
+          if (v2State.routineItems.length >= 6) { showToast('Maximum 6 routine products reached.'); return; }
+          if (!v2State.routineItems.some(x => x.name === name)) {
+            v2State.routineItems.push({ name, ingredients });
+            renderRoutineSelectedList();
+          }
+        });
+      });
+      document.getElementById('addSavedToRoutineBtn')?.addEventListener('click', () => {
+        const id = document.getElementById('routineSavedSelect')?.value;
+        const h = state.history.find(x => x.id === id);
+        if (!h) { showToast('Pick a saved scan first.'); return; }
+        if (!v2State.routineItems.some(x => x.name === h.productName)) {
+          v2State.routineItems.push({ name: h.productName, ingredients: h.rawIngredients || '' });
+          renderRoutineSelectedList();
+        }
+      });
+      document.getElementById('routineSelectedList')?.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-remove-routine]');
+        if (!btn) return;
+        v2State.routineItems.splice(Number(btn.dataset.removeRoutine), 1);
+        renderRoutineSelectedList();
+      });
+      document.getElementById('clearRoutineBtn')?.addEventListener('click', () => {
+        v2State.routineItems = [];
+        renderRoutineSelectedList();
+        document.getElementById('routineResultBox')?.classList.add('hidden');
+      });
+      document.getElementById('runRoutineCheckBtn')?.addEventListener('click', runRoutineConflictCheck);
+
+      // Expiry Tracker Events
+      document.getElementById('topSetExpiryBtn')?.addEventListener('click', () => openExpiryModalForHistoryId(null));
+      document.getElementById('historyListGrid')?.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-expiry-history]');
+        if (btn) openExpiryModalForHistoryId(btn.dataset.expiryHistory);
+      });
+      const closeExp = () => document.getElementById('expiryModal').classList.add('hidden');
+      document.getElementById('closeExpiryModalBtn')?.addEventListener('click', closeExp);
+      document.getElementById('cancelExpiryModalBtn')?.addEventListener('click', closeExp);
+      document.getElementById('saveExpiryBtn')?.addEventListener('click', () => {
+        const item = state.history.find(h => h.id === v2State.activeExpiryHistoryId);
+        if (item) {
+          item.openedDate = document.getElementById('expiryOpenedDateInput').value || '';
+          item.paoMonths = Number(document.getElementById('expiryPaoSelect').value || 12);
+          item.expiryDate = document.getElementById('expiryCustomDateInput').value || '';
+          saveHistoryToStorage();
+          renderHistoryView();
+          showToast('📅 Expiry tracker saved!');
+        }
+        closeExp();
+      });
+
+      // Shareable Score Card Events
+      document.getElementById('headerShareCardBtn')?.addEventListener('click', openShareScoreCardModal);
+      document.getElementById('topShareCardBtn')?.addEventListener('click', openShareScoreCardModal);
+      document.getElementById('closeShareCardModalBtn')?.addEventListener('click', () => document.getElementById('shareCardModal').classList.add('hidden'));
+      document.getElementById('downloadShareCardPngBtn')?.addEventListener('click', () => {
+        const url = document.getElementById('shareCardPreviewImg').src;
+        if (!url) return;
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${(state.analysis?.productName || 'botanicheck').replace(/[^a-z0-9]+/gi, '_')}_scorecard.png`;
+        link.click();
+        showToast('Score Card PNG downloaded!');
+      });
+      document.getElementById('shareWhatsAppBtn')?.addEventListener('click', async () => {
+        const a = state.analysis;
+        if (!a) return;
+        const summary = `🛡️ BotaniCheck Safety Score: ${a.productName} — ${a.score}/100 (${a.band}). ${a.verdictHeadline}`;
+        try {
+          const res = await fetch(document.getElementById('shareCardPreviewImg').src);
+          const blob = await res.blob();
+          const file = new File([blob], 'botanicheck-scorecard.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'BotaniCheck Score Card', text: summary, files: [file] });
+            return;
+          }
+        } catch (e) {}
+        window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`, '_blank', 'noopener,noreferrer');
+      });
+      document.getElementById('copyShareSummaryBtn')?.addEventListener('click', () => {
+        const a = state.analysis;
+        if (!a) return;
+        const txt = `🛡️ BotaniCheck Score: ${a.productName} (${a.score}/100 · ${a.band}) — ${a.verdictHeadline}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Summary copied!')).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          showToast('Summary copied!');
+        }
+      });
+
+      // PWA Install Button
+      document.getElementById('installPwaBtn')?.addEventListener('click', async () => {
+        if (v2State.deferredInstallPrompt) {
+          v2State.deferredInstallPrompt.prompt();
+          await v2State.deferredInstallPrompt.userChoice;
+          v2State.deferredInstallPrompt = null;
+        } else {
+          document.getElementById('installPwaModal').classList.remove('hidden');
+        }
+      });
+      const closePwa = () => document.getElementById('installPwaModal').classList.add('hidden');
+      document.getElementById('closeInstallPwaModalBtn')?.addEventListener('click', closePwa);
+      document.getElementById('closeInstallPwaOkBtn')?.addEventListener('click', closePwa);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      initBotaniCheckV2();
+    });
   </script>
 </body>
 </html>

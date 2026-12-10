@@ -1,9 +1,10 @@
 {
-  "name": "BotaniCheck — AI Beauty Product Ingredient Analyzer",
+  "name": "BotaniCheck — AI Cosmetic & Baby Safety Analyzer",
   "short_name": "BotaniCheck",
+  "description": "Scan skincare, haircare, soap & baby product ingredients for safety score, pregnancy mode, allergy alerts, expiry tracking & routine conflicts.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#EDF7F1",
-  "theme_color": "#16452C",
-  "description": "AI Beauty Product Ingredient Analyzer, Chatbot, 3-Page Visual Report, and PNG/PDF Exporter."
+  "background_color": "#F2F9F5",
+  "theme_color": "#0F3D2E",
+  "icons": []
 }
