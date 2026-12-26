@@ -5665,7 +5665,7 @@
             percentText.textContent = '35%';
             progressBar.style.width = '35%';
             const parts = [
-              { text: 'You are an expert cosmetic & personal care product vision analyzer. Inspect ALL uploaded photo(s) carefully. Extract: 1) brand (exact company/brand name, e.g. "The Derma Co", "Minimalist", "Cetaphil", "Mamaearth", "Dot & Key"), 2) productName (full Brand + exact Product Name including SPF/active %, never a phone/toll-free number or batch code), 3) category (pick best match: Bath Soap / Bar, Body Wash / Shower Gel, Moisturizer / Leave-On, Serum / Treatment (Leave-On), Cleanser / Rinse-Off, Sunscreen / UV Protection, Hair Serum / Leave-In, Shampoo / Scalp Cleanser, Baby Care), 4) ingredients (comma-separated INCI ingredient list ONLY if visible on the label — exclude Mfg date, Expiry, Batch, MRP, Address, Pin codes, Company names, Toll-Free numbers; return empty string "" if only the front label is shown). Return ONLY valid JSON with keys: {"brand":"...","productName":"...","category":"...","ingredients":"..."}' }
+              { text: 'You are an expert cosmetic & personal care product vision analyzer. Inspect ALL uploaded photo(s) carefully. Extract: 1) brand (exact company/brand name, e.g. "The Derma Co", "Minimalist", "Cetaphil", "Mamaearth", "Dot & Key"), 2) productName (full Brand + exact Product Name including SPF/active %, never a phone/toll-free number or batch code), 3) category (pick best match: Bath Soap / Bar, Body Wash / Shower Gel, Moisturizer / Leave-On, Serum / Treatment (Leave-On), Cleanser / Rinse-Off, Sunscreen / UV Protection, Hair Serum / Leave-In, Shampoo / Scalp Cleanser, Baby Care), 4) ingredients (comma-separated INCI ingredient list ONLY if visible on the label — exclude Mfg date, Expiry, Batch, MRP, Address, Pin codes, Company names, Toll-Free numbers; return empty string "" if only the front label is shown), 5) mlSummary (2-sentence clear safety summary in natural Malayalam explaining what this product does and whether it is safe for skin). Return ONLY valid JSON with keys: {"brand":"...","productName":"...","category":"...","ingredients":"...","mlSummary":"..."}' }
             ];
             for (const item of state.uploadedPhotos) {
               const compressed = await compressDataUrlForAi(item.dataUrl, 1400, 0.84);
@@ -5688,6 +5688,7 @@
                 } else if (!fullProductName && brandName) {
                   fullProductName = brandName;
                 }
+                window._lastAiMlSummary = String(parsed.mlSummary || '').trim();
                 if (fullProductName) {
                   document.getElementById('productNameInput').value = fullProductName;
                 }
@@ -7073,12 +7074,22 @@
             const excludeText = shownAiNames.length
               ? ` DO NOT repeat any of these already shown products: ${shownAiNames.join(', ')}.`
               : '';
-            const prompt = `You are a dermatologist-informed cosmetic analyst in India. Use live Google Search to recommend ${count} real, currently available, safe products in India for: "${q}". User profile: Skin=${userProfileV3.skin}, PregnancyMode=${v2State.pregnancyMode}, AvoidList=${v2State.avoidList.join(', ') || 'none'}.${excludeText} Return ONLY valid JSON (no markdown fences) in this exact format: {"summary":"2-sentence overview","lookFor":"key safe actives","avoid":"ingredients to avoid","products":[{"brand":"...","name":"...","price":"₹...","score":88,"bestFor":"...","actives":"...","whySafe":"1 short sentence"}]}`;
+            const langDirective = state.lang === 'ml'
+              ? ' IMPORTANT: Write summary, lookFor, avoid, bestFor, actives, and whySafe completely in clear, natural Malayalam (മലയാളം). Keep brand and product names readable (English or Malayalam+English).'
+              : '';
+            const prompt = `You are a dermatologist-informed cosmetic analyst in India. Use live Google Search to recommend ${count} real, currently available, safe products in India for: "${q}". User profile: Skin=${userProfileV3.skin}, PregnancyMode=${v2State.pregnancyMode}, AvoidList=${v2State.avoidList.join(', ') || 'none'}.${excludeText}${langDirective} Return ONLY valid JSON (no markdown fences) in this exact format: {"summary":"2-sentence overview","lookFor":"key safe actives","avoid":"ingredients to avoid","products":[{"brand":"...","name":"...","price":"₹...","score":88,"bestFor":"...","actives":"...","whySafe":"1 short sentence"}]}`;
             try {
-              const resp = await callBotaniCheckGemini({
+              let resp = await callBotaniCheckGemini({
                 contents: [{ parts: [{ text: prompt }] }],
                 tools: [{ google_search: {} }]
               });
+              if (!resp || !resp.ok) {
+                // Retry cleanly without google_search tool if a model rejects grounding + JSON
+                resp = await callBotaniCheckGemini({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  generationConfig: { responseMimeType: 'application/json' }
+                });
+              }
               if (resp && resp.ok) {
                 const data = await resp.json();
                 const aiText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
@@ -7162,18 +7173,26 @@
         document.getElementById('discoverStartDirectory')?.classList.remove('hidden');
       });
       document.getElementById('browseAllVerifiedBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('suggestSearchInput');
+        if (inp) inp.value = '';
         activeDiscoverCat = 'ALL';
+        document.getElementById('aiSuggestReportCard')?.classList.add('hidden');
         document.getElementById('discoverStartDirectory')?.classList.add('hidden');
         document.getElementById('suggestProductsWrapper')?.classList.remove('hidden');
-        document.getElementById('suggestResultsTitle').textContent = `All Verified Products (${activeDiscoverCatalog.length})`;
+        document.getElementById('suggestResultsTitle').textContent = state.lang === 'ml'
+          ? `പരിശോധിച്ച എല്ലാ പ്രോഡക്റ്റുകളും (${activeDiscoverCatalog.length})`
+          : `All Verified Products (${activeDiscoverCatalog.length})`;
         renderDiscoverGrid();
       });
       document.querySelectorAll('.sugcat-tile').forEach(btn => {
         btn.addEventListener('click', () => {
+          const inp = document.getElementById('suggestSearchInput');
+          if (inp) inp.value = '';
           activeDiscoverCat = btn.dataset.sugcat;
+          document.getElementById('aiSuggestReportCard')?.classList.add('hidden');
           document.getElementById('discoverStartDirectory')?.classList.add('hidden');
           document.getElementById('suggestProductsWrapper')?.classList.remove('hidden');
-          document.getElementById('suggestResultsTitle').textContent = btn.querySelector('p')?.textContent || 'Verified Picks';
+          document.getElementById('suggestResultsTitle').textContent = btn.querySelector('p')?.textContent || (state.lang === 'ml' ? 'മികച്ച പ്രോഡക്റ്റുകൾ' : 'Verified Picks');
           renderDiscoverGrid();
         });
       });
@@ -7250,6 +7269,208 @@
 
       // Keep Home status line in sync when Allergy modal closes
       document.getElementById('saveAllergyModalBtn')?.addEventListener('click', syncHomeAndProfileUI);
+
+      // ===== FULL APP MALAYALAM / ENGLISH TRANSLATION ENGINE =====
+      const ML_EXACT_MAP = {
+        'Discover': 'സജഷൻസ്',
+        'Compare': 'താരതമ്യം',
+        'Home': 'ഹോം',
+        'History': 'ഹിസ്റ്ററി',
+        'Profile': 'പ്രൊഫൈൽ',
+        'Smart Ingredient Check': 'സ്മാർട്ട് ഇൻഗ്രീഡിയന്റ് ചെക്ക്',
+        'INSTANT SAFETY SCORE': 'ഉടനടി സുരക്ഷാ സ്കോർ',
+        'Decode Any Label in Seconds.': 'ഏത് ലേബലും നിമിഷങ്ങൾക്കുള്ളിൽ പരിശോധിക്കാം.',
+        'Check skincare, haircare, soap & baby ingredients before you buy or apply.': 'വാങ്ങുന്നതിനും ഉപയോഗിക്കുന്നതിനും മുമ്പ് സ്കിൻകെയർ, ഹെയർകെയർ, സോപ്പ്, ബേബി പ്രോഡക്റ്റ് ചേരുവകൾ പരിശോധിക്കാം.',
+        'Camera Scan': 'ക്യാമറ സ്കാൻ',
+        'Barcode Scan': 'ബാർകോഡ് സ്കാൻ',
+        'Upload Label Photo': 'ലേബൽ ഫോട്ടോ അപ്‌ലോഡ്',
+        'Pick front or back ingredient photo from gallery': 'ഗാലറിയിൽ നിന്ന് പ്രോഡക്റ്റ് ഫോട്ടോ തിരഞ്ഞെടുക്കുക',
+        'Check Product Link': 'പ്രോഡക്റ്റ് ലിങ്ക് പരിശോധിക്കുക',
+        'Paste Amazon, Nykaa or Flipkart product URL': 'Amazon, Nykaa അല്ലെങ്കിൽ Flipkart ലിങ്ക് പേസ്റ്റ് ചെയ്യുക',
+        'Paste Ingredient List': 'ചേരുവകൾ പേസ്റ്റ് ചെയ്യുക',
+        'Copy & paste INCI text for instant scoring': 'ചേരുവകളുടെ ലിസ്റ്റ് പേസ്റ്റ് ചെയ്ത് ഉടനെ സ്കോർ അറിയാം',
+        'Baby & Kids': 'കുട്ടികൾക്ക്',
+        'Routine Check': 'റൂട്ടീൻ ചെക്ക്',
+        'Banned Alerts': 'നിരോധന അലേർട്ട്',
+        'Ask AI for the Best Safe Products': 'മികച്ച സുരക്ഷിത പ്രോഡക്റ്റുകൾ AI-യോട് ചോദിക്കാം',
+        'Ask AI': 'AI-യോട് ചോദിക്കുക',
+        'Browse by Concern': 'വിഭാഗം അനുസരിച്ച് തിരയുക',
+        'View all 25 verified picks →': 'എല്ലാ 25 പ്രോഡക്റ്റുകളും കാണുക →',
+        'Acne-Prone SPF': 'ആക്നെ സൺസ്ക്രീൻ',
+        'Non-comedogenic matte & mineral sunscreens': 'മുഖക്കുരു വരാത്ത മാറ്റ് & മിനറൽ സൺസ്ക്രീനുകൾ',
+        'Gentle Cleansers': 'മൃദുവായ ഫേസ് വാഷ്',
+        'Soap-free & salicylic acid face washes': 'സോപ്പ് രഹിത & സാലിസിലിക് ആസിഡ് ഫേസ് വാഷുകൾ',
+        'Dry & Sensitive': 'ഡ്രൈ & സെൻസിറ്റീവ് സ്കിൻ',
+        'Barrier-repair ceramide & oat creams': 'സെറാമൈഡ് & ഓട്ട് മോയ്സ്ചറൈസറുകൾ',
+        'Serums & Actives': 'സെറം & ആക്ടീവ്സ്',
+        'Niacinamide & hair density peptides': 'നിയാസിനമൈഡ് & ഹെയർ പെപ്റ്റൈഡ് സെറം',
+        'Hair & Dandruff': 'മുടി & താരൻ',
+        'pH 5.5, salicylic & bond-repair shampoos': 'pH 5.5, താരൻ & മുടികൊഴിച്ചിൽ ഷാംപൂകൾ',
+        'Pediatrician-trusted pH 5.5 bars & lotions': 'കുട്ടികൾക്ക് സുരക്ഷിതമായ pH 5.5 സോപ്പും ലോഷനും',
+        '☀️ Acne Sunscreen': '☀️ ആക്നെ സൺസ്ക്രീൻ',
+        '🧴 Dry Skin Moisturizer': '🧴 ഡ്രൈ സ്കിൻ ക്രീം',
+        '🫧 Sensitive Cleanser': '🫧 സെൻസിറ്റീവ് ഫേസ് വാഷ്',
+        '👶 Newborn Baby Soap': '👶 ബേബി സോപ്പ്',
+        '💇 Anti-Dandruff Shampoo': '💇 താരൻ ഷാംപൂ',
+        '🤰 Pregnancy Safe SPF': '🤰 ഗർഭകാല സൺസ്ക്രീൻ',
+        'Clear': 'ക്ലിയർ',
+        'Back': 'തിരികെ',
+        'Shop Verified ↗': 'വാങ്ങുക ↗',
+        'Save Key': 'സേവ് ചെയ്യുക',
+        'Save URL': 'സേവ് ചെയ്യുക',
+        '⚡ Test AI': '⚡ AI ടെസ്റ്റ് ചെയ്യുക',
+        'Manage': 'മാറ്റം വരുത്തുക',
+        'Install': 'ഇൻസ്റ്റാൾ',
+        '✓ Save My Profile': '✓ പ്രൊഫൈൽ സേവ് ചെയ്യുക',
+        'For Kids Guide': 'കുട്ടികൾക്കുള്ള ഗൈഡ്',
+        'Routine Checker': 'റൂട്ടീൻ ചെക്കർ',
+        'Return Home': 'ഹോമിലേക്ക്',
+        'Clear & New Scan': 'പുതിയ സ്കാൻ',
+        'See Full Ingredient Details & Usage Check': 'ചേരുവകളുടെ പൂർണ്ണ വിവരങ്ങളും ഉപയോഗ പരിശോധനയും കാണുക',
+        'Where are you applying it?': 'ഇത് എവിടെയാണ് ഉപയോഗിക്കുന്നത്?',
+        'Face / Skin': 'മുഖം / ചർമ്മം',
+        'Hair Care': 'മുടി',
+        'Body & Soap': 'ശരീരം / സോപ്പ്',
+        'Personal Skin Match': 'നിങ്ങളുടെ സ്കിൻ മാച്ച്',
+        'pH Estimate': 'pH നില',
+        'Pregnancy Safety': 'ഗർഭകാല സുരക്ഷ',
+        'Banned / Harmful Check': 'നിരോധന പരിശോധന',
+        'LOW CONCERN': 'സുരക്ഷിതം',
+        'MODERATE CONCERN': 'മിതമായ ശ്രദ്ധ',
+        'HIGH CONCERN': 'ഉയർന്ന അപകടസാധ്യത',
+        'INSUFFICIENT INFORMATION': 'വിവരം കുറവ്',
+        'BANNED': 'നിരോധിച്ചത്',
+        'SAFE': 'സുരക്ഷിതം',
+        'CAUTION': 'ശ്രദ്ധിക്കുക',
+        'AVOID': 'ഒഴിവാക്കുക',
+        'Photo Ready': 'ഫോട്ടോ തയ്യാർ',
+        'Check Ingredients': 'ചേരുവകൾ പരിശോധിക്കുക',
+        'Cancel': 'റദ്ദാക്കുക',
+        'Add Back Photo': 'പിൻവശത്തെ ഫോട്ടോ ചേർക്കുക',
+        'Retake Back Label': 'ലേബൽ വീണ്ടും എടുക്കുക',
+        'Upload Clear Photo': 'വ്യക്തമായ ഫോട്ടോ അപ്‌ലോഡ്',
+        'Paste Text': 'ടെക്സ്റ്റ് പേസ്റ്റ് ചെയ്യുക',
+        '✨ Load 5 More Live Suggestions (Google AI)': '✨ 5 പുതിയ സജഷൻസ് കൂടി കാണുക (Google AI)'
+      };
+
+      const ML_PHRASE_REPLACEMENTS = [
+        [/\bHumectant\b/gi, 'ഈർപ്പം നിലനിർത്തുന്നത് (Humectant)'],
+        [/\bEmollient\b/gi, 'ചർമ്മം മൃദുവാക്കുന്നത് (Emollient)'],
+        [/\bSurfactant\b/gi, 'ക്ലീൻസിംഗ് ഘടകം (Surfactant)'],
+        [/\bPreservative\b/gi, 'പ്രിസർവേറ്റീവ്'],
+        [/\bUV Filter\b/gi, 'സൂര്യപ്രകാശ സംരക്ഷണം (UV Filter)'],
+        [/\bFragrance\b/gi, 'സുഗന്ധദ്രവ്യം (Fragrance)'],
+        [/\bAntioxidant\b/gi, 'ആന്റിഓക്സിഡന്റ്'],
+        [/\bSolvent\b/gi, 'ലായകം (Solvent)'],
+        [/\bExfoliant\b/gi, 'മൃതകോശങ്ങൾ നീക്കുന്നത് (Exfoliant)'],
+        [/\bSoothing\b/gi, 'ചർമ്മത്തെ ശാന്തമാക്കുന്നത്'],
+        [/\bBarrier Repair\b/gi, 'ചർമ്മ സംരക്ഷണം'],
+        [/\bSafe for daily use\b/gi, 'ദിവസേന ഉപയോഗിക്കാൻ സുരക്ഷിതം'],
+        [/\bGenerally well tolerated\b/gi, 'സാധാരണയായി ചർമ്മത്തിന് സുരക്ഷിതം'],
+        [/\bMay cause irritation\b/gi, 'സെൻസിറ്റീവ് ചർമ്മത്തിൽ അസ്വസ്ഥത ഉണ്ടാക്കിയേക്കാം'],
+        [/\bAvoid during pregnancy\b/gi, 'ഗർഭകാലത്ത് ഒഴിവാക്കുക'],
+        [/\bPregnancy Safe\b/gi, 'ഗർഭകാലത്ത് സുരക്ഷിതം'],
+        [/\bNo banned substances found\b/gi, 'നിരോധിത രാസവസ്തുക്കൾ കണ്ടെത്തിയില്ല'],
+        [/\bingredients found\b/gi, 'ചേരുവകൾ കണ്ടെത്തി'],
+        [/\bingredients\b/gi, 'ചേരുവകൾ'],
+        [/\bBest for:\b/gi, 'അനുയോജ്യം:'],
+        [/\bKey Actives:\b/gi, 'പ്രധാന ചേരുവകൾ:'],
+        [/\bIngredients to Look For:\b/gi, 'ശ്രദ്ധിക്കേണ്ട നല്ല ചേരുവകൾ:'],
+        [/\bIngredients to Avoid:\b/gi, 'ഒഴിവാക്കേണ്ട ചേരുവകൾ:']
+      ];
+
+      function translateFullDomLanguage(lang) {
+        const isMl = lang === 'ml';
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) {
+          const parentTag = n.parentElement ? n.parentElement.tagName : '';
+          if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'TEXTAREA') continue;
+          nodes.push(n);
+        }
+        nodes.forEach(node => {
+          const orig = node._enOrigText !== undefined ? node._enOrigText : node.nodeValue;
+          if (node._enOrigText === undefined) node._enOrigText = orig;
+          const trimmed = orig.trim();
+          if (!trimmed) return;
+          if (!isMl) {
+            node.nodeValue = orig;
+            return;
+          }
+          if (ML_EXACT_MAP[trimmed]) {
+            node.nodeValue = orig.replace(trimmed, ML_EXACT_MAP[trimmed]);
+            return;
+          }
+          let out = orig;
+          let changed = false;
+          for (const [rx, rep] of ML_PHRASE_REPLACEMENTS) {
+            if (rx.test(out)) {
+              out = out.replace(rx, rep);
+              changed = true;
+            }
+          }
+          if (changed) node.nodeValue = out;
+        });
+
+        // Placeholders
+        const sugInp = document.getElementById('suggestSearchInput');
+        if (sugInp) {
+          sugInp.placeholder = isMl
+            ? 'ഉദാ: ആക്നെ സൺസ്ക്രീൻ, ഡ്രൈ സ്കിൻ ക്രീം, ബേബി സോപ്പ്...'
+            : 'e.g. Best acne-prone sunscreen, dry skin cream, baby soap...';
+        }
+        const ingTa = document.getElementById('ingredientTextarea');
+        if (ingTa) {
+          ingTa.placeholder = isMl
+            ? 'ലേബലിലുള്ള ചേരുവകൾ ഇവിടെ പേസ്റ്റ് ചെയ്യുക (ഉദാ: Aqua, Glycerin, Niacinamide...)'
+            : 'Paste ingredients exactly as printed on the label (e.g. Aqua, Glycerin, Niacinamide, Parfum, Linalool...)';
+        }
+
+        // Show AI Malayalam Summary banner on Clean Result page if available
+        if (isMl && window._lastAiMlSummary) {
+          const crVerdict = document.getElementById('crVerdictText') || document.getElementById('crSummaryVerdict');
+          if (crVerdict) crVerdict.textContent = window._lastAiMlSummary;
+        }
+      }
+
+      // Wrap applyLanguage so ALL tabs, results, ingredients & dynamic content stay translated
+      const _origApplyLang = applyLanguage;
+      applyLanguage = function(lang) {
+        _origApplyLang(lang);
+        try { localStorage.setItem('botanicheck_lang', lang); } catch (e) {}
+        if (typeof renderCleanResultPage === 'function' && state.analysis) {
+          renderCleanResultPage(state.analysis);
+        }
+        translateFullDomLanguage(lang);
+      };
+
+      // Wire the top-right Malayalam / English Toggle Button!
+      document.getElementById('langToggleBtn')?.addEventListener('click', () => {
+        const nextLang = state.lang === 'ml' ? 'en' : 'ml';
+        applyLanguage(nextLang);
+        showToast(nextLang === 'ml' ? '✅ മലയാളം മോഡ് ഓൺ ആക്കി!' : '✅ Switched to English');
+      });
+
+      // Re-apply Malayalam automatically after dynamic DOM updates (Scan results / Discover cards)
+      const _origRenderClean = typeof renderCleanResultPage === 'function' ? renderCleanResultPage : null;
+      if (_origRenderClean) {
+        renderCleanResultPage = function(a) {
+          _origRenderClean(a);
+          if (state.lang === 'ml') setTimeout(() => translateFullDomLanguage('ml'), 30);
+        };
+      }
+      const _origRenderDisc = renderDiscoverGrid;
+      renderDiscoverGrid = function() {
+        _origRenderDisc();
+        if (state.lang === 'ml') setTimeout(() => translateFullDomLanguage('ml'), 30);
+      };
+
+      // Restore saved language on startup
+      try {
+        const savedLang = localStorage.getItem('botanicheck_lang');
+        if (savedLang === 'ml') setTimeout(() => applyLanguage('ml'), 80);
+      } catch (e) {}
       document.getElementById('pregnancyModeToggleBtn')?.addEventListener('click', syncHomeAndProfileUI);
 
       // --- NATIVE HOME SCAN -> CIRCULAR 0-100% RING -> EXECUTIVE SUMMARY CONTROLLER ---
