@@ -6745,7 +6745,7 @@
           body: JSON.stringify(payload)
         });
       }
-      const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+      const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-helium', 'gemini-4-hydrogen', 'gemini-3.6-flash'];
       let lastResp = null;
       for (const m of models) {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -7148,7 +7148,7 @@
         try {
           const resp = await callBotaniCheckGemini({ contents: [{ parts: [{ text: 'Reply with OK' }] }] });
           if (resp && resp.ok) {
-            if (msgEl) msgEl.textContent = '✅ Connected! AI Vision & Brand Recognition active.';
+            if (msgEl) msgEl.textContent = '✅ Connected! Gemini AI Vision & Brand Recognition active.';
             showToast('✅ Gemini AI connected successfully!');
           } else {
             const errTxt = resp ? (await resp.text().catch(() => '')) : 'No response';
