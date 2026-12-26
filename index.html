@@ -43,98 +43,93 @@
   <meta name="apple-mobile-web-app-title" content="BotaniCheck" />
   <style>
     :root {
-      --bg-mint: #F2F9F5;
+      --bg-mint: #F4FAF7;
       --card-bg: #FFFFFF;
-      --text-dark-green: #0F3D2E;
-      --text-muted-green: #3E6655;
-      --border-mint: rgba(15, 61, 46, 0.10);
-      --accent-emerald: #136F4F;
+      --text-dark-green: #0D3528;
+      --text-muted-green: #436859;
+      --border-mint: rgba(13, 53, 40, 0.08);
+      --forest-cta: #0F5143;
     }
     body {
-      background: linear-gradient(180deg, #E6F4EC 0%, #F3FAF6 26%, #F8FCFA 100%);
+      background: linear-gradient(180deg, #F5F7F4 0%, #FAFBF9 45%, #FFFFFF 100%);
       background-attachment: fixed;
       color: var(--text-dark-green);
       font-family: 'Inter', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
     .skincare-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: #FFFFFF;
       border: 1px solid var(--border-mint);
       border-radius: 1.5rem;
-      box-shadow: 0 10px 30px -14px rgba(15, 61, 46, 0.12), 0 1px 3px rgba(15, 61, 46, 0.04);
-      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 12px 32px -16px rgba(13, 53, 40, 0.14), 0 1px 4px rgba(13, 53, 40, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .skincare-card-hover:hover {
-      box-shadow: 0 16px 36px -14px rgba(15, 61, 46, 0.18);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px -16px rgba(13, 53, 40, 0.20);
     }
-    .hero-surface {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F2FBF6 52%, #E3F5EB 100%);
-      border: 1px solid rgba(19, 111, 79, 0.16);
-      border-radius: 1.75rem;
-      box-shadow: 0 18px 42px -20px rgba(15, 61, 46, 0.18);
+    .native-cta-card {
+      background: linear-gradient(135deg, #0E4D3F 0%, #146351 100%);
+      border-radius: 1.6rem;
+      box-shadow: 0 16px 34px -12px rgba(14, 77, 63, 0.42);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .native-cta-card:active {
+      transform: scale(0.985);
+    }
+    .native-action-tile {
+      background: #FFFFFF;
+      border: 1px solid rgba(13, 53, 40, 0.07);
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 26px -14px rgba(13, 53, 40, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .native-action-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -14px rgba(13, 53, 40, 0.20);
+    }
+    .native-action-tile:active {
+      transform: scale(0.98);
     }
     .glass-header {
-      background: rgba(242, 249, 245, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(15, 61, 46, 0.09);
+      background: rgba(248, 250, 247, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(13, 53, 40, 0.06);
+    }
+    .hero-surface {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1FAF5 60%, #E2F4EB 100%);
+      border: 1px solid rgba(15, 81, 67, 0.12);
+      border-radius: 1.65rem;
+      box-shadow: 0 14px 34px -18px rgba(13, 53, 40, 0.15);
     }
     .safety-pill {
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .safety-pill:active {
-      transform: scale(0.97);
-    }
-    .score-ring-track {
-      stroke: #E2F1E8;
-    }
+    .score-ring-track { stroke: #E2F1E8; }
     .score-ring-progress {
       transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
     }
-    .chat-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .chat-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .chat-scroll::-webkit-scrollbar-thumb {
-      background: #C2DFCE;
-      border-radius: 9999px;
-    }
-    .badge-low {
-      background-color: #DCFCE7;
-      color: #166534;
-      border: 1px solid #BBF7D0;
-    }
-    .badge-moderate {
-      background-color: #FEF3C7;
-      color: #92400E;
-      border: 1px solid #FDE68A;
-    }
-    .badge-high {
-      background-color: #FEE2E2;
-      color: #991B1B;
-      border: 1px solid #FECACA;
-    }
-    .badge-info {
-      background-color: #F1F5F9;
-      color: #475569;
-      border: 1px solid #E2E8F0;
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: #C2DFCE; border-radius: 9999px; }
+    .badge-low { background-color: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+    .badge-moderate { background-color: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-high { background-color: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+    .badge-info { background-color: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+    @media screen and (max-width: 768px) {
+      input, textarea, select {
+        font-size: 16px !important;
+      }
     }
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .tab-animate {
-      animation: fadeSlideUp 0.25s ease-out;
-    }
+    .tab-animate { animation: fadeSlideUp 0.24s ease-out; }
     @media print {
-      body {
-        background: #FFFFFF !important;
-      }
-      .no-print {
-        display: none !important;
-      }
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
       .print-page {
         display: block !important;
         page-break-after: always;
@@ -142,20 +137,14 @@
         border: 1px solid #D4E8DC !important;
         margin-bottom: 16px !important;
       }
-      .print-page:last-child {
-        page-break-after: auto;
-      }
-      #reportSection {
-        display: block !important;
-      }
+      .print-page:last-child { page-break-after: auto; }
+      #reportSection { display: block !important; }
     }
     @keyframes scanLaser {
       0%, 100% { top: 10%; }
       50% { top: 86%; }
     }
-    .barcode-laser {
-      animation: scanLaser 1.8s ease-in-out infinite;
-    }
+    .barcode-laser { animation: scanLaser 1.8s ease-in-out infinite; }
   </style>
 </head>
 <body class="min-h-screen antialiased pb-20 md:pb-6 selection:bg-mint-200 selection:text-mint-900">
@@ -165,134 +154,425 @@
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 glass-header no-print">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#0F3D2E] to-[#1D7A56] text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/15">
-          <i data-lucide="flask-conical" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="font-display font-extrabold text-base leading-tight text-[#0F3D2E] tracking-tight whitespace-nowrap">BotaniCheck</h1>
-            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[9px] font-extrabold uppercase tracking-wider">2.0</span>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Left: Menu Drawer Button + Minimal Brand -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="openDrawerBtn" type="button" aria-label="Open menu" class="w-10 h-10 rounded-2xl bg-white/80 hover:bg-white border border-[#CBE2D5] text-[#0D3528] flex items-center justify-center shadow-sm transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0E4D3F] to-[#1A7A62] text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="flask-conical" class="w-4 h-4"></i>
           </div>
-          <p id="appSubtitle" class="text-[10px] text-[#3E6655] hidden xl:block whitespace-nowrap">Smart Cosmetic &amp; Baby Safety</p>
-        </div>
+          <span class="font-display font-extrabold text-base text-[#0D3528] tracking-tight whitespace-nowrap">BotaniCheck</span>
+        </button>
       </div>
 
-      <!-- Desktop App Navigation Tabs -->
+      <!-- Center: Clean 5-Tab Desktop Pill Nav -->
       <nav class="hidden md:flex items-center bg-white/90 p-1 rounded-2xl border border-[#D4E8DC] shadow-sm gap-0.5" aria-label="Main views">
-        <button id="tabAnalyzerBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 bg-[#0F3D2E] text-white shadow-sm">
+        <button id="tabHomeBtn" type="button" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-[#0E4D3F] text-white shadow-sm">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_home">Home</span>
+        </button>
+        <button id="tabAnalyzerBtn" type="button" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-[#0D3528] hover:bg-emerald-50">
+          <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_scan">Scan</span>
+        </button>
+        <button id="tabSuggestBtn" type="button" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-[#0D3528] hover:bg-emerald-50">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span data-i18n="nav_analyzer">Analyze</span>
+          <span data-i18n="nav_discover">Discover</span>
         </button>
-        <button id="tabReportBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
-          <i data-lucide="file-bar-chart-2" class="w-3.5 h-3.5"></i>
-          <span data-i18n="nav_report">Report</span>
-        </button>
-        <button id="tabKidsBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
-          <i data-lucide="baby" class="w-3.5 h-3.5"></i>
-          <span data-i18n="nav_kids">For Kids</span>
-        </button>
-        <button id="tabRoutineBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
-          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-          <span data-i18n="nav_routine">Routine</span>
-        </button>
-        <button id="tabHistoryBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
-          <i data-lucide="history" class="w-3.5 h-3.5"></i>
-          <span data-i18n="nav_history">Saved</span>
-          <span id="historyCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-900 font-bold">0</span>
-        </button>
-        <button id="tabCompareBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
+        <button id="tabCompareBtn" type="button" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-[#0D3528] hover:bg-emerald-50">
           <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
           <span data-i18n="nav_compare">Compare</span>
         </button>
-        <button id="tabSuggestBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-[#0F3D2E] hover:bg-emerald-50">
-          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
-          <span data-i18n="nav_suggest">Suggest</span>
+        <button id="tabHistoryBtn" type="button" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-[#0D3528] hover:bg-emerald-50">
+          <i data-lucide="history" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_history">History</span>
+          <span id="historyCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-900 font-bold">0</span>
         </button>
-        <button id="tabAlertsBtn" type="button" class="nav-tab whitespace-nowrap px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 text-red-800 hover:bg-red-50">
-          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
-          <span data-i18n="nav_alerts">Alerts</span>
-          <span id="alertsCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-red-100 text-red-900 font-bold">LIVE</span>
+        <button id="tabProfileBtn" type="button" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-[#0D3528] hover:bg-emerald-50">
+          <i data-lucide="user-circle" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_profile">Profile</span>
         </button>
       </nav>
 
-      <!-- Quick Actions -->
-      <div class="flex items-center gap-1.5">
-        <button id="langToggleBtn" type="button" title="Switch English / Malayalam" class="px-2.5 py-1.5 rounded-xl bg-white border border-[#C6E0D0] text-[#0F3D2E] hover:bg-emerald-50 text-xs font-bold transition-colors shadow-sm">
+      <!-- Right: Language Pill + Notification Bell (Banned Alerts) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="langToggleBtn" type="button" title="Switch English / Malayalam" class="px-2.5 py-1.5 rounded-xl bg-white/90 border border-[#C6E0D0] text-[#0D3528] hover:bg-emerald-50 text-xs font-extrabold shadow-sm">
           മല
         </button>
-        <button id="installPwaBtn" type="button" title="Install BotaniCheck App on Phone" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-100 text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline" data-i18n="btn_install_app">Install</span>
-        </button>
-        <button id="headerShareCardBtn" type="button" title="Share WhatsApp Score Card" class="px-2.5 py-1.5 rounded-xl bg-[#16A34A] text-white hover:bg-[#15803D] text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
-          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-          <span class="hidden lg:inline" data-i18n="btn_share_card">Share</span>
-        </button>
-        <button id="downloadPngBtn" type="button" title="Download Mobile Visual Report (PNG)" class="hidden xl:flex px-2.5 py-1.5 rounded-xl bg-white border border-[#C6E0D0] text-[#0F3D2E] hover:bg-emerald-50 text-xs font-semibold items-center gap-1 transition-colors shadow-sm">
-          <i data-lucide="image-down" class="w-3.5 h-3.5"></i>
-          <span class="hidden xl:inline">PNG</span>
-        </button>
-        <button id="downloadPdfBtn" type="button" title="Print / Save Complete 3-Page PDF" class="px-2.5 py-1.5 rounded-xl bg-[#0F3D2E] text-white hover:bg-[#14533C] text-xs font-semibold flex items-center gap-1 transition-colors shadow-sm">
-          <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-          <span class="hidden lg:inline">PDF</span>
+        <button id="tabAlertsBtn" type="button" title="Live Banned &amp; Mercury Alerts" class="relative w-10 h-10 rounded-full bg-[#BCE2D3]/80 hover:bg-[#AEDAC9] text-[#0D3528] flex items-center justify-center shadow-sm transition-colors">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span id="alertsCountBadge" class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-extrabold leading-none shadow">LIVE</span>
         </button>
       </div>
     </div>
   </header>
 
+  <!-- Slide-Out Native Navigation Drawer (Routine, Kids, Report, Share, Install APK/PWA) -->
+  <div id="appDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs no-print">
+    <div id="appDrawerPanel" class="w-72 max-w-[82vw] h-full bg-white shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E5F2EB]">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#0E4D3F] text-white flex items-center justify-center">
+              <i data-lucide="flask-conical" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p id="drawerGreetingName" class="font-display font-extrabold text-sm text-[#0D3528]">BotaniCheck</p>
+              <p id="drawerGreetingSub" class="text-[10px] text-[#436859]">Cosmetic &amp; Baby Safety</p>
+            </div>
+          </div>
+          <button id="closeDrawerBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="space-y-1">
+          <p class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#6B8E7D]">Tools &amp; Safety</p>
+          <button id="tabRoutineBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-[#0D3528] hover:bg-emerald-50 text-left">
+            <i data-lucide="layers" class="w-4 h-4 text-emerald-700"></i>
+            <span>Routine Conflict Checker</span>
+          </button>
+          <button id="tabKidsBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-[#0D3528] hover:bg-emerald-50 text-left">
+            <i data-lucide="baby" class="w-4 h-4 text-sky-600"></i>
+            <span>For Kids &amp; Baby Guide</span>
+          </button>
+          <button id="tabReportBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-[#0D3528] hover:bg-emerald-50 text-left">
+            <i data-lucide="file-bar-chart-2" class="w-4 h-4 text-emerald-700"></i>
+            <span>Visual 3-Page Report</span>
+          </button>
+          <button id="drawerAlertsBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-red-800 hover:bg-red-50 text-left">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-red-600"></i>
+            <span>Kerala &amp; India Banned Alerts</span>
+          </button>
+        </div>
+
+        <div class="space-y-1 pt-2 border-t border-[#E5F2EB]">
+          <p class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#6B8E7D]">Export &amp; App</p>
+          <button id="headerShareCardBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-[#16A34A] hover:bg-emerald-50 text-left">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>Share WhatsApp Score Card</span>
+          </button>
+          <button id="downloadPngBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-[#0D3528] hover:bg-emerald-50 text-left">
+            <i data-lucide="image-down" class="w-4 h-4 text-emerald-700"></i>
+            <span>Download PNG Summary</span>
+          </button>
+          <button id="downloadPdfBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-[#0D3528] hover:bg-emerald-50 text-left">
+            <i data-lucide="file-down" class="w-4 h-4 text-emerald-700"></i>
+            <span>Print / Save PDF Report</span>
+          </button>
+          <button id="installPwaBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold text-[#0E4D3F] bg-emerald-50 hover:bg-emerald-100 text-left">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span>Install App on Phone</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="text-[10px] text-[#6B8E7D] pt-4 border-t border-[#E5F2EB]">BotaniCheck · Privacy-First Local Analysis</p>
+    </div>
+  </div>
+
   <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+
+    <!-- VIEW 0: ORIGINAL BOTANICHECK STUDIO HOME (Bento Luxury Layout) -->
+    <section id="homeSection" class="space-y-4 no-print tab-animate max-w-xl mx-auto">
+      <!-- Top Greeting & Quick Active Profile Pill -->
+      <div class="flex items-center justify-between gap-2 px-1 pt-1">
+        <div class="min-w-0">
+          <p id="homeGreetingText" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800/80">BotaniCheck Studio</p>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0D3528] tracking-tight truncate" data-i18n="home_orig_title">Smart Ingredient Check</h2>
+        </div>
+        <button id="homeEditProfileBtn" type="button" class="px-3 py-1.5 rounded-full bg-white border border-[#DCE7E0] hover:border-emerald-400 text-[#0D3528] text-[11px] font-bold flex items-center gap-1.5 shadow-xs shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="homeSafetyStatusLine" class="max-w-[140px] truncate">General</span>
+        </button>
+      </div>
+
+      <!-- ORIGINAL SIGNATURE DARK-FOREST BENTO HERO CARD -->
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B3529] via-[#104738] to-[#175E4B] p-5 sm:p-6 text-white shadow-xl shadow-emerald-950/20">
+        <div class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-emerald-300/15 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-16 -left-10 w-44 h-44 rounded-full bg-amber-200/10 blur-2xl"></div>
+
+        <div class="relative z-10 flex items-center justify-between gap-4">
+          <div class="space-y-2.5 flex-1 min-w-0">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/12 border border-white/15 text-[10px] font-bold tracking-wide text-emerald-100">
+              <span>✨</span>
+              <span>INSTANT SAFETY SCORE</span>
+            </span>
+            <h3 class="font-display text-2xl sm:text-[28px] font-extrabold leading-[1.15] tracking-tight">Decode Any Label<br/>in Seconds.</h3>
+            <p class="text-xs text-emerald-100/85 leading-relaxed max-w-[235px]">Check skincare, haircare, soap &amp; baby ingredients before you buy or apply.</p>
+          </div>
+          <!-- Studio Pedestal Framed 3D Serum -->
+          <div class="w-28 h-28 sm:w-36 sm:h-36 shrink-0 rounded-full p-1.5 bg-gradient-to-tr from-emerald-300/35 via-white/25 to-amber-200/30 shadow-lg">
+            <div class="w-full h-full rounded-full overflow-hidden bg-[#E4F5EC] border-2 border-white/60">
+              <img src="data:image/jpeg;base64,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" alt="Botanical Serum" class="w-full h-full object-cover scale-105" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Dual Primary Actions inside Hero -->
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 mt-5">
+          <button id="homeScanLabelBtn" type="button" class="py-3 px-3.5 rounded-2xl bg-white hover:bg-emerald-50 text-[#0B3529] font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-transform active:scale-95">
+            <i data-lucide="camera" class="w-4 h-4 text-[#0E4D3F]"></i>
+            <span>Camera Scan</span>
+          </button>
+          <button id="homeBarcodeQuickBtn" type="button" class="py-3 px-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 backdrop-blur-sm transition-transform active:scale-95">
+            <i data-lucide="scan-barcode" class="w-4 h-4 text-emerald-200"></i>
+            <span>Barcode Scan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ORIGINAL 3-ROW CLEAN QUICK INPUT LIST CARD -->
+      <div class="bg-white rounded-[1.75rem] border border-[#E2EBE5] shadow-sm divide-y divide-[#EEF4F0] overflow-hidden">
+        <button id="homeUploadPhotoBtn" type="button" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[#F7FBF8] transition-colors text-left">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-[#0E4D3F] flex items-center justify-center shrink-0">
+              <i data-lucide="image-plus" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm text-[#0D3528]">Upload Label Photo</p>
+              <p class="text-[11px] text-[#557466] truncate">Pick front or back ingredient photo from gallery</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#8AA699] shrink-0"></i>
+        </button>
+
+        <button id="homeUrlQuickBtn" type="button" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[#F7FBF8] transition-colors text-left">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-800 flex items-center justify-center shrink-0">
+              <i data-lucide="link-2" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm text-[#0D3528]">Check Product Link</p>
+              <p class="text-[11px] text-[#557466] truncate">Paste Amazon, Nykaa or Flipkart product URL</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#8AA699] shrink-0"></i>
+        </button>
+
+        <button id="homePasteInciBtn" type="button" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[#F7FBF8] transition-colors text-left">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm text-[#0D3528]">Paste Ingredient List</p>
+              <p class="text-[11px] text-[#557466] truncate">Copy &amp; paste INCI text for instant scoring</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#8AA699] shrink-0"></i>
+        </button>
+      </div>
+
+      <!-- ORIGINAL 3-COLUMN SAFETY HUB MINI-BENTO (Unique BotaniCheck Superpowers!) -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button id="homeHubKidsBtn" type="button" class="bg-white rounded-3xl border border-[#E2EBE5] p-3.5 text-left hover:border-sky-300 shadow-xs transition-all active:scale-95 space-y-1.5">
+          <div class="w-9 h-9 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-base">👶</div>
+          <p class="font-display font-extrabold text-xs text-[#0D3528] leading-tight">Baby &amp; Kids</p>
+          <p class="text-[10px] text-[#557466] leading-tight">Age 0–12 safe check</p>
+        </button>
+
+        <button id="homeHubRoutineBtn" type="button" class="bg-white rounded-3xl border border-[#E2EBE5] p-3.5 text-left hover:border-emerald-300 shadow-xs transition-all active:scale-95 space-y-1.5">
+          <div class="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-base">🧪</div>
+          <p class="font-display font-extrabold text-xs text-[#0D3528] leading-tight">Routine Check</p>
+          <p class="text-[10px] text-[#557466] leading-tight">Active clash &amp; AM/PM</p>
+        </button>
+
+        <button id="homeHubAlertsBtn" type="button" class="bg-white rounded-3xl border border-red-100 p-3.5 text-left hover:border-red-300 shadow-xs transition-all active:scale-95 space-y-1.5">
+          <div class="w-9 h-9 rounded-2xl bg-red-50 text-red-700 flex items-center justify-center text-base">🚨</div>
+          <p class="font-display font-extrabold text-xs text-red-900 leading-tight">Banned Alerts</p>
+          <p class="text-[10px] text-red-700/80 leading-tight">Kerala mercury list</p>
+        </button>
+      </div>
+    </section>
+
+
+
+    <!-- VIEW 0B: CLEAN NATIVE RESULT PAGE (Giant Score Ring -> Personal Skin -> Clean List -> Expandable Full Details) -->
+    <section id="cleanResultSection" class="hidden space-y-4 no-print tab-animate max-w-xl mx-auto">
+      <!-- Top Clean Action Bar: Return Home & Clear/New Scan -->
+      <div class="flex items-center justify-between gap-2">
+        <button id="resReturnHomeBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-white border border-[#DCE7E0] hover:bg-emerald-50 text-[#0D3528] text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+          <i data-lucide="home" class="w-4 h-4 text-[#0E4D3F]"></i>
+          <span>Return Home</span>
+        </button>
+        <button id="resNewScanBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-[#0B3529] hover:bg-[#14533C] text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Clear &amp; New Scan</span>
+        </button>
+      </div>
+
+      <!-- Alert Banners (Allergy / Mercury if detected) -->
+      <div id="resCriticalAlertBox" class="hidden rounded-3xl border-2 border-red-500 bg-red-50 p-4 text-red-950 text-xs space-y-1.5 shadow-sm"></div>
+      <div id="resAllergyAlertBox" class="hidden rounded-3xl border-2 border-rose-500 bg-rose-50 p-4 text-rose-950 text-xs space-y-1.5 shadow-sm"></div>
+
+      <!-- HERO GIANT CIRCULAR SCORE CARD (e.g. 90% Safe & Good) -->
+      <div class="bg-white rounded-[2rem] border border-[#E2EBE5] p-6 text-center shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <span id="resCategoryPill" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-[11px] font-bold">Product</span>
+          <span id="resBabyPill" class="hidden px-3 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200 text-[11px] font-extrabold">👶 Baby Product</span>
+        </div>
+
+        <h2 id="resProductTitle" class="font-display text-xl sm:text-2xl font-extrabold text-[#0D3528] leading-snug">—</h2>
+
+        <!-- Giant Centered Circular Percentage Ring -->
+        <div class="relative w-44 h-44 mx-auto">
+          <svg class="w-44 h-44 -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#E8F3EC" stroke-width="10"></circle>
+            <circle id="resBigRing" cx="60" cy="60" r="50" fill="none" stroke="#15803D" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="score-ring-progress"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="resBigPercent" class="font-display font-extrabold text-4xl text-[#0D3528] leading-none">--%</span>
+            <span id="resBigOutOf" class="text-[11px] font-bold text-[#436859] mt-1">Safety Score</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span id="resVerdictBadge" class="inline-block px-4 py-1 rounded-full text-xs font-extrabold badge-info">—</span>
+          <p id="resVerdictHeadline" class="text-xs sm:text-sm text-[#355A49] leading-relaxed max-w-md mx-auto">—</p>
+        </div>
+
+        <!-- Clean 1-tap recovery buttons if Back Label was unreadable -->
+        <div id="resRetryActions" class="hidden pt-2 flex flex-wrap items-center justify-center gap-2">
+          <button id="resRetakePhotoBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#0B3529] text-white text-xs font-extrabold flex items-center gap-1.5">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span>Retake Back Label</span>
+          </button>
+          <button id="resUploadAgainBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#0D3528] text-xs font-bold">Upload Clear Photo</button>
+          <button id="resPasteManualBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-slate-100 text-[#0D3528] text-xs font-bold">Paste Text</button>
+        </div>
+      </div>
+
+      <!-- PERSONAL SKIN / HAIR MATCH CARD -->
+      <div class="bg-white rounded-[1.75rem] border border-[#E2EBE5] p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="resSkinTitle" class="font-display font-extrabold text-sm text-[#0D3528]">Personal Skin Match</span>
+          <span id="resSkinPercent" class="font-display font-extrabold text-lg text-[#0E4D3F]">--%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-[#E8F3EC] overflow-hidden">
+          <div id="resSkinBar" class="h-full rounded-full bg-emerald-600 transition-all duration-500" style="width:0%"></div>
+        </div>
+        <p id="resSkinNote" class="text-xs text-[#436859] leading-relaxed">—</p>
+        <div id="resProfileChips" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <!-- CLEAN SCROLLABLE SUMMARY LIST (No cluttered boxes!) -->
+      <div class="bg-white rounded-[1.75rem] border border-[#E2EBE5] shadow-sm divide-y divide-[#EEF4F0] overflow-hidden">
+        <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-lg">🧪</span>
+            <div>
+              <p class="text-xs font-bold text-[#0D3528]">Estimated pH Level</p>
+              <p id="resListPhSub" class="text-[11px] text-[#557466]">—</p>
+            </div>
+          </div>
+          <span id="resListPhBadge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold badge-info shrink-0">--</span>
+        </div>
+
+        <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-lg">🤰</span>
+            <div>
+              <p class="text-xs font-bold text-[#0D3528]">Pregnancy &amp; Breastfeeding</p>
+              <p id="resListPregSub" class="text-[11px] text-[#557466]">—</p>
+            </div>
+          </div>
+          <span id="resListPregBadge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold badge-info shrink-0">--</span>
+        </div>
+
+        <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-lg">👶</span>
+            <div>
+              <p class="text-xs font-bold text-[#0D3528]">Kids &amp; Baby Suitability</p>
+              <p id="resListKidsSub" class="text-[11px] text-[#557466]">—</p>
+            </div>
+          </div>
+          <button id="resOpenKidsTabBtn" type="button" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-50 text-sky-900 border border-sky-200 shrink-0">View Ages →</button>
+        </div>
+
+        <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-lg">🌍</span>
+            <div>
+              <p class="text-xs font-bold text-[#0D3528]">Global &amp; India Ban Check</p>
+              <p id="resListBanSub" class="text-[11px] text-[#557466]">—</p>
+            </div>
+          </div>
+          <span id="resListBanBadge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold badge-info shrink-0">--</span>
+        </div>
+      </div>
+
+      <!-- EXPANDABLE "SEE FULL DETAILS & USAGE CHECK" BUTTON -->
+      <button id="resToggleFullDetailsBtn" type="button" class="w-full py-4 px-5 rounded-[1.5rem] bg-[#0B3529] hover:bg-[#14533C] text-white font-display font-extrabold text-sm flex items-center justify-between shadow-md transition-colors">
+        <span class="flex items-center gap-2">
+          <i data-lucide="list-checks" class="w-4 h-4"></i>
+          <span>See Full Ingredient Details &amp; Usage Check</span>
+        </span>
+        <i id="resFullDetailsChevron" data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+      </button>
+
+      <!-- EXPANDABLE FULL DETAILS PANEL (Hidden until user taps "See Full Details"!) -->
+      <div id="resFullDetailsPanel" class="hidden space-y-4 tab-animate">
+        <div class="bg-white rounded-[1.75rem] border border-[#E2EBE5] p-5 shadow-sm space-y-3">
+          <p class="font-display font-extrabold text-sm text-[#0D3528]">Where are you planning to apply this?</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" data-res-domain="skin" class="res-domain-btn py-2 px-3 rounded-xl bg-emerald-50 border border-emerald-300 text-[#0D3528] text-xs font-bold">✨ Face</button>
+            <button type="button" data-res-domain="hair" class="res-domain-btn py-2 px-3 rounded-xl bg-white border border-[#DCE7E0] text-[#0D3528] text-xs font-bold">💇 Hair</button>
+            <button type="button" data-res-domain="body" class="res-domain-btn py-2 px-3 rounded-xl bg-white border border-[#DCE7E0] text-[#0D3528] text-xs font-bold">🧼 Body</button>
+            <button type="button" data-res-domain="baby" class="res-domain-btn py-2 px-3 rounded-xl bg-white border border-[#DCE7E0] text-[#0D3528] text-xs font-bold">👶 Baby</button>
+          </div>
+          <p id="resUsageCheckFeedback" class="text-xs text-[#355A49] bg-[#F6FAF7] p-3 rounded-xl border border-[#E2EBE5]">Tap Face, Hair, Body, or Baby above to check if this formula is suitable for that area.</p>
+        </div>
+
+        <div class="bg-white rounded-[1.75rem] border border-[#E2EBE5] p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="resIngListHeading" class="font-display font-extrabold text-sm text-[#0D3528]">All Ingredients Breakdown</h3>
+            <span id="resIngCountPill" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-900 text-[10px] font-bold">0 found</span>
+          </div>
+          <div id="resIngredientListRows" class="divide-y divide-[#EEF4F0]"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button id="resShareWaBtn" type="button" class="py-3 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex flex-col items-center gap-1 shadow-xs">
+            <span>💬</span><span>Share Card</span>
+          </button>
+          <button id="resTrackExpBtn" type="button" class="py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold flex flex-col items-center gap-1">
+            <span>📅</span><span>Set Expiry</span>
+          </button>
+          <button id="resFullPdfBtn" type="button" class="py-3 rounded-2xl bg-white hover:bg-emerald-50 border border-[#DCE7E0] text-[#0D3528] text-xs font-bold flex flex-col items-center gap-1">
+            <span>📄</span><span>3-Page PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- VIEW 1: ANALYZER & CHATBOT -->
-    <section id="analyzerSection" class="space-y-6 no-print">
-      <!-- Redesigned Welcome Hero & Personal Safety Control Strip -->
-      <div class="hero-surface p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5 max-w-2xl">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100/90 text-emerald-900 text-[11px] font-bold tracking-tight" data-i18n="hero_pill">✨ Evidence-Based Cosmetic &amp; Baby Safety Analyzer</span>
-            </div>
-            <h2 data-i18n="hero_title" class="font-display text-lg sm:text-2xl font-extrabold text-[#0F3D2E] tracking-tight leading-snug">Know what is really inside your skincare, haircare, soap &amp; baby products</h2>
-            <p data-i18n="hero_desc" class="text-xs sm:text-sm text-[#3E6655] leading-relaxed">Snap a label photo, scan a barcode, or paste ingredients for an instant 0–100 safety score, baby &amp; pregnancy check, allergy alerts, routine conflict check, and live mercury warnings.</p>
-          </div>
-          <!-- Simple 3-Step Visual Guide -->
-          <div class="grid grid-cols-3 gap-2 shrink-0 lg:w-[340px]">
-            <div class="rounded-2xl bg-white/90 border border-[#D4E8DC] p-2.5 text-center shadow-sm">
-              <div class="text-lg leading-none mb-1">📸</div>
-              <p class="text-[10px] font-extrabold text-[#0F3D2E]" data-i18n="step1_title">1. Scan</p>
-              <p class="text-[9px] text-[#456B59]" data-i18n="step1_sub">Photo / Barcode</p>
-            </div>
-            <div class="rounded-2xl bg-white/90 border border-[#D4E8DC] p-2.5 text-center shadow-sm">
-              <div class="text-lg leading-none mb-1">🛡️</div>
-              <p class="text-[10px] font-extrabold text-[#0F3D2E]" data-i18n="step2_title">2. Score</p>
-              <p class="text-[9px] text-[#456B59]" data-i18n="step2_sub">0–100 Safety</p>
-            </div>
-            <div class="rounded-2xl bg-white/90 border border-[#D4E8DC] p-2.5 text-center shadow-sm">
-              <div class="text-lg leading-none mb-1">👶🤰</div>
-              <p class="text-[10px] font-extrabold text-[#0F3D2E]" data-i18n="step3_title">3. Protect</p>
-              <p class="text-[9px] text-[#456B59]" data-i18n="step3_sub">Kids &amp; Allergy</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Personal Safety Controls Bar (Pregnancy Mode + Allergy Avoid List + Routine Checker) -->
-        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#D4E8DC]/80">
-          <button id="pregnancyModeToggleBtn" type="button" class="safety-pill px-3.5 py-2 rounded-2xl bg-white border border-purple-200 text-purple-900 hover:bg-purple-50 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-            <span>🤰</span>
-            <span id="pregnancyModeBtnText" data-i18n="preg_mode_off">Pregnancy Safe Mode: OFF</span>
-          </button>
-          <button id="openAllergyModalBtn" type="button" class="safety-pill px-3.5 py-2 rounded-2xl bg-white border border-rose-200 text-rose-900 hover:bg-rose-50 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-            <span>🚫</span>
-            <span data-i18n="avoid_list_btn">My Allergy / Avoid List</span>
-            <span id="avoidListCountBadge" class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">0</span>
-          </button>
-          <button id="heroOpenRoutineBtn" type="button" class="safety-pill px-3.5 py-2 rounded-2xl bg-white border border-emerald-200 text-[#0F3D2E] hover:bg-emerald-50 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-            <span>🧪</span>
-            <span data-i18n="routine_quick_btn">Routine Conflict Checker</span>
-          </button>
-        </div>
+    <section id="analyzerSection" class="hidden space-y-5 no-print tab-animate">
+      <div class="flex items-center justify-between gap-2">
+        <button id="backToHomeFromScanBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] text-[#0D3528] hover:bg-emerald-50 text-xs font-bold flex items-center gap-1 shadow-xs">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Home</span>
+        </button>
+        <span class="text-xs font-bold text-[#3E6655]">Scan &amp; Safety Report</span>
+      </div>
+      <!-- Compact Personal Safety Strip inside Scan Screen -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="pregnancyModeToggleBtn" type="button" class="safety-pill px-3 py-1.5 rounded-2xl bg-white border border-purple-200 text-purple-900 hover:bg-purple-50 text-xs font-bold flex items-center gap-1.5 shadow-xs">
+          <span>🤰</span>
+          <span id="pregnancyModeBtnText">Pregnancy Mode: OFF</span>
+        </button>
+        <button id="openAllergyModalBtn" type="button" class="safety-pill px-3 py-1.5 rounded-2xl bg-white border border-rose-200 text-rose-900 hover:bg-rose-50 text-xs font-bold flex items-center gap-1.5 shadow-xs">
+          <span>🚫</span>
+          <span>Avoid List</span>
+          <span id="avoidListCountBadge" class="px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">0</span>
+        </button>
+        <button id="heroOpenRoutineBtn" type="button" class="safety-pill px-3 py-1.5 rounded-2xl bg-white border border-emerald-200 text-[#0D3528] hover:bg-emerald-50 text-xs font-bold flex items-center gap-1.5 shadow-xs">
+          <span>🧪</span>
+          <span>Routine Check</span>
+        </button>
       </div>
 
       <!-- CRITICAL MERCURY / BANNED PRODUCT WARNING BANNER -->
@@ -1149,62 +1429,204 @@
     </section>
 
     <!-- VIEW 5: PRODUCT SUGGESTIONS & BUYING LINKS -->
-    <section id="suggestSection" class="hidden space-y-5 no-print">
-      <div class="skincare-card p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 data-i18n="suggest_title" class="font-display text-xl font-bold text-mint-900">Smart Product Suggestions &amp; Buying Links</h2>
-            <p class="text-xs sm:text-sm text-[#456B59]">Filter by Face/Skin, Hair, or Body/Soap and your exact profile to find dermatologist-favored picks with verified buying links.</p>
+    <section id="suggestSection" class="hidden space-y-5 no-print tab-animate max-w-4xl mx-auto">
+      <!-- Clean AI Smart Product Finder Hero -->
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B3529] via-[#104738] to-[#175E4B] p-5 sm:p-6 text-white shadow-xl shadow-emerald-950/15 space-y-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] font-extrabold tracking-wide text-emerald-100">✨ AI PRODUCT FINDER &amp; RESEARCH</span>
+            <span id="suggestSyncBadge" class="text-[10px] font-semibold text-emerald-200">Personalized for your Profile</span>
           </div>
-          <a id="suggestGoogleMoreLink" href="https://www.google.com/search?q=best+sunscreen+for+oily+skin+india" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-mint-800 text-white hover:bg-mint-900 text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto">
-            <span>Search More Online</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
+          <h2 data-i18n="suggest_title" class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">Ask AI for the Best Safe Products</h2>
+          <p class="text-xs text-emerald-100/85 leading-relaxed">Type your concern (e.g., <em>"best acne sunscreen"</em> or <em>"dry skin moisturizer"</em>) to get an instant AI summary report, key ingredients to look for, and top verified options.</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label for="suggestDomainFilter" class="block text-xs font-semibold text-mint-900 mb-1">Care Domain</label>
-            <select id="suggestDomainFilter" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-mint-900">
-              <option value="ALL">All (Skin, Hair &amp; Body)</option>
-              <option value="skin">Face / Skin Care</option>
-              <option value="hair">Hair Care</option>
-              <option value="body">Body &amp; Soap</option>
-            </select>
-          </div>
-          <div>
-            <label for="suggestCategoryFilter" class="block text-xs font-semibold text-mint-900 mb-1">Product Type</label>
-            <select id="suggestCategoryFilter" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-mint-900">
-              <option value="ALL">All Product Types</option>
-              <option value="Sunscreen">Sunscreen</option>
-              <option value="Serum">Face Serum</option>
-              <option value="Cleanser">Face Cleanser</option>
-              <option value="Moisturizer">Moisturizer</option>
-              <option value="Shampoo">Shampoo</option>
-              <option value="Hair Serum">Hair Serum</option>
-              <option value="Bath Soap">Bath Soap / pH 5.5 Bar</option>
-              <option value="Body Wash">Body Wash</option>
-            </select>
-          </div>
-          <div>
-            <label for="suggestProfileFilter" class="block text-xs font-semibold text-mint-900 mb-1">Skin / Hair / Body Type</label>
-            <select id="suggestProfileFilter" class="w-full px-3 py-2 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-mint-900">
-              <option value="ALL">All Types</option>
-              <option value="Oily">Oily / Oily Scalp</option>
-              <option value="Dry">Dry / Frizzy / Dry Body</option>
-              <option value="Sensitive">Sensitive / Eczema-Prone</option>
-              <option value="Acne-prone">Acne-prone</option>
-              <option value="Combination">Combination</option>
-              <option value="Dandruff">Dandruff / Flaky Scalp</option>
-              <option value="Hair Fall">Hair Fall / Thin Hair</option>
-              <option value="Normal">Normal</option>
-            </select>
-          </div>
+
+        <!-- AI Search Input Bar -->
+        <form id="aiSuggestSearchForm" class="flex items-center gap-2 bg-white rounded-2xl p-1.5 shadow-lg">
+          <input id="suggestSearchInput" type="search" placeholder="e.g. Best acne-prone sunscreen, dry skin cream, baby soap..." class="flex-1 px-3 py-2 bg-transparent text-xs sm:text-sm text-[#0D3528] placeholder:text-[#6B8E7D] focus:outline-none" />
+          <button id="runAiSuggestBtn" type="submit" class="px-4 py-2.5 rounded-xl bg-[#0E4D3F] hover:bg-[#146351] text-white text-xs font-extrabold flex items-center gap-1.5 shrink-0 shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Ask AI</span>
+          </button>
+        </form>
+
+        <!-- Quick 1-Tap Ask Chips -->
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-ai-prompt="Best sunscreen for acne-prone oily skin" class="ai-prompt-chip px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[11px] font-bold text-white transition-colors">☀️ Acne Sunscreen</button>
+          <button type="button" data-ai-prompt="Best moisturizer for dry sensitive skin" class="ai-prompt-chip px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[11px] font-bold text-white transition-colors">🧴 Dry Skin Moisturizer</button>
+          <button type="button" data-ai-prompt="Best gentle face cleanser for sensitive skin" class="ai-prompt-chip px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[11px] font-bold text-white transition-colors">🫧 Sensitive Cleanser</button>
+          <button type="button" data-ai-prompt="Best baby soap and wash for newborn 0-2 years" class="ai-prompt-chip px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[11px] font-bold text-white transition-colors">👶 Newborn Baby Soap</button>
+          <button type="button" data-ai-prompt="Best anti-dandruff and hairfall shampoo" class="ai-prompt-chip px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[11px] font-bold text-white transition-colors">💇 Anti-Dandruff Shampoo</button>
+          <button type="button" data-ai-prompt="Best pregnancy safe mineral sunscreen" class="ai-prompt-chip px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[11px] font-bold text-white transition-colors">🤰 Pregnancy Safe SPF</button>
         </div>
       </div>
-      <div id="suggestCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- AI GENERATED REPORT CARD (Google-AI-Overview Style — Appears when user searches or taps a chip!) -->
+      <div id="aiSuggestReportCard" class="hidden skincare-card p-5 sm:p-6 border-2 border-emerald-200 bg-gradient-to-br from-white via-[#F6FCF8] to-emerald-50/40 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5F2EB]">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-base">✨</span>
+            <div>
+              <h3 id="aiReportHeading" class="font-display font-extrabold text-sm sm:text-base text-[#0D3528]">AI Product Recommendation Report</h3>
+              <p id="aiReportSourceBadge" class="text-[10px] font-bold text-emerald-700">Dermatologist &amp; Community Analysis</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="aiLiveGoogleLink" href="https://www.google.com/search?q=best+skincare+india+reddit" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-[#CBE2D5] text-[#0E4D3F] hover:bg-emerald-50 text-[11px] font-bold">🌐 Live Google / Reddit ↗</a>
+            <button id="clearAiReportBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">Clear</button>
+          </div>
+        </div>
+        <div id="aiReportBody" class="space-y-3 text-xs sm:text-sm text-[#1E4335] leading-relaxed"></div>
+      </div>
+
+      <!-- CLEAN CONCERN DIRECTORY (Shown initially instead of dumping 25 random brands!) -->
+      <div id="discoverStartDirectory" class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-display font-extrabold text-sm text-[#0D3528]">Browse by Concern</h3>
+          <button id="browseAllVerifiedBtn" type="button" class="text-xs font-bold text-emerald-800 hover:underline">View all 25 verified picks →</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <button type="button" data-sugcat="acne_spf" class="sugcat-tile skincare-card skincare-card-hover p-4 text-left space-y-1.5">
+            <span class="text-xl">☀️</span>
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0D3528]">Acne-Prone SPF</p>
+            <p class="text-[10px] text-[#557466]">Non-comedogenic matte &amp; mineral sunscreens</p>
+          </button>
+          <button type="button" data-sugcat="cleanser" class="sugcat-tile skincare-card skincare-card-hover p-4 text-left space-y-1.5">
+            <span class="text-xl">🫧</span>
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0D3528]">Gentle Cleansers</p>
+            <p class="text-[10px] text-[#557466]">Soap-free &amp; salicylic acid face washes</p>
+          </button>
+          <button type="button" data-sugcat="moisturizer" class="sugcat-tile skincare-card skincare-card-hover p-4 text-left space-y-1.5">
+            <span class="text-xl">🧴</span>
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0D3528]">Dry &amp; Sensitive</p>
+            <p class="text-[10px] text-[#557466]">Barrier-repair ceramide &amp; oat creams</p>
+          </button>
+          <button type="button" data-sugcat="serum" class="sugcat-tile skincare-card skincare-card-hover p-4 text-left space-y-1.5">
+            <span class="text-xl">💧</span>
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0D3528]">Serums &amp; Actives</p>
+            <p class="text-[10px] text-[#557466]">Niacinamide &amp; hair density peptides</p>
+          </button>
+          <button type="button" data-sugcat="hair" class="sugcat-tile skincare-card skincare-card-hover p-4 text-left space-y-1.5">
+            <span class="text-xl">💇</span>
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0D3528]">Hair &amp; Dandruff</p>
+            <p class="text-[10px] text-[#557466]">pH 5.5, salicylic &amp; bond-repair shampoos</p>
+          </button>
+          <button type="button" data-sugcat="baby" class="sugcat-tile skincare-card skincare-card-hover p-4 text-left space-y-1.5">
+            <span class="text-xl">👶</span>
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0D3528]">Baby &amp; Kids</p>
+            <p class="text-[10px] text-[#557466]">Pediatrician-trusted pH 5.5 bars &amp; lotions</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Matching Verified Product Cards (Hidden until user searches or picks a concern!) -->
+      <div id="suggestProductsWrapper" class="hidden space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 id="suggestResultsTitle" class="font-display font-extrabold text-sm text-[#0D3528]">Top Verified Matches</h3>
+          <button id="backToDiscoverDirBtn" type="button" class="text-xs font-bold text-emerald-800 hover:underline">← All Concerns</button>
+        </div>
+        <div id="suggestProductsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
     </section>
 
     <!-- VIEW 6: KERALA & INDIA MERCURY / BANNED COSMETICS ALERTS -->
+    <!-- VIEW: PERSONAL PROFILE & SAFETY SETTINGS -->
+    <section id="profileSection" class="hidden space-y-5 no-print tab-animate max-w-2xl mx-auto">
+      <div class="hero-surface p-5 sm:p-6 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0E4D3F] to-[#1A7A62] text-white flex items-center justify-center text-2xl shadow-md shrink-0">👤</div>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-display text-xl font-extrabold text-[#0D3528]" data-i18n="profile_title">My Safety Profile</h2>
+          <p class="text-xs text-[#436859]" data-i18n="profile_sub">Save your skin, hair, pregnancy &amp; allergy preferences once — every scan adapts automatically.</p>
+        </div>
+      </div>
+
+      <!-- Personal Details & Skin/Hair Type -->
+      <div class="skincare-card p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="profileNameInput" class="block text-xs font-bold text-[#0D3528] mb-1">Your Name (Optional)</label>
+            <input id="profileNameInput" type="text" placeholder="e.g. Nishad" class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-[#0D3528] focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="profileSkinSelect" class="block text-xs font-bold text-[#0D3528] mb-1">Default Skin Type</label>
+            <select id="profileSkinSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-[#0D3528]">
+              <option value="General">General / All Skin</option>
+              <option value="Acne-Prone">Acne-Prone</option>
+              <option value="Oily">Oily Skin</option>
+              <option value="Dry">Dry Skin</option>
+              <option value="Sensitive">Sensitive Skin</option>
+              <option value="Combination">Combination Skin</option>
+            </select>
+          </div>
+          <div>
+            <label for="profileHairSelect" class="block text-xs font-bold text-[#0D3528] mb-1">Default Hair / Scalp Type</label>
+            <select id="profileHairSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBE2D5] bg-[#FAFDFA] text-sm text-[#0D3528]">
+              <option value="Normal Hair">Normal Scalp</option>
+              <option value="Dandruff-Prone">Dandruff / Flaky Scalp</option>
+              <option value="Hairfall">Hairfall / Thinning</option>
+              <option value="Dry / Frizzy">Dry / Frizzy Hair</option>
+              <option value="Oily Scalp">Oily Scalp</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button id="savePersonalProfileBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#0E4D3F] hover:bg-[#146351] text-white text-xs font-extrabold shadow-sm">✓ Save My Profile</button>
+          </div>
+        </div>
+
+        <!-- Pregnancy Mode Toggle Row -->
+        <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-purple-950">🤰 Pregnancy &amp; Breastfeeding Safe Mode</p>
+            <p class="text-[11px] text-purple-800">Automatically flags retinoids, hydroquinone, mercury &amp; high-risk actives.</p>
+          </div>
+          <button id="profilePregToggleBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-purple-300 text-purple-900 text-xs font-extrabold shrink-0">OFF</button>
+        </div>
+
+        <!-- Personal Allergy List Quick Access -->
+        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-rose-950">🚫 Personal Allergy / Avoid List (<span id="profileAvoidCount">0</span>)</p>
+            <p class="text-[11px] text-rose-800">Customize ingredients you want flagged in red on every scan.</p>
+          </div>
+          <button id="profileOpenAllergyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0">Manage</button>
+        </div>
+
+        <!-- Quick Tools Shortcuts -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="profileOpenKidsBtn" type="button" class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-sky-950 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-sky-100">
+            <span>👶</span><span>For Kids Guide</span>
+          </button>
+          <button id="profileOpenRoutineBtn" type="button" class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#0D3528] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-100">
+            <span>🧪</span><span>Routine Checker</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gemini AI Vision & Live Search API Key Card -->
+      <div class="skincare-card p-5 space-y-3 border-emerald-200 bg-gradient-to-br from-white to-emerald-50/40">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-[#0D3528]">✨ AI Vision &amp; Live Web Search (Gemini API Key)</p>
+            <p class="text-[11px] text-[#436859]">Optional: Add your free Google AI Studio key for 100% accurate label reading &amp; live Google-AI product reports. Saved only on your phone.</p>
+          </div>
+          <span id="profileAiKeyStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 shrink-0">OFF</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="profileGeminiKeyInput" type="password" placeholder="Paste AIza... key from Google AI Studio" class="flex-1 px-3 py-2 rounded-xl border border-[#CBE2D5] bg-white text-sm text-[#0D3528] focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <button id="profileSaveGeminiKeyBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0B3529] hover:bg-[#14533C] text-white text-xs font-bold shrink-0">Save Key</button>
+        </div>
+      </div>
+
+      <!-- Android APK / Install App Info Card -->
+      <div class="skincare-card p-5 flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-50/60 to-white">
+        <div>
+          <p class="text-xs sm:text-sm font-extrabold text-[#0D3528]">📱 Use as a Phone App (PWA / APK-Ready)</p>
+          <p class="text-[11px] text-[#436859]">Add to Home Screen right now or wrap directly into an Android APK via PWABuilder / Capacitor.</p>
+        </div>
+        <button id="profileInstallAppBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0E4D3F] text-white text-xs font-bold shrink-0">Install</button>
+      </div>
+    </section>
+
     <section id="alertsSection" class="hidden space-y-5 no-print">
       <div class="skincare-card p-5 sm:p-6 bg-gradient-to-br from-red-50 via-white to-amber-50 border-red-200 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1286,27 +1708,27 @@
     </button>
   </div>
 
-  <!-- Compact 5-Slot Mobile Bottom App Navigation Bar (Zero clipping on any phone!) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#D4E8DC] px-1.5 py-1.5 grid grid-cols-5 gap-1 no-print shadow-[0_-4px_20px_-6px_rgba(20,61,43,0.12)]" aria-label="Mobile navigation">
-    <button type="button" data-mobtab="analyzer" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-mint-900 bg-mint-100 font-semibold text-[10px]">
-      <i data-lucide="sparkles" class="w-4 h-4"></i>
-      <span data-i18n="nav_analyzer_short">Analyze</span>
+  <!-- Native 5-Tab Mobile Bottom Navigation Bar (Discover | Compare | Home | History | Profile) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-[#E0EFE7] px-2 py-2 grid grid-cols-5 gap-1 no-print shadow-[0_-6px_24px_-8px_rgba(13,53,40,0.12)]" aria-label="Mobile navigation">
+    <button type="button" data-mobtab="suggest" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#5B7A6C] font-medium text-[10px]">
+      <i data-lucide="sparkles" class="w-5 h-5"></i>
+      <span data-i18n="nav_discover">Discover</span>
     </button>
-    <button type="button" data-mobtab="report" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#456B59] font-medium text-[10px]">
-      <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
-      <span data-i18n="nav_report_short">Report</span>
+    <button type="button" data-mobtab="compare" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#5B7A6C] font-medium text-[10px]">
+      <i data-lucide="git-compare" class="w-5 h-5"></i>
+      <span data-i18n="nav_compare">Compare</span>
     </button>
-    <button type="button" data-mobtab="kids" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#456B59] font-medium text-[10px]">
-      <i data-lucide="baby" class="w-4 h-4"></i>
-      <span data-i18n="nav_kids_short">Kids</span>
+    <button type="button" data-mobtab="home" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#0E4D3F] bg-emerald-50 font-extrabold text-[10px]">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span data-i18n="nav_home">Home</span>
     </button>
-    <button type="button" data-mobtab="alerts" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-red-700 font-semibold text-[10px]">
-      <i data-lucide="shield-alert" class="w-4 h-4"></i>
-      <span data-i18n="nav_alerts_short">Alerts</span>
+    <button type="button" data-mobtab="history" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#5B7A6C] font-medium text-[10px]">
+      <i data-lucide="history" class="w-5 h-5"></i>
+      <span data-i18n="nav_history">History</span>
     </button>
-    <button id="mobileMoreBtn" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#456B59] font-medium text-[10px]">
-      <i data-lucide="menu" class="w-4 h-4"></i>
-      <span>More</span>
+    <button type="button" data-mobtab="profile" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#5B7A6C] font-medium text-[10px]">
+      <i data-lucide="user-circle" class="w-5 h-5"></i>
+      <span data-i18n="nav_profile">Profile</span>
     </button>
   </nav>
 
@@ -1361,6 +1783,123 @@
     </div>
 
     <canvas id="cameraCaptureCanvas" class="hidden"></canvas>
+  </div>
+
+  <!-- MODAL 0: NATIVE HOME SCAN -> CIRCULAR 0-100% PROGRESS -> CLEAN SUMMARY FLOW -->
+  <div id="quickScanFlowModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+    <div class="bg-white rounded-t-[2rem] sm:rounded-[2rem] max-w-md w-full p-5 sm:p-6 shadow-2xl border border-[#DCE8E0] max-h-[92vh] overflow-y-auto space-y-5 tab-animate">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-emerald-100 text-[#0E4D3F] flex items-center justify-center">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+          </span>
+          <h3 id="qsfModalTitle" class="font-display font-extrabold text-base text-[#0D3528]">Ready to Check</h3>
+        </div>
+        <button id="closeQsfModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- STATE 1: PHOTO READY PREVIEW + "CHECK INGREDIENTS" BUTTON -->
+      <div id="qsfReadyState" class="space-y-4">
+        <div id="qsfThumbStrip" class="flex flex-wrap gap-2.5 justify-center p-3 rounded-2xl bg-[#F6FAF7] border border-[#E2EBE5] min-h-[110px] items-center"></div>
+        <p class="text-center text-xs text-[#436859]">Make sure the <strong>Ingredients</strong> list on the back is clear, or add another side below.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="qsfAddMorePhotoBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-[#F3F8F5] hover:bg-emerald-50 border border-[#D4E8DC] text-[#0D3528] text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add Back Photo</span>
+          </button>
+          <button id="qsfAddCamPhotoBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-[#F3F8F5] hover:bg-emerald-50 border border-[#D4E8DC] text-[#0D3528] text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span>Take Photo</span>
+          </button>
+        </div>
+        <button id="qsfCheckNowBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0B3529] to-[#145E4A] hover:opacity-95 text-white font-display font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/20 active:scale-98 transition-transform">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Check Ingredients</span>
+        </button>
+      </div>
+
+      <!-- STATE 2: CIRCULAR 0% -> 100% ANIMATED PROGRESS RING -->
+      <div id="qsfLoadingState" class="hidden py-6 flex flex-col items-center justify-center text-center space-y-4">
+        <div class="relative w-40 h-40">
+          <svg class="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#E5F2EB" stroke-width="10"></circle>
+            <circle id="qsfProgressRing" cx="60" cy="60" r="50" fill="none" stroke="#0E4D3F" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="300" class="score-ring-progress"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="qsfProgressPct" class="font-display font-extrabold text-3xl text-[#0D3528]">5%</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 mt-0.5">Analyzing</span>
+          </div>
+        </div>
+        <div class="space-y-1 max-w-xs">
+          <p id="qsfLoadingStage" class="font-display font-bold text-sm text-[#0D3528]">Reading label ingredients...</p>
+          <p class="text-[11px] text-[#557466]">Checking safety score, baby suitability, pregnancy flags &amp; allergy list</p>
+        </div>
+      </div>
+
+      <!-- STATE 3: CLEAN EXECUTIVE SUMMARY -> "SEE FULL INGREDIENT DETAILS" -->
+      <div id="qsfSummaryState" class="hidden space-y-4">
+        <!-- Score Ring + Product Title -->
+        <div class="flex items-center gap-4 p-4 rounded-3xl bg-gradient-to-br from-[#F4FBF7] to-white border border-[#D4E8DC]">
+          <div class="relative w-20 h-20 shrink-0">
+            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#E2F1E8" stroke-width="6"></circle>
+              <circle id="qsfSumRing" cx="32" cy="32" r="26" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="score-ring-progress"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="qsfSumScore" class="font-display font-extrabold text-xl text-[#0D3528]">--</span>
+              <span class="text-[9px] font-semibold text-[#436859]">/100</span>
+            </div>
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <span id="qsfSumBand" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold badge-info">--</span>
+            <h4 id="qsfSumTitle" class="font-display font-extrabold text-base text-[#0D3528] leading-snug line-clamp-2">—</h4>
+            <p id="qsfSumCat" class="text-[11px] text-[#557466] truncate">—</p>
+          </div>
+        </div>
+
+        <!-- Instant Status Pills (Baby, Pregnancy, Allergy, pH) -->
+        <div id="qsfSumPills" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Clear 1-Line Verdict -->
+        <div class="p-3.5 rounded-2xl bg-[#FAFBF9] border border-[#E2EBE5] space-y-1">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Quick Verdict</p>
+          <p id="qsfSumVerdict" class="text-xs sm:text-sm text-[#0D3528] font-medium leading-relaxed">—</p>
+        </div>
+
+        <!-- 3 Compact Ingredient Breakdown Stats -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+            <p id="qsfStatGood" class="font-display font-extrabold text-lg text-emerald-800">0</p>
+            <p class="text-[10px] font-bold text-emerald-900">Safe / Good</p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-amber-50/80 border border-amber-200">
+            <p id="qsfStatMod" class="font-display font-extrabold text-lg text-amber-800">0</p>
+            <p class="text-[10px] font-bold text-amber-900">Caution</p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-red-50/80 border border-red-200">
+            <p id="qsfStatHigh" class="font-display font-extrabold text-lg text-red-800">0</p>
+            <p class="text-[10px] font-bold text-red-900">High Risk</p>
+          </div>
+        </div>
+
+        <!-- Primary Action: See Full Ingredient Details -->
+        <button id="qsfSeeFullDetailsBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#0B3529] hover:bg-[#134E3D] text-white font-display font-extrabold text-sm flex items-center justify-center gap-2 shadow-md">
+          <span>See Full Ingredient Details</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Secondary Row: Share Card + Scan Another -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="qsfShareCardBtn" type="button" class="py-2.5 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex items-center justify-center gap-1.5">
+            <span>💬</span><span>Share Card</span>
+          </button>
+          <button id="qsfScanAnotherBtn" type="button" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-[#0D3528] text-xs font-bold flex items-center justify-center gap-1.5">
+            <span>🔄</span><span>Scan Another</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL 1: PERSONAL ALLERGY & AVOID LIST -->
@@ -3026,6 +3565,7 @@
       }
 
       if (typeof updatePersonalSafetyOverlays === "function") updatePersonalSafetyOverlays(a);
+      if (typeof renderCleanResultPage === 'function') renderCleanResultPage(a);
       renderEasyIngredientGuide('ALL');
       updateDomainMismatchNotice();
       if (window.lucide) lucide.createIcons();
@@ -3698,7 +4238,10 @@
     function switchTab(tab) {
       state.activeTab = tab;
       const sections = {
+        home: document.getElementById('homeSection'),
+        result: document.getElementById('cleanResultSection'),
         analyzer: document.getElementById('analyzerSection'),
+        profile: document.getElementById('profileSection'),
         report: document.getElementById('reportSection'),
         history: document.getElementById('historySection'),
         compare: document.getElementById('compareSection'),
@@ -3708,7 +4251,9 @@
         routine: document.getElementById('routineSection')
       };
       const desktopBtns = {
+        home: document.getElementById('tabHomeBtn'),
         analyzer: document.getElementById('tabAnalyzerBtn'),
+        profile: document.getElementById('tabProfileBtn'),
         report: document.getElementById('tabReportBtn'),
         kids: document.getElementById('tabKidsBtn'),
         routine: document.getElementById('tabRoutineBtn'),
@@ -3724,18 +4269,17 @@
       });
 
       Object.entries(desktopBtns).forEach(([k, btn]) => {
-        if (!btn) return;
+        if (!btn || !btn.classList.contains('nav-tab')) return;
         btn.className = k === tab
-          ? 'nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-mint-800 text-white shadow-sm'
-          : 'nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-mint-800 hover:bg-mint-100';
+          ? 'nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-[#0E4D3F] text-white shadow-sm'
+          : 'nav-tab whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 text-[#0D3528] hover:bg-emerald-50';
       });
 
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-        const active = btn.dataset.mobtab === tab;
-        const isAlert = btn.dataset.mobtab === 'alerts';
+        const active = btn.dataset.mobtab === tab || (tab === 'analyzer' && btn.dataset.mobtab === 'home');
         btn.className = active
-          ? 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#0F3D2E] bg-emerald-100 font-bold text-[10px]'
-          : `mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl ${isAlert ? 'text-red-700 font-semibold' : 'text-[#3E6655] font-medium'} text-[10px]`;
+          ? 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#0E4D3F] bg-emerald-50 font-extrabold text-[10px]'
+          : 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#5B7A6C] font-medium text-[10px]';
       });
 
       if (tab === 'history') renderHistoryView();
@@ -3933,54 +4477,7 @@
     }
 
     function renderSuggestionsView() {
-      const dom = document.getElementById('suggestDomainFilter').value;
-      const cat = document.getElementById('suggestCategoryFilter').value;
-      const prof = document.getElementById('suggestProfileFilter').value;
-
-      const filtered = PRODUCT_SUGGESTIONS.filter(p => {
-        const okDom = dom === 'ALL' || p.domain === dom;
-        const okCat = cat === 'ALL' || p.category === cat;
-        const okProf = prof === 'ALL' || p.profiles.includes(prof);
-        return okDom && okCat && okProf;
-      });
-
-      const searchParts = [
-        'best',
-        cat !== 'ALL' ? cat : (dom !== 'ALL' ? dom + ' care product' : 'skincare product'),
-        prof !== 'ALL' ? 'for ' + prof : '',
-        'buy online india'
-      ].filter(Boolean).join(' ');
-      document.getElementById('suggestGoogleMoreLink').href = `https://www.google.com/search?q=${encodeURIComponent(searchParts)}`;
-
-      const grid = document.getElementById('suggestCardsGrid');
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="md:col-span-2 lg:col-span-3 skincare-card p-6 text-center text-xs text-[#456B59]">No exact match in local picks — click <strong>Search More Online</strong> above to browse live options.</div>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
-        <div class="skincare-card p-5 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-mint-100 text-mint-900 text-[10px] font-bold uppercase">${escapeHtml(p.category)}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-low">${escapeHtml(p.ph)}</span>
-            </div>
-            <h3 class="font-display font-bold text-sm text-mint-900">${escapeHtml(p.name)}</h3>
-            <p class="text-xs text-[#355A49] leading-relaxed">${escapeHtml(p.why)}</p>
-            <div class="flex flex-wrap gap-1 pt-0.5">
-              ${p.profiles.map(pr => `<span class="px-2 py-0.5 rounded-full bg-[#F4FBF7] border border-[#D4E8DC] text-[10px] font-medium text-mint-900">${escapeHtml(pr)}</span>`).join('')}
-            </div>
-          </div>
-          <div class="pt-3 border-t border-[#E6F2EB] flex items-center justify-between gap-2">
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-mint-800 hover:bg-mint-900 text-white text-xs font-semibold inline-flex items-center gap-1.5">
-              <span>Buy on ${escapeHtml(p.store)}</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
-            <a href="https://www.google.com/search?q=${encodeURIComponent(p.name + ' pH test ingredients')}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-mint-800 hover:underline">pH &amp; Reviews</a>
-          </div>
-        </div>
-      `).join('');
-      if (window.lucide) lucide.createIcons();
+      if (typeof renderDiscoverGrid === 'function') renderDiscoverGrid();
     }
 
     let liveAlertsCache = null;
@@ -4217,57 +4714,10 @@
       });
 
       // Suggestions filters
-      ['suggestDomainFilter', 'suggestCategoryFilter', 'suggestProfileFilter'].forEach(id => {
-        document.getElementById(id).addEventListener('change', renderSuggestionsView);
-      });
 
-      // Mobile bottom nav + More popover menu
-      const moreMenu = document.getElementById('mobileMoreMenu');
-      const moreBtn = document.getElementById('mobileMoreBtn');
+      // Mobile bottom nav (Native 5-Tab)
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (moreMenu) moreMenu.classList.add('hidden');
-          switchTab(btn.dataset.mobtab);
-        });
-      });
-      if (moreBtn && moreMenu) {
-        moreBtn.addEventListener('click', e => {
-          e.stopPropagation();
-          moreMenu.classList.toggle('hidden');
-        });
-        document.querySelectorAll('.mob-more-item').forEach(btn => {
-          btn.addEventListener('click', () => {
-            moreMenu.classList.add('hidden');
-            switchTab(btn.dataset.mobtab);
-          });
-        });
-        document.addEventListener('click', e => {
-          if (!moreMenu.contains(e.target) && !moreBtn.contains(e.target)) {
-            moreMenu.classList.add('hidden');
-          }
-        });
-      }
-
-      // Language toggle (EN / ML)
-      document.getElementById('langToggleBtn').addEventListener('click', () => {
-        applyLanguage(state.lang === 'en' ? 'ml' : 'en');
-        showToast(state.lang === 'ml' ? 'മലയാളം UI സജീവമാക്കി' : 'Switched to English UI');
-      });
-
-      // Export listeners
-      document.getElementById('downloadPngBtn').addEventListener('click', downloadPngDashboard);
-      document.getElementById('reportDownloadPngBtn').addEventListener('click', downloadPngDashboard);
-      document.getElementById('downloadPdfBtn').addEventListener('click', printPdfReport);
-      document.getElementById('reportPrintPdfBtn').addEventListener('click', printPdfReport);
-
-      // Report page filters
-      document.querySelectorAll('.rpage-btn').forEach(btn => {
-        btn.addEventListener('click', () => setReportPageFilter(btn.dataset.rpage));
-      });
-
-      // Sample buttons
-      document.querySelectorAll('.sample-btn').forEach(btn => {
-        btn.addEventListener('click', () => loadSample(btn.dataset.sample, true));
+        btn.addEventListener('click', () => switchTab(btn.dataset.mobtab));
       });
 
       function selectPersonalProfile(profileName) {
@@ -4355,6 +4805,7 @@
         if (bc) { bc.innerHTML = ''; bc.classList.add('hidden'); }
       }
 
+      
       // Clear / Reset input, pasted URL, photos & current state
       document.getElementById('clearInputBtn').addEventListener('click', () => {
         document.getElementById('productUrlInput').value = '';
@@ -4570,7 +5021,10 @@
       document.getElementById('closeCameraModalBtn').addEventListener('click', stopLiveCamera);
       document.getElementById('camDoneScanBtn').addEventListener('click', () => {
         stopLiveCamera();
-        if (state.uploadedPhotos.length > 0) renderPhotoQueue();
+        if (state.uploadedPhotos.length > 0) {
+          renderPhotoQueue();
+          if (window._qsfFlowActive && typeof openQuickScanReadyModal === 'function') openQuickScanReadyModal();
+        }
       });
       document.getElementById('fallbackFileCamBtn').addEventListener('click', () => {
         stopLiveCamera();
@@ -4885,7 +5339,7 @@
       });
 
       // Pre-process phone photos on an offscreen canvas with configurable contrast (supports 2-pass OCR fallback!)
-      function preprocessImageForOcr(file, contrast = 1.15) {
+      function preprocessImageForOcr(file, contrast = 1.15, invert = false) {
         return new Promise(resolve => {
           const img = new Image();
           const url = URL.createObjectURL(file);
@@ -4904,7 +5358,8 @@
               for (let i = 0; i < d.length; i += 4) {
                 const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
                 const v = Math.max(0, Math.min(255, gray * contrast + intercept));
-                d[i] = d[i + 1] = d[i + 2] = v;
+                const fv = invert ? (255 - v) : v;
+                d[i] = d[i + 1] = d[i + 2] = fv;
               }
               ctx.putImageData(imgData, 0, 0);
               URL.revokeObjectURL(url);
@@ -5163,6 +5618,7 @@
           reader.onload = ev => {
             state.uploadedPhotos.push({ file, name: file.name, dataUrl: ev.target.result });
             renderPhotoQueue();
+            if (window._qsfFlowActive && typeof openQuickScanReadyModal === 'function') openQuickScanReadyModal();
           };
           reader.readAsDataURL(file);
         });
@@ -6097,9 +6553,817 @@
       }
     }
 
+
+    // =========================================================================
+    // BOTANICHECK 3.0 NATIVE APP UX + 24+ VERIFIED DISCOVER CATALOG + PROFILE
+    // =========================================================================
+    const PROFILE_STORAGE_KEY = 'botanicheck_user_profile_v3';
+
+    const DISCOVER_CATALOG = [
+      // ACNE-PRONE & DAILY SUNSCREENS
+      { id: 'spf1', cat: 'acne_spf', name: 'Minimalist Light Fluid SPF 50 PA++++', brand: 'Minimalist', score: 91, price: '₹474', skin: 'Acne-Prone · Oily · Sensitive', actives: 'Tinosorb M, Uvinul A Plus, Vitamin E', community: 'r/IndianSkincareAddicts Favorite', url: 'https://www.nykaa.com/minimalist-light-fluid-spf-50-face-sunscreen/p/14573042' },
+      { id: 'spf2', cat: 'acne_spf', name: "Re'equil Ultra Matte Dry Touch Gel SPF 50 PA++++", brand: "Re'equil", score: 89, price: '₹581', skin: 'Oily · Acne-Prone · Humid Weather', actives: 'Zinc Oxide, Titanium Dioxide, Physalis Extract', community: '65k+ Nykaa Ratings · Matte Finish', url: 'https://www.reequil.com/products/ultra-matte-dry-touch-sunscreen-gel-spf-50-pa' },
+      { id: 'spf3', cat: 'acne_spf', name: 'Fixderma Shadow SPF 50+ Gel (Oily & Acne-Prone)', brand: 'Fixderma', score: 86, price: '₹580', skin: 'Oily · Acne-Prone', actives: 'Non-Comedogenic Gel Filters, Vitamin E', community: 'Derm Prescribed · Lightweight Gel', url: 'https://www.nykaa.com/dp/fixderma-sunscreen' },
+      { id: 'spf4', cat: 'acne_spf', name: 'La Shield Fisico SPF 50+ PA++++ Mineral Sunscreen', brand: 'La Shield', score: 93, price: '₹620', skin: 'Sensitive · Pregnancy-Friendly · Acne-Prone', actives: '100% Mineral Zinc Oxide', community: '100% Physical Mineral Filter', url: 'https://www.nykaa.com/la-shield-fisico-matte-sunscreen-gel-50gm/p/455180' },
+      { id: 'spf5', cat: 'acne_spf', name: 'Minimalist Multi-Vitamin SPF 50 PA++++', brand: 'Minimalist', score: 90, price: '₹379', skin: 'Normal · Combination · Dry', actives: 'Uvinul T 150, Avobenzone, Vitamins A, B3, E', community: 'No White Cast · Daily Budget Pick', url: 'https://beminimalist.co/products/multi-vitamin-spf-50' },
+      { id: 'spf6', cat: 'acne_spf', name: 'Minimalist SPF 60 PA++++ (Silymarin, Pregnancy Safe)', brand: 'Minimalist', score: 92, price: '₹569', skin: 'Sensitive · Pregnancy-Friendly · Acne-Prone', actives: 'Silymarin, Tinosorb S, Uvinul A Plus', community: '8.9k+ Reviews · Pregnancy Safe', url: 'https://www.nykaa.com/dp/silicone-free-sunscreen' },
+
+      // GENTLE CLEANSERS
+      { id: 'cln1', cat: 'cleanser', name: 'Cetaphil Gentle Skin Cleanser', brand: 'Cetaphil', score: 92, price: '₹376', skin: 'Dry · Sensitive · Barrier Repair', actives: 'Niacinamide, Panthenol (B5), Glycerin', community: '459k+ Nykaa Reviews · Soap-Free', url: 'https://www.nykaa.com/cetaphil-cleansing-lotion/p/22032' },
+      { id: 'cln2', cat: 'cleanser', name: 'Simple Kind to Skin Refreshing Facial Wash', brand: 'Simple', score: 91, price: '₹343', skin: 'Sensitive · All Skin Types', actives: 'Pro-Vitamin B5, Vitamin E, 100% Soap-Free', community: '240k+ Reviews · Fragrance-Free', url: 'https://www.nykaa.com/dp/simple-face-cleansers' },
+      { id: 'cln3', cat: 'cleanser', name: 'Minimalist 2% Salicylic Acid + LHA Face Cleanser', brand: 'Minimalist', score: 90, price: '₹284', skin: 'Acne-Prone · Oily · Blackheads', actives: '2% Salicylic Acid, LHA, Zinc', community: '157k+ Reviews · Acne Control', url: 'https://www.nykaa.com/skin/cleansers/cleanser/c/8380' },
+      { id: 'cln4', cat: 'cleanser', name: 'CeraVe Hydrating Cleanser (Ceramides)', brand: 'CeraVe', score: 94, price: '₹959', skin: 'Dry · Normal · Sensitive', actives: '3 Essential Ceramides, Hyaluronic Acid', community: '58k+ Reviews · Derm Gold Standard', url: 'https://www.nykaa.com/skin/cleansers/cleanser/c/8380' },
+      { id: 'cln5', cat: 'cleanser', name: 'Bioderma Sensibio Gel Moussant (SLS-Free)', brand: 'Bioderma', score: 93, price: '₹712', skin: 'Sensitive · Rosacea-Prone · Dry', actives: 'Coco Glucoside, Glyceryl Oleate, Vitamin E', community: 'r/IndianSkincareAddicts HG', url: 'https://www.nykaa.com/dp/simple-face-cleansers' },
+
+      // SERUMS & ACTIVES
+      { id: 'ser1', cat: 'serum', name: 'Minimalist 5% Niacinamide Face Serum', brand: 'Minimalist', score: 94, price: '₹569', skin: 'Sensitive · Beginners · Acne Marks', actives: '5% Niacinamide, 1% Hyaluronic Acid', community: 'Gentle Beginner Barrier Serum', url: 'https://www.nykaa.com/minimalist-niacinamide-05percent-face-serum/p/22050679' },
+      { id: 'ser2', cat: 'serum', name: 'Minimalist 10% Niacinamide + Matmarine', brand: 'Minimalist', score: 92, price: '₹599', skin: 'Oily · Enlarged Pores · Blemishes', actives: '10% Niacinamide, Zinc, Matmarine', community: 'Oil Control & Pore Minimizer', url: 'https://beminimalist.co/products/niacinamide-10-with-matmarine' },
+      { id: 'ser3', cat: 'serum', name: 'The Ordinary Multi-Peptide Hair Density Serum', brand: 'The Ordinary', score: 93, price: '₹1,850', skin: 'Hairfall · Thinning Scalp', actives: 'Redensyl, Procapil, Baicapil, Caffeine', community: 'Top Global Hair Density Pick', url: 'https://www.tirabeauty.com/product/the-ordinary-multi-peptide-serum-for-hair-density-60-ml-7608411' },
+
+      // MOISTURIZERS
+      { id: 'moi1', cat: 'moisturizer', name: 'Cetaphil Moisturising Cream', brand: 'Cetaphil', score: 91, price: '₹549', skin: 'Dry · Very Dry · Sensitive', actives: 'Niacinamide, Panthenol, Sweet Almond Oil', community: 'Classic Dermatologist Barrier Cream', url: 'https://www.nykaa.com/cetaphil-moisturising-cream/p/392484' },
+      { id: 'moi2', cat: 'moisturizer', name: 'Simple Hydrating Light Moisturiser', brand: 'Simple', score: 90, price: '₹399', skin: 'Oily · Combination · Sensitive', actives: 'Pro-Vitamin B5, Vitamin E, Borage Seed Oil', community: 'Fragrance-Free Lightweight Daily Pick', url: 'https://www.nykaa.com/dp/simple-face-cleansers' },
+
+      // HAIR & SCALP
+      { id: 'hr1', cat: 'hair', name: 'Sebamed Anti-Dandruff Shampoo (pH 5.5)', brand: 'Sebamed', score: 91, price: '₹620', skin: 'Dandruff · Sensitive Scalp', actives: 'Piroctone Olamine, pH 5.5 Soap-Free', community: 'Gentle Clinical Dandruff Control', url: 'https://www.nykaa.com/sebamed-anti-dandruff-shampoo/p/28372072' },
+      { id: 'hr2', cat: 'hair', name: 'Minimalist Anti-Dandruff Shampoo (3.5% Salicylic)', brand: 'Minimalist', score: 90, price: '₹418', skin: 'Flaky · Itchy Scalp · Sulfate-Free', actives: 'Piroctone Olamine, Climbazole, Salicylic Acid', community: '2.1k+ Nykaa Ratings · Sulfate-Free', url: 'https://www.nykaa.com/minimalist-anti-dandruff-shampoo-3-5percent/p/18956784' },
+      { id: 'hr3', cat: 'hair', name: 'Minimalist 3.5% Maleic Bond Repair Shampoo', brand: 'Minimalist', score: 91, price: '₹499', skin: 'Damaged · Frizzy · Treated Hair', actives: 'Maleic Acid, Ceramides, Amino Acids', community: 'Sulfate-Free Bond Strengthening', url: 'https://www.tirabeauty.com/product/minimalist-hair-repair-complex-3-5-hair-shampoo-with-ceramide-250ml-7567456' },
+
+      // BODY & GENTLE SOAP
+      { id: 'bd1', cat: 'body', name: 'Sebamed Cleansing Bar (pH 5.5)', brand: 'Sebamed', score: 94, price: '₹245', skin: 'Sensitive · Eczema-Prone · All Ages', actives: 'Syndet Soap-Free Base, Panthenol, Vitamin E', community: 'pH 5.5 Alkali-Free Gold Standard', url: 'https://www.nykaa.com/sebamed-cleansing-bar/p/4721' },
+      { id: 'bd2', cat: 'body', name: 'Dove Cream Beauty Bathing Bar', brand: 'Dove', score: 86, price: '₹185', skin: 'Normal · Dry · Budget Daily Bar', actives: 'Sodium Lauroyl Isethionate (Syndet), Stearic Acid', community: 'Gentle Everyday Syndet Bar', url: 'https://www.netmeds.com/product/dove-cream-beauty-bathing-bar-100-gm-lui2et-8242052' },
+      { id: 'bd3', cat: 'body', name: 'Aveeno Daily Moisturising Body Wash', brand: 'Aveeno', score: 93, price: '₹799', skin: 'Dry · Itchy · Sensitive Body', actives: 'Colloidal Oatmeal, Glycerin, Soap-Free', community: 'Prebiotic Oat Barrier Cleanser', url: 'https://www.nykaa.com/aveeno-daily-moisturising-body-wash-prebiotic-oat-cleanse-moisturize-normal-dry-sensitive-skin/p/17889761' },
+
+      // BABY & KIDS
+      { id: 'bb1', cat: 'baby', name: 'Tedibar Moisturising Baby Bathing Bar (pH 5.5)', brand: 'Tedibar', score: 95, price: '₹182', skin: 'Newborn (0–2) · Kids · Sensitive', actives: '100% Soap-Free Syndet, Alkali-Free, pH 5.5', community: '#1 Pediatrician Prescribed in India', url: 'https://www.nykaa.com/tedibar-moisturising-baby-bathing-bar/p/27987592' },
+      { id: 'bb2', cat: 'baby', name: 'Sebamed Baby Wash Extra Soft (pH 5.5)', brand: 'Sebamed Baby', score: 94, price: '₹649', skin: 'Newborn (0–2) · Tear-Free · Kids', actives: 'Allantoin, Squalane, Sugar Tensides, pH 5.5', community: '5.1k+ Reviews · Tear-Free German Formula', url: 'https://www.nykaa.com/sebamed-baby-wash-extra-soft/p/182433' },
+      { id: 'bb3', cat: 'baby', name: 'Aveeno Baby Daily Moisture Lotion (Oatmeal)', brand: 'Aveeno Baby', score: 96, price: '₹899', skin: 'Newborn (0–2) · Dry / Eczema-Prone', actives: 'Colloidal Oatmeal, Fragrance-Free, Hypoallergenic', community: '2k+ Reviews · Fragrance-Free Pediatrician Pick', url: 'https://www.nykaa.com/aveeno-baby-daily-moisturising-lotion/p/181560' }
+    ];
+
+    let activeDiscoverCatalog = [...DISCOVER_CATALOG];
+    let activeDiscoverCat = 'ALL';
+    let userProfileV3 = { name: '', skin: 'General', hair: 'Normal Hair' };
+
+    function loadUserProfileV3() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
+        if (raw) userProfileV3 = Object.assign(userProfileV3, raw);
+      } catch (e) {}
+      const nInp = document.getElementById('profileNameInput');
+      const sSel = document.getElementById('profileSkinSelect');
+      const hSel = document.getElementById('profileHairSelect');
+      if (nInp) nInp.value = userProfileV3.name || '';
+      if (sSel) sSel.value = userProfileV3.skin || 'General';
+      if (hSel) hSel.value = userProfileV3.hair || 'Normal Hair';
+      syncHomeAndProfileUI();
+    }
+
+    function syncHomeAndProfileUI() {
+      const greet = document.getElementById('homeGreetingText');
+      if (greet) greet.textContent = userProfileV3.name ? `Hi ${userProfileV3.name}! 👋` : 'BotaniCheck Studio';
+      const dg = document.getElementById('drawerGreetingName');
+      const ds = document.getElementById('drawerGreetingSub');
+      if (dg) dg.textContent = userProfileV3.name ? `Hi ${userProfileV3.name}! 👋` : 'BotaniCheck';
+      if (ds) ds.textContent = userProfileV3.name ? `Profile: ${userProfileV3.skin}` : 'Cosmetic & Baby Safety';
+      const statusLine = document.getElementById('homeSafetyStatusLine');
+      if (statusLine) {
+        statusLine.textContent = `${userProfileV3.skin}${v2State.pregnancyMode ? ' · 🤰' : ''}${v2State.avoidList.length ? ' · 🚫' + v2State.avoidList.length : ''}`;
+      }
+      const pPreg = document.getElementById('profilePregToggleBtn');
+      if (pPreg) {
+        pPreg.textContent = v2State.pregnancyMode ? 'ON ✓' : 'OFF';
+        pPreg.className = v2State.pregnancyMode
+          ? 'px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-extrabold shrink-0 shadow-sm'
+          : 'px-4 py-2 rounded-xl bg-white border border-purple-300 text-purple-900 text-xs font-extrabold shrink-0';
+      }
+      const pAv = document.getElementById('profileAvoidCount');
+      try {
+        const k = (localStorage.getItem('botanicheck_gemini_key') || '').trim();
+        const pkInp = document.getElementById('profileGeminiKeyInput');
+        const pkSt = document.getElementById('profileAiKeyStatus');
+        if (pkInp && !pkInp.value && k) pkInp.value = k;
+        if (pkSt) {
+          pkSt.textContent = k ? 'ACTIVE ✓' : 'OFF';
+          pkSt.className = k ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900 shrink-0' : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 shrink-0';
+        }
+      } catch (e) {}
+      if (pAv) pAv.textContent = String(v2State.avoidList.length);
+    }
+
+    function renderDiscoverGrid() {
+      const grid = document.getElementById('suggestProductsGrid');
+      if (!grid) return;
+      const q = (document.getElementById('suggestSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = activeDiscoverCatalog.filter(p => {
+        const catOk = activeDiscoverCat === 'ALL' || p.cat === activeDiscoverCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        return (p.name + ' ' + p.brand + ' ' + p.skin + ' ' + p.actives + ' ' + p.community).toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="md:col-span-2 lg:col-span-3 skincare-card p-8 text-center text-xs text-[#436859]">No matching products found. Try another keyword or category.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="skincare-card skincare-card-hover p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">${escapeHtml(p.brand)}</span>
+                <h3 class="font-display font-bold text-sm text-[#0D3528] leading-snug">${escapeHtml(p.name)}</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 font-display font-extrabold text-xs shrink-0">${p.score}/100</span>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <span class="px-2 py-0.5 rounded-full bg-[#F2F9F5] border border-[#D4E8DC] text-[#0E4D3F] text-[10px] font-bold">⭐ ${escapeHtml(p.community)}</span>
+            </div>
+            <p class="text-[11px] text-[#355A49]"><strong>Best for:</strong> ${escapeHtml(p.skin)}</p>
+            <p class="text-[11px] text-[#436859]"><strong>Key Actives:</strong> ${escapeHtml(p.actives)}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-[#E6F2EB]">
+            <span class="font-display font-extrabold text-sm text-[#0D3528]">${escapeHtml(p.price || 'Check Price')}</span>
+            <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#0E4D3F] hover:bg-[#146351] text-white text-xs font-bold shadow-xs">Shop Verified ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function syncDailySuggestionsFeed(showNotice = false) {
+      try {
+        const res = await fetch('./suggestions.json?t=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.products) && data.products.length) {
+            const existingIds = new Set(DISCOVER_CATALOG.map(x => x.name.toLowerCase()));
+            const merged = [...DISCOVER_CATALOG];
+            data.products.forEach(item => {
+              if (item.name && !existingIds.has(item.name.toLowerCase())) merged.unshift(item);
+            });
+            activeDiscoverCatalog = merged;
+            const b = document.getElementById('suggestSyncBadge');
+            if (b) b.textContent = `${activeDiscoverCatalog.length} Verified Picks · Synced ${data.updatedAt || 'Today'}`;
+            renderDiscoverGrid();
+            if (showNotice) showToast('✓ Synced latest daily community suggestions!');
+            return;
+          }
+        }
+      } catch (e) {}
+      if (showNotice) showToast('Showing 25 verified dermatologist & community picks!');
+    }
+
+    // Override old renderSuggestionsView so switchTab('suggest') renders our rich Discover catalog
+    renderSuggestionsView = function() {
+      renderDiscoverGrid();
+    };
+
+    function initBotaniCheckV3() {
+      loadUserProfileV3();
+      renderDiscoverGrid();
+      syncDailySuggestionsFeed(false);
+
+      // Drawer open/close
+      const drawer = document.getElementById('appDrawerBackdrop');
+      const closeDrawer = () => drawer?.classList.add('hidden');
+      document.getElementById('openDrawerBtn')?.addEventListener('click', () => drawer?.classList.remove('hidden'));
+      document.getElementById('closeDrawerBtn')?.addEventListener('click', closeDrawer);
+      drawer?.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
+
+      // Drawer navigation items close drawer after navigating
+      ['tabRoutineBtn', 'tabKidsBtn', 'tabReportBtn', 'headerShareCardBtn', 'downloadPngBtn', 'downloadPdfBtn', 'installPwaBtn'].forEach(id => {
+        document.getElementById(id)?.addEventListener('click', closeDrawer);
+      });
+      document.getElementById('drawerAlertsBtn')?.addEventListener('click', () => { closeDrawer(); switchTab('alerts'); });
+
+      // Top & Home navigation buttons
+      document.getElementById('tabHomeBtn')?.addEventListener('click', () => switchTab('home'));
+      document.getElementById('brandHomeBtn')?.addEventListener('click', () => switchTab('home'));
+      document.getElementById('tabProfileBtn')?.addEventListener('click', () => { syncHomeAndProfileUI(); switchTab('profile'); });
+      document.getElementById('backToHomeFromScanBtn')?.addEventListener('click', () => switchTab('home'));
+      document.getElementById('homeEditProfileBtn')?.addEventListener('click', () => { syncHomeAndProfileUI(); switchTab('profile'); });
+
+      // Home Launcher CTA Buttons -> Stay cleanly on Home & use Native Circular Scan Flow!
+      window._qsfFlowActive = false;
+      document.getElementById('homeScanLabelBtn')?.addEventListener('click', () => {
+        window._qsfFlowActive = true;
+        document.getElementById('takeCameraPhotoBtn')?.click();
+      });
+      document.getElementById('homeUploadPhotoBtn')?.addEventListener('click', () => {
+        window._qsfFlowActive = true;
+        document.getElementById('photoInput')?.click();
+      });
+      document.getElementById('homeBarcodeQuickBtn')?.addEventListener('click', () => {
+        switchTab('analyzer');
+        setTimeout(() => document.getElementById('scanBarcodeCamBtn')?.click(), 150);
+      });
+      document.getElementById('homeUrlQuickBtn')?.addEventListener('click', () => {
+        switchTab('analyzer');
+        setTimeout(() => {
+          const inp = document.getElementById('productUrlInput');
+          if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }
+        }, 150);
+      });
+      document.getElementById('homeHubKidsBtn')?.addEventListener('click', () => switchTab('kids'));
+      document.getElementById('homeHubRoutineBtn')?.addEventListener('click', () => switchTab('routine'));
+      document.getElementById('homeHubAlertsBtn')?.addEventListener('click', () => switchTab('alerts'));
+      document.getElementById('homePasteInciBtn')?.addEventListener('click', () => {
+        switchTab('analyzer');
+        setTimeout(() => {
+          const ta = document.getElementById('ingredientTextarea');
+          if (ta) { ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); ta.focus(); }
+        }, 150);
+      });
+
+      // AI Smart Product Finder Engine (Live Gemini Web-Grounded + Instant Structured AI Report)
+      const CONCERN_GUIDES = [
+        { keys: ['acne', 'pimple', 'oily', 'sunscreen', 'spf', 'matte'], cat: 'acne_spf', title: 'Acne-Prone & Oily Skin Sunscreens', lookFor: 'Non-comedogenic gel/fluid base, photostable UV filters (Tinosorb S/M, Uvinul A Plus, Zinc Oxide), Niacinamide or Cica.', avoid: 'Heavy Coconut Oil, Isopropyl Myristate, thick mineral-oil creams, and strong added fragrance.' },
+        { keys: ['dry', 'moisturizer', 'cream', 'barrier', 'flaky', 'eczema'], cat: 'moisturizer', title: 'Dry & Sensitive Skin Moisturizers', lookFor: 'Ceramides, Colloidal Oatmeal, Glycerin, Panthenol (B5), Squalane, and fragrance-free barrier creams.', avoid: 'Denatured Alcohol (Alcohol Denat), harsh sulfates, and high-percentage essential oils.' },
+        { keys: ['cleanser', 'face wash', 'wash', 'sensitive'], cat: 'cleanser', title: 'Gentle & Acne-Safe Face Cleansers', lookFor: 'Soap-free pH 5.5 syndet surfactants, Panthenol, Ceramides, or 2% Salicylic Acid (for oily/acne skin).', avoid: 'High-pH alkaline bar soaps (pH 9–10) and Sodium Lauryl Sulfate (SLS).' },
+        { keys: ['baby', 'newborn', 'kid', 'child', 'tedibar'], cat: 'baby', title: 'Baby & Newborn Safe Products (0–2 yrs)', lookFor: '100% Soap-free pH 5.5 syndet bars, Colloidal Oatmeal, Tear-free sugar tensides, Fragrance-free & Dye-free formulas.', avoid: 'Alkaline adult soaps, Parabens, Phthalates, Formaldehyde releasers, and strong perfumes.' },
+        { keys: ['hair', 'shampoo', 'dandruff', 'hairfall', 'scalp', 'thinning'], cat: 'hair', title: 'Anti-Dandruff & Hairfall Care', lookFor: 'Piroctone Olamine, Climbazole, Salicylic Acid (for flakes), Redensyl/Procapil peptides (for thinning), sulfate-free pH 5.5 base.', avoid: 'Harsh stripping SLS shampoos and heavy scalp-clogging waxes.' },
+        { keys: ['pregnancy', 'pregnant', 'breastfeeding', 'mineral'], cat: 'acne_spf', title: 'Pregnancy & Breastfeeding Safe Picks', lookFor: '100% Mineral UV filters (Zinc Oxide, Titanium Dioxide), Niacinamide, Hyaluronic Acid, Ceramides, Azelaic Acid.', avoid: 'Retinoids (Retinol/Tretinoin), Hydroquinone, Oxybenzone/Octinoxate, Formaldehyde releasers, and Mercury.' },
+        { keys: ['serum', 'niacinamide', 'glow', 'marks', 'pores'], cat: 'serum', title: 'Targeted Serums & Actives', lookFor: '5%–10% Niacinamide, Hyaluronic Acid, Zinc PCA, or Peptides matched to your skin sensitivity.', avoid: 'Layering multiple strong acids + retinol in the same routine.' }
+      ];
+
+      async function runAiProductRecommendation(queryRaw) {
+        const q = (queryRaw || '').trim();
+        if (!q) return;
+        const low = q.toLowerCase();
+        const reportCard = document.getElementById('aiSuggestReportCard');
+        const reportHeading = document.getElementById('aiReportHeading');
+        const reportBadge = document.getElementById('aiReportSourceBadge');
+        const reportBody = document.getElementById('aiReportBody');
+        const liveLink = document.getElementById('aiLiveGoogleLink');
+        const dirEl = document.getElementById('discoverStartDirectory');
+        const wrapEl = document.getElementById('suggestProductsWrapper');
+        const resTitle = document.getElementById('suggestResultsTitle');
+
+        reportCard.classList.remove('hidden');
+        dirEl.classList.add('hidden');
+        wrapEl.classList.remove('hidden');
+        reportHeading.textContent = `AI Report: "${q}"`;
+        liveLink.href = `https://www.google.com/search?q=${encodeURIComponent(q + ' best india reddit dermatologist review')}`;
+
+        // Match best concern guide & verified products
+        let matchedGuide = CONCERN_GUIDES.find(g => g.keys.some(k => low.includes(k))) || {
+          cat: 'ALL',
+          title: `Best Safe Options for "${q}"`,
+          lookFor: 'Fragrance-free, pH-balanced formulas with clinically backed actives matched to your saved profile.',
+          avoid: 'Unverified whitening creams, mercury/steroid risks, harsh SLS, and known allergens on your Avoid List.'
+        };
+
+        // Score & rank matching products from our 25+ verified catalog
+        const words = low.split(/\s+/).filter(w => w.length > 2);
+        const scored = activeDiscoverCatalog.map(p => {
+          const blob = (p.name + ' ' + p.brand + ' ' + p.skin + ' ' + p.actives + ' ' + p.community + ' ' + p.cat).toLowerCase();
+          let pts = (p.cat === matchedGuide.cat) ? 5 : 0;
+          words.forEach(w => { if (blob.includes(w)) pts += 3; });
+          if (low.includes('pregnant') || low.includes('pregnancy')) {
+            if (blob.includes('mineral') || blob.includes('pregnancy') || blob.includes('zinc oxide')) pts += 6;
+          }
+          return { p, pts };
+        }).filter(x => x.pts > 0).sort((a, b) => b.pts - a.pts || b.p.score - a.p.score);
+
+        const topMatches = (scored.length ? scored.map(x => x.p) : activeDiscoverCatalog.slice(0, 6)).slice(0, 6);
+        resTitle.textContent = `Verified Matches for "${q}" (${topMatches.length})`;
+        document.getElementById('suggestProductsGrid').innerHTML = topMatches.map(p => `
+          <div class="skincare-card skincare-card-hover p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">${escapeHtml(p.brand)}</span>
+                  <h3 class="font-display font-bold text-sm text-[#0D3528] leading-snug">${escapeHtml(p.name)}</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 font-display font-extrabold text-xs shrink-0">${p.score}/100</span>
+              </div>
+              <span class="inline-block px-2 py-0.5 rounded-full bg-[#F2F9F5] border border-[#D4E8DC] text-[#0E4D3F] text-[10px] font-bold">⭐ ${escapeHtml(p.community)}</span>
+              <p class="text-[11px] text-[#355A49]"><strong>Best for:</strong> ${escapeHtml(p.skin)}</p>
+              <p class="text-[11px] text-[#436859]"><strong>Key Actives:</strong> ${escapeHtml(p.actives)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-[#E6F2EB]">
+              <span class="font-display font-extrabold text-sm text-[#0D3528]">${escapeHtml(p.price || 'Check Price')}</span>
+              <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#0E4D3F] hover:bg-[#146351] text-white text-xs font-bold shadow-xs">Shop Verified ↗</a>
+            </div>
+          </div>
+        `).join('');
+
+        // Check if user configured Gemini API key for LIVE Google-Search-grounded AI report!
+        let apiKey = '';
+        try { apiKey = (localStorage.getItem('botanicheck_gemini_key') || document.getElementById('geminiKeyInput')?.value || '').trim(); } catch (e) {}
+
+        const renderLocalAiReport = () => {
+          const top1 = topMatches[0];
+          const top2 = topMatches[1];
+          const profileNote = userProfileV3.skin !== 'General'
+            ? `Tailored for your saved <strong>${escapeHtml(userProfileV3.skin)}</strong> profile${v2State.pregnancyMode ? ' + <strong>Pregnancy Safe Mode</strong>' : ''}.`
+            : `Based on ingredient safety scores, dermatologist picks &amp; Indian skincare community reviews.`;
+          reportBadge.textContent = 'BotaniCheck Instant AI Summary · Verified Database';
+          reportBody.innerHTML = `
+            <p class="text-xs text-[#3E6655]">${profileNote}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+                <p class="text-[10px] font-extrabold uppercase text-emerald-800">🏆 #1 Top Pick</p>
+                <p class="font-display font-bold text-sm text-[#0D3528]">${escapeHtml(top1 ? top1.name : matchedGuide.title)}</p>
+                <p class="text-[11px] text-[#355A49]">${escapeHtml(top1 ? `${top1.actives} · ${top1.community} (${top1.price})` : '')}</p>
+              </div>
+              ${top2 ? `<div class="p-3.5 rounded-2xl bg-white border border-[#D4E8DC] space-y-1">
+                <p class="text-[10px] font-extrabold uppercase text-sky-800">🥈 Strong Alternative</p>
+                <p class="font-display font-bold text-sm text-[#0D3528]">${escapeHtml(top2.name)}</p>
+                <p class="text-[11px] text-[#355A49]">${escapeHtml(`${top2.actives} · ${top2.community} (${top2.price})`)}</p>
+              </div>` : ''}
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-[#E2EBE5] space-y-1.5 text-xs">
+              <p><strong class="text-emerald-800">✓ Ingredients to Look For:</strong> ${escapeHtml(matchedGuide.lookFor)}</p>
+              <p><strong class="text-rose-800">✕ Ingredients to Avoid:</strong> ${escapeHtml(matchedGuide.avoid)}</p>
+            </div>
+          `;
+        };
+
+        renderLocalAiReport();
+
+        if (apiKey) {
+          reportBadge.textContent = '🌐 Searching Live Web with Gemini AI...';
+          try {
+            const prompt = `You are a dermatologist-informed cosmetic analyst in India. The user asked: "${q}". User profile: Skin=${userProfileV3.skin}, PregnancyMode=${v2State.pregnancyMode}, AvoidList=${v2State.avoidList.join(', ') || 'none'}. Give a concise, clean 4-bullet recommendation report naming the top 3 currently available products in India with approximate INR prices, key safe actives, and 1 ingredient to avoid. Plain text only.`;
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                tools: [{ google_search: {} }]
+              })
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              const aiText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+              if (aiText) {
+                reportBadge.textContent = '✨ Live Web-Grounded Gemini AI Report';
+                const formatted = escapeHtml(aiText).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
+                reportBody.innerHTML = `<div class="p-3.5 rounded-2xl bg-white border border-emerald-200 text-xs sm:text-sm leading-relaxed">${formatted}</div>`;
+              }
+            }
+          } catch (e) {
+            reportBadge.textContent = 'BotaniCheck Instant AI Summary · Verified Database';
+          }
+        }
+        reportCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      document.getElementById('aiSuggestSearchForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        runAiProductRecommendation(document.getElementById('suggestSearchInput')?.value || '');
+      });
+      document.querySelectorAll('.ai-prompt-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.aiPrompt;
+          const inp = document.getElementById('suggestSearchInput');
+          if (inp) inp.value = p;
+          runAiProductRecommendation(p);
+        });
+      });
+      document.getElementById('clearAiReportBtn')?.addEventListener('click', () => {
+        document.getElementById('aiSuggestReportCard')?.classList.add('hidden');
+        document.getElementById('suggestProductsWrapper')?.classList.add('hidden');
+        document.getElementById('discoverStartDirectory')?.classList.remove('hidden');
+        const inp = document.getElementById('suggestSearchInput');
+        if (inp) inp.value = '';
+      });
+      document.getElementById('backToDiscoverDirBtn')?.addEventListener('click', () => {
+        document.getElementById('aiSuggestReportCard')?.classList.add('hidden');
+        document.getElementById('suggestProductsWrapper')?.classList.add('hidden');
+        document.getElementById('discoverStartDirectory')?.classList.remove('hidden');
+      });
+      document.getElementById('browseAllVerifiedBtn')?.addEventListener('click', () => {
+        activeDiscoverCat = 'ALL';
+        document.getElementById('discoverStartDirectory')?.classList.add('hidden');
+        document.getElementById('suggestProductsWrapper')?.classList.remove('hidden');
+        document.getElementById('suggestResultsTitle').textContent = `All Verified Products (${activeDiscoverCatalog.length})`;
+        renderDiscoverGrid();
+      });
+      document.querySelectorAll('.sugcat-tile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDiscoverCat = btn.dataset.sugcat;
+          document.getElementById('discoverStartDirectory')?.classList.add('hidden');
+          document.getElementById('suggestProductsWrapper')?.classList.remove('hidden');
+          document.getElementById('suggestResultsTitle').textContent = btn.querySelector('p')?.textContent || 'Verified Picks';
+          renderDiscoverGrid();
+        });
+      });
+
+      // Profile Screen Controls
+      document.getElementById('savePersonalProfileBtn')?.addEventListener('click', () => {
+        userProfileV3.name = (document.getElementById('profileNameInput')?.value || '').trim();
+        userProfileV3.skin = document.getElementById('profileSkinSelect')?.value || 'General';
+        userProfileV3.hair = document.getElementById('profileHairSelect')?.value || 'Normal Hair';
+        try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(userProfileV3)); } catch (e) {}
+        if (typeof selectPersonalProfile === 'function') selectPersonalProfile(userProfileV3.skin);
+        syncHomeAndProfileUI();
+        showToast('✓ Safety Profile saved!');
+      });
+      document.getElementById('profilePregToggleBtn')?.addEventListener('click', () => {
+        v2State.pregnancyMode = !v2State.pregnancyMode;
+        saveV2Prefs();
+        updatePregnancyModeUI();
+        syncHomeAndProfileUI();
+        if (state.analysis) updatePersonalSafetyOverlays(state.analysis);
+        showToast(v2State.pregnancyMode ? '🤰 Pregnancy Safe Mode ON' : 'Pregnancy Safe Mode OFF');
+      });
+      document.getElementById('profileOpenAllergyBtn')?.addEventListener('click', () => {
+        renderAllergyModal();
+        document.getElementById('allergyModal').classList.remove('hidden');
+      });
+      document.getElementById('profileOpenKidsBtn')?.addEventListener('click', () => switchTab('kids'));
+      document.getElementById('profileOpenRoutineBtn')?.addEventListener('click', () => switchTab('routine'));
+      document.getElementById('profileSaveGeminiKeyBtn')?.addEventListener('click', () => {
+        const val = (document.getElementById('profileGeminiKeyInput')?.value || '').trim();
+        try {
+          if (val) localStorage.setItem('botanicheck_gemini_key', val);
+          else localStorage.removeItem('botanicheck_gemini_key');
+        } catch (e) {}
+        const mainInp = document.getElementById('geminiKeyInput');
+        if (mainInp) mainInp.value = val;
+        syncHomeAndProfileUI();
+        showToast(val ? '✨ Gemini AI Vision & Live Search enabled!' : 'Gemini API Key removed.');
+      });
+      document.getElementById('profileInstallAppBtn')?.addEventListener('click', () => {
+        document.getElementById('installPwaBtn')?.click();
+      });
+
+      // Keep Home status line in sync when Allergy modal closes
+      document.getElementById('saveAllergyModalBtn')?.addEventListener('click', syncHomeAndProfileUI);
+      document.getElementById('pregnancyModeToggleBtn')?.addEventListener('click', syncHomeAndProfileUI);
+
+      // --- NATIVE HOME SCAN -> CIRCULAR 0-100% RING -> EXECUTIVE SUMMARY CONTROLLER ---
+      function setQsfState(mode) {
+        const modal = document.getElementById('quickScanFlowModal');
+        const rEl = document.getElementById('qsfReadyState');
+        const lEl = document.getElementById('qsfLoadingState');
+        const sEl = document.getElementById('qsfSummaryState');
+        const tEl = document.getElementById('qsfModalTitle');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        rEl.classList.toggle('hidden', mode !== 'ready');
+        lEl.classList.toggle('hidden', mode !== 'loading');
+        sEl.classList.toggle('hidden', mode !== 'summary');
+        if (tEl) {
+          tEl.textContent = mode === 'ready' ? 'Photo Ready' : mode === 'loading' ? 'Checking Ingredients...' : 'Safety Summary';
+        }
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+
+      window.openQuickScanReadyModal = function() {
+        const strip = document.getElementById('qsfThumbStrip');
+        if (strip) {
+          strip.innerHTML = state.uploadedPhotos.map((p, idx) => `
+            <div class="relative w-24 h-24 rounded-2xl overflow-hidden border-2 border-emerald-200 shadow-sm">
+              <img src="${p.dataUrl}" alt="Label ${idx + 1}" class="w-full h-full object-cover" />
+              <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-md bg-black/65 text-white text-[9px] font-bold">#${idx + 1}</span>
+            </div>
+          `).join('');
+        }
+        setQsfState('ready');
+      };
+
+      function updateQsfProgress(pct, label) {
+        const clamped = Math.max(2, Math.min(100, Number(pct) || 5));
+        const ring = document.getElementById('qsfProgressRing');
+        const txt = document.getElementById('qsfProgressPct');
+        const stg = document.getElementById('qsfLoadingStage');
+        if (ring) ring.style.strokeDashoffset = String(314.16 - (clamped / 100) * 314.16);
+        if (txt) txt.textContent = `${Math.round(clamped)}%`;
+        if (stg && label) stg.textContent = label;
+      }
+
+      function showQsfExecutiveSummary(a) {
+        if (!a) return;
+        updateQsfProgress(100, 'Complete!');
+        const ring = document.getElementById('qsfSumRing');
+        const sc = document.getElementById('qsfSumScore');
+        const band = document.getElementById('qsfSumBand');
+        const title = document.getElementById('qsfSumTitle');
+        const cat = document.getElementById('qsfSumCat');
+        const verd = document.getElementById('qsfSumVerdict');
+        const pills = document.getElementById('qsfSumPills');
+
+        if (sc) sc.textContent = a.score !== null ? String(a.score) : '--';
+        if (ring) {
+          ring.style.stroke = a.ringColor || '#15803D';
+          ring.style.strokeDashoffset = a.score !== null ? String(163.36 - (a.score / 100) * 163.36) : '163.36';
+        }
+        if (band) {
+          band.textContent = a.score !== null ? trBand(a.band) : 'RESCAN NEEDED';
+          band.className = `inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(a.overallLabel)}`;
+        }
+        if (title) title.textContent = a.productName || 'Scanned Product';
+        if (cat) cat.textContent = `${a.category || 'Cosmetic'} · ${(a.items || []).length} ingredients found`;
+        if (verd) verd.textContent = (typeof trVerdict === 'function' ? trVerdict(a).head : a.verdictHeadline) || 'Analysis complete.';
+
+        // Counts
+        const items = a.items || [];
+        const goodCnt = items.filter(i => i.risk === 'LOW CONCERN').length;
+        const modCnt = items.filter(i => i.risk === 'MODERATE CONCERN' || i.risk === 'INSUFFICIENT INFORMATION').length;
+        const highCnt = items.filter(i => i.risk === 'HIGH CONCERN' || i.banned).length;
+        document.getElementById('qsfStatGood').textContent = String(goodCnt);
+        document.getElementById('qsfStatMod').textContent = String(modCnt);
+        document.getElementById('qsfStatHigh').textContent = String(highCnt);
+
+        // Status pills
+        const preg = typeof evaluatePregnancySafety === 'function' ? evaluatePregnancySafety(a) : null;
+        const allergyMatches = items.filter(i => typeof isIngredientOnAvoidList === 'function' && isIngredientOnAvoidList(i.canonical));
+        const pillArr = [];
+        if (a.isBabyProduct) pillArr.push('<span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200 text-[10px] font-bold">👶 Baby Product</span>');
+        if (preg) pillArr.push(`<span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${preg.badgeCls}">🤰 ${escapeHtml(preg.label)}</span>`);
+        if (allergyMatches.length) pillArr.push(`<span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">🚨 ${allergyMatches.length} Allergy Match!</span>`);
+        if (a.phEstimate) pillArr.push(`<span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${badgeClass(a.phEstimate.badge)}">pH ${escapeHtml(a.phEstimate.range)}</span>`);
+        if (pills) pills.innerHTML = pillArr.join('');
+
+        setTimeout(() => setQsfState('summary'), 260);
+      }
+
+      // Mirror real OCR progress into the circular ring
+      const ocrPctNode = document.getElementById('ocrPercentText');
+      const ocrTxtNode = document.getElementById('ocrStatusText');
+      if (ocrPctNode && typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(() => {
+          if (!window._qsfFlowActive) return;
+          const m = (ocrPctNode.textContent || '').match(/(\d+)/);
+          if (m) updateQsfProgress(Number(m[1]), ocrTxtNode ? ocrTxtNode.textContent : 'Scanning...');
+        });
+        obs.observe(ocrPctNode, { childList: true, characterData: true, subtree: true });
+      }
+
+      // Wire QSF Modal Buttons
+      document.getElementById('qsfCheckNowBtn')?.addEventListener('click', async () => {
+        setQsfState('loading');
+        updateQsfProgress(8, 'Reading label text...');
+        const btn = document.getElementById('scanPhotosNowBtn');
+        if (btn) btn.click();
+        // Poll briefly until state.analysis updates or OCR finishes
+        const startT = Date.now();
+        const prevRef = state.analysis;
+        const timer = setInterval(() => {
+          const pctTxt = document.getElementById('ocrPercentText')?.textContent || '';
+          const done = (state.analysis && state.analysis !== prevRef) || pctTxt.includes('100') || pctTxt.includes('Error') || (Date.now() - startT > 35000);
+          if (done) {
+            clearInterval(timer);
+            updateQsfProgress(100, 'Complete!');
+            setTimeout(() => {
+              document.getElementById('quickScanFlowModal')?.classList.add('hidden');
+              window._qsfFlowActive = false;
+              renderCleanResultPage(state.analysis);
+              switchTab('result');
+            }, 300);
+          }
+        }, 350);
+      });
+
+      document.getElementById('qsfAddMorePhotoBtn')?.addEventListener('click', () => {
+        document.getElementById('photoInput')?.click();
+      });
+      document.getElementById('qsfAddCamPhotoBtn')?.addEventListener('click', () => {
+        document.getElementById('quickScanFlowModal')?.classList.add('hidden');
+        document.getElementById('takeCameraPhotoBtn')?.click();
+      });
+      document.getElementById('qsfSeeFullDetailsBtn')?.addEventListener('click', () => {
+        document.getElementById('quickScanFlowModal')?.classList.add('hidden');
+        window._qsfFlowActive = false;
+        switchTab('analyzer');
+        setTimeout(() => {
+          document.getElementById('topScoreBoard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      });
+      document.getElementById('qsfShareCardBtn')?.addEventListener('click', () => {
+        document.getElementById('quickScanFlowModal')?.classList.add('hidden');
+        openShareScoreCardModal();
+      });
+      document.getElementById('qsfScanAnotherBtn')?.addEventListener('click', () => {
+        document.getElementById('quickScanFlowModal')?.classList.add('hidden');
+        window._qsfFlowActive = false;
+        if (typeof resetCurrentProductState === 'function') resetCurrentProductState(false);
+        switchTab('home');
+      });
+      document.getElementById('closeQsfModalBtn')?.addEventListener('click', () => {
+        document.getElementById('quickScanFlowModal')?.classList.add('hidden');
+        window._qsfFlowActive = false;
+      });
+
+            // --- CLEAN NATIVE RESULT PAGE RENDERER & INTERACTIVITY ---
+      window.renderCleanResultPage = function(a) {
+        const ring = document.getElementById('resBigRing');
+        const pctEl = document.getElementById('resBigPercent');
+        const titleEl = document.getElementById('resProductTitle');
+        const catEl = document.getElementById('resCategoryPill');
+        const babyEl = document.getElementById('resBabyPill');
+        const badgeEl = document.getElementById('resVerdictBadge');
+        const headEl = document.getElementById('resVerdictHeadline');
+        const retryBox = document.getElementById('resRetryActions');
+
+        if (!a || a.isInsufficient || a.score === null) {
+          if (titleEl) titleEl.textContent = (a && a.productName && a.productName !== 'Ready for new scan') ? a.productName : 'Back Ingredient Label Needed';
+          if (catEl) catEl.textContent = (a && a.category) ? a.category : 'Scan Incomplete';
+          if (babyEl) babyEl.classList.add('hidden');
+          if (pctEl) pctEl.textContent = '--%';
+          if (ring) { ring.style.stroke = '#94A3B8'; ring.style.strokeDashoffset = '314.16'; }
+          if (badgeEl) { badgeEl.textContent = 'CLEAR BACK LABEL NEEDED'; badgeEl.className = 'inline-block px-4 py-1 rounded-full text-xs font-extrabold badge-moderate'; }
+          if (headEl) headEl.textContent = 'The ingredient text on the back was too faint or low-contrast to read clearly. Retake a close-up photo of the Ingredients list, or paste the text directly.';
+          if (retryBox) retryBox.classList.remove('hidden');
+          document.getElementById('resSkinPercent').textContent = '--%';
+          document.getElementById('resSkinBar').style.width = '0%';
+          document.getElementById('resSkinNote').textContent = 'Scan a readable ingredient list to calculate your personal skin score.';
+          document.getElementById('resListPhBadge').textContent = '--';
+          document.getElementById('resListPhSub').textContent = 'Needs ingredients';
+          document.getElementById('resListPregBadge').textContent = '--';
+          document.getElementById('resListPregSub').textContent = 'Needs ingredients';
+          document.getElementById('resListKidsSub').textContent = 'Needs ingredients';
+          document.getElementById('resListBanBadge').textContent = '--';
+          document.getElementById('resListBanSub').textContent = 'Needs ingredients';
+          document.getElementById('resIngCountPill').textContent = '0 found';
+          document.getElementById('resIngredientListRows').innerHTML = '<p class="py-4 text-xs text-[#557466] text-center">No ingredients detected yet. Tap "Retake Back Label" above.</p>';
+          return;
+        }
+
+        if (retryBox) retryBox.classList.add('hidden');
+        if (titleEl) titleEl.textContent = a.productName || 'Scanned Product';
+        if (catEl) catEl.textContent = a.category || 'Cosmetic';
+        if (babyEl) babyEl.classList.toggle('hidden', !a.isBabyProduct);
+
+        if (pctEl) pctEl.textContent = `${a.score}%`;
+        if (ring) {
+          ring.style.stroke = a.ringColor || '#15803D';
+          ring.style.strokeDashoffset = String(314.16 - (a.score / 100) * 314.16);
+        }
+        const vTr = typeof trVerdict === 'function' ? trVerdict(a) : { head: a.verdictHeadline };
+        if (badgeEl) {
+          badgeEl.textContent = `${a.score}% · ${trBand(a.band)}`;
+          badgeEl.className = `inline-block px-4 py-1 rounded-full text-xs font-extrabold ${badgeClass(a.overallLabel)}`;
+        }
+        if (headEl) headEl.textContent = vTr.head || a.verdictHeadline || '';
+
+        const alBox = document.getElementById('resAllergyAlertBox');
+        const alMatches = (a.items || []).filter(i => typeof isIngredientOnAvoidList === 'function' && isIngredientOnAvoidList(i.canonical));
+        if (alBox) {
+          if (alMatches.length) {
+            alBox.classList.remove('hidden');
+            alBox.innerHTML = `<strong class="text-rose-800">🚨 Personal Allergy Alert:</strong> Contains <strong>${alMatches.map(m => escapeHtml(m.canonical)).join(', ')}</strong> from your Avoid List!`;
+          } else {
+            alBox.classList.add('hidden');
+          }
+        }
+
+        const activeProf = (a.skinProfile && a.skinProfile !== 'General' && a.skinSuitability && a.skinSuitability[a.skinProfile])
+          ? a.skinProfile
+          : (userProfileV3.skin !== 'General' && a.skinSuitability && a.skinSuitability[userProfileV3.skin] ? userProfileV3.skin : null);
+
+        if (activeProf && a.skinSuitability[activeProf]) {
+          const sp = a.skinSuitability[activeProf];
+          document.getElementById('resSkinTitle').textContent = `For Your ${activeProf} Skin`;
+          document.getElementById('resSkinPercent').textContent = `${sp.score}%`;
+          document.getElementById('resSkinBar').style.width = `${sp.score}%`;
+          document.getElementById('resSkinBar').style.backgroundColor = sp.color || '#15803D';
+          document.getElementById('resSkinNote').textContent = typeof trSkinNote === 'function' ? trSkinNote(activeProf, sp) : (sp.note || '');
+        } else {
+          document.getElementById('resSkinTitle').textContent = 'Personal Skin Match';
+          document.getElementById('resSkinPercent').textContent = `${a.score}%`;
+          document.getElementById('resSkinBar').style.width = `${a.score}%`;
+          document.getElementById('resSkinBar').style.backgroundColor = a.ringColor || '#15803D';
+          document.getElementById('resSkinNote').textContent = 'Tap your skin type below to see your personalized percentage:';
+        }
+
+        const profKeys = Object.keys(a.skinSuitability || {}).slice(0, 6);
+        const chipsEl = document.getElementById('resProfileChips');
+        if (chipsEl) {
+          chipsEl.innerHTML = profKeys.map(pk => {
+            const on = pk === activeProf;
+            return `<button type="button" data-res-prof="${escapeHtml(pk)}" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors ${on ? 'bg-[#0B3529] text-white border-[#0B3529]' : 'bg-[#F6FAF7] text-[#0D3528] border-[#DCE7E0] hover:bg-emerald-50'}">${escapeHtml(pk)}</button>`;
+          }).join('');
+        }
+
+        if (a.phEstimate) {
+          document.getElementById('resListPhBadge').textContent = a.phEstimate.range;
+          document.getElementById('resListPhBadge').className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${badgeClass(a.phEstimate.badge)}`;
+          document.getElementById('resListPhSub').textContent = a.phEstimate.label || a.phEstimate.note;
+        }
+        const preg = typeof evaluatePregnancySafety === 'function' ? evaluatePregnancySafety(a) : null;
+        if (preg) {
+          document.getElementById('resListPregBadge').textContent = preg.label;
+          document.getElementById('resListPregBadge').className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${preg.badgeCls}`;
+          document.getElementById('resListPregSub').textContent = preg.avoids.length ? `${preg.avoids.length} avoid active(s) found` : preg.cautions.length ? `${preg.cautions.length} caution item(s)` : 'No restricted actives found';
+        }
+        document.getElementById('resListKidsSub').textContent = a.isBabyProduct ? 'Detected as a Baby Product (0–12 yrs)' : 'Tap to check 0–2, 3–7 & 8–12 age safety';
+
+        const bannedItems = (a.items || []).filter(i => i.banned || (i.bannedCountries && i.bannedCountries.length));
+        document.getElementById('resListBanBadge').textContent = bannedItems.length ? `${bannedItems.length} Flagged` : 'Clear ✓';
+        document.getElementById('resListBanBadge').className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${bannedItems.length ? 'badge-high' : 'badge-low'}`;
+        document.getElementById('resListBanSub').textContent = bannedItems.length ? bannedItems.map(b => b.canonical).slice(0, 2).join(', ') : 'No banned chemicals detected (EU / India)';
+
+        const items = a.items || [];
+        document.getElementById('resIngCountPill').textContent = `${items.length} ingredients`;
+        document.getElementById('resIngredientListRows').innerHTML = items.map(it => {
+          const det = typeof trIngredientDetails === 'function' ? trIngredientDetails(it) : { func: it.func || '', concern: it.concern || '' };
+          const onAv = typeof isIngredientOnAvoidList === 'function' && isIngredientOnAvoidList(it.canonical);
+          return `
+            <div class="py-3 flex items-start justify-between gap-3">
+              <div class="min-w-0 space-y-0.5">
+                <p class="font-display font-bold text-xs sm:text-sm text-[#0D3528]">${escapeHtml(it.canonical)} ${onAv ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-extrabold">AVOID LIST</span>' : ''}</p>
+                <p class="text-[11px] text-[#436859]">${escapeHtml(det.func)}</p>
+                ${det.concern ? `<p class="text-[10px] text-[#6B8E7D]">${escapeHtml(det.concern)}</p>` : ''}
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${badgeClass(it.risk)}">${trRisk(it.risk)}</span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('resFullDetailsPanel')?.classList.add('hidden');
+        document.getElementById('resFullDetailsChevron')?.classList.remove('rotate-180');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      };
+
+      document.getElementById('resReturnHomeBtn')?.addEventListener('click', () => switchTab('home'));
+      document.getElementById('resNewScanBtn')?.addEventListener('click', () => {
+        if (typeof resetCurrentProductState === 'function') resetCurrentProductState(false);
+        switchTab('home');
+      });
+      document.getElementById('resRetakePhotoBtn')?.addEventListener('click', () => {
+        if (typeof resetCurrentProductState === 'function') resetCurrentProductState(false);
+        window._qsfFlowActive = true;
+        document.getElementById('takeCameraPhotoBtn')?.click();
+      });
+      document.getElementById('resUploadAgainBtn')?.addEventListener('click', () => {
+        if (typeof resetCurrentProductState === 'function') resetCurrentProductState(false);
+        window._qsfFlowActive = true;
+        document.getElementById('photoInput')?.click();
+      });
+      document.getElementById('resPasteManualBtn')?.addEventListener('click', () => {
+        switchTab('analyzer');
+        setTimeout(() => {
+          const ta = document.getElementById('ingredientTextarea');
+          if (ta) { ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); ta.focus(); }
+        }, 120);
+      });
+      document.getElementById('resOpenKidsTabBtn')?.addEventListener('click', () => switchTab('kids'));
+      document.getElementById('resShareWaBtn')?.addEventListener('click', openShareScoreCardModal);
+      document.getElementById('resTrackExpBtn')?.addEventListener('click', () => openExpiryModalForHistoryId(null));
+      document.getElementById('resFullPdfBtn')?.addEventListener('click', () => switchTab('report'));
+
+      document.getElementById('resToggleFullDetailsBtn')?.addEventListener('click', () => {
+        const panel = document.getElementById('resFullDetailsPanel');
+        const chev = document.getElementById('resFullDetailsChevron');
+        if (!panel) return;
+        const opening = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        if (chev) chev.classList.toggle('rotate-180', opening);
+        if (opening) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      document.getElementById('resProfileChips')?.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-res-prof]');
+        if (!btn || !state.analysis) return;
+        const pk = btn.dataset.resProf;
+        state.analysis.skinProfile = pk;
+        if (typeof selectPersonalProfile === 'function') selectPersonalProfile(pk);
+        renderCleanResultPage(state.analysis);
+      });
+
+      document.querySelectorAll('.res-domain-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dom = btn.dataset.resDomain;
+          document.querySelectorAll('.res-domain-btn').forEach(b => {
+            b.className = b === btn
+              ? 'res-domain-btn py-2 px-3 rounded-xl bg-[#0B3529] text-white text-xs font-bold'
+              : 'res-domain-btn py-2 px-3 rounded-xl bg-white border border-[#DCE7E0] text-[#0D3528] text-xs font-bold';
+          });
+          const a = state.analysis;
+          const fb = document.getElementById('resUsageCheckFeedback');
+          if (!a || !fb) return;
+          const prodDom = typeof getCategoryDomain === 'function' ? getCategoryDomain(a.category) : 'skin';
+          if (dom === prodDom) {
+            fb.textContent = `✅ Matches intended area! This product (${a.category}) is formulated for ${dom.toUpperCase()} use (Safety Score: ${a.score}%).`;
+            fb.className = 'text-xs text-emerald-900 bg-emerald-50 p-3 rounded-xl border border-emerald-200 font-semibold';
+          } else if (dom === 'baby' && !a.isBabyProduct) {
+            fb.textContent = `⚠️ Caution for Baby: "${a.productName}" is formulated as an adult ${a.category}. Check the Kids & Baby tab before applying to infants (0–2 yrs).`;
+            fb.className = 'text-xs text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200 font-semibold';
+          } else if (dom === 'skin' && prodDom === 'body') {
+            fb.textContent = `⚠️ Not ideal for Face: Body soaps/washes are often too alkaline or harsh for facial skin and can dry out your skin barrier.`;
+            fb.className = 'text-xs text-red-900 bg-red-50 p-3 rounded-xl border border-red-200 font-semibold';
+          } else {
+            fb.textContent = `ℹ️ Area mismatch: This is a ${a.category} (designed for ${prodDom.toUpperCase()}), not specifically formulated for ${dom.toUpperCase()}. Patch-test first.`;
+            fb.className = 'text-xs text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200 font-semibold';
+          }
+        });
+      });
+
+            // Start on clean native HOME screen!
+      switchTab('home');
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       initApp();
       initBotaniCheckV2();
+      initBotaniCheckV3();
     });
   </script>
 </body>
